@@ -1,0 +1,34 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package dev.sober.event.impl;
+
+import dev.sober.event.CancellableEvent;
+import dev.sober.event.CancellableEventType;
+
+public final class KeyInputEvent
+extends CancellableEvent {
+    public static final CancellableEventType<KeyInputEvent> TYPE = new CancellableEventType("KeyInputEvent");
+    public int key;
+    public int scancode;
+    public int action;
+    public int mods;
+    private static final KeyInputEvent INSTANCE = new KeyInputEvent();
+
+    private KeyInputEvent() {
+    }
+
+    public static boolean dispatch(int key, int scancode, int action, int mods) {
+        if (!TYPE.hasPreListeners()) {
+            return false;
+        }
+        KeyInputEvent.INSTANCE.key = key;
+        KeyInputEvent.INSTANCE.scancode = scancode;
+        KeyInputEvent.INSTANCE.action = action;
+        KeyInputEvent.INSTANCE.mods = mods;
+        INSTANCE.resetCancellation();
+        TYPE.dispatch(INSTANCE);
+        return INSTANCE.isCancelled();
+    }
+}
+

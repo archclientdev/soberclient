@@ -1,0 +1,147 @@
+# SoberClient — Module Reference
+
+143 module classes under `dev.sober.modules` (inner feature classes not counted).
+
+- **Activity Inspector** (`ActivityInspector`, BASE_FINDING) — Finds other players: everyone in view with what they do, and places with very frequent activity deep underground.
+- **AdvancedFinder** (GENERAL)
+- **Aim Assist** (`AimAssist`, COMBAT) — Smoothly pulls your view onto the closest player or mob in front of you.
+- **amethyst-bypass** (`AmethystBypass`, BASE_RAID) — Amethyst Bypass
+- **Anchor Macro** (`AnchorMacro`, COMBAT) — Charges the respawn anchor you look at with glowstone and blows it up right after.
+- **Animated Typing** (`AnimatedTyping`, CLIENT) — Letters fade, slide and pop in while you type in the chat, and the cursor glides smoothly.
+- **Anti Cheat** (`AntiCheat`, CLIENT) — Alerts you when and where the DonutSMP anticheat goes off, from the anticheat feed.
+- **Anti Trap** (`AntiTrap`, COMBAT) — Removes armor stands and chest minecarts client side to escape Polish traps.
+- **anti-vanish** (`AntiVanish`, DONUT) — Anti Vanish
+- **Armor Trim Hider** (`ArmorTrimHider`, VISUALS) — Hides armor trims, so every armor piece looks plain.
+- **aspect** (`Aspect`, VISUALS) — Aspect
+- **Auction Sniper** (`AuctionSniper`, DONUT) — Snipes cheap items from the auction house.
+- **AuctionHouse** (GENERAL)
+- **Auto Clicker** (`AutoClicker`, COMBAT) — Keeps clicking while you hold the attack key. Never clicks on blocks, so mining stays normal.
+- **Auto Crystal** (`AutoCrystal`, COMBAT) — Places and breaks end crystals around the closest player.
+- **Auto Double Hand** (`AutoDoubleHand`, COMBAT) — Puts a totem in your main hand too when you are low or your offhand totem just popped.
+- **Auto Eat** (`AutoEat`, COMBAT) — Picks the best food in your hotbar and eats when your hunger or health gets low.
+- **Auto Firework** (`AutoFirework`, COMBAT) — Switches to a firework rocket, uses it and switches back when you press your firework key.
+- **Auto Hit Crystal** (`AutoHitCrystal`, COMBAT) — Hold right click: places obsidian, puts an end crystal on it and hits the crystal, again and again.
+- **Auto Inv Totem** (`AutoInvTotem`, COMBAT) — Refills your offhand and a hotbar slot with totems as soon as you open your inventory.
+- **Auto Jump Reset** (`AutoJumpReset`, COMBAT) — Jumps right when you take a hit, so you take less knockback.
+- **Auto Log** (`AutoLog`, DONUT) — Leaves the server when a player comes near you or your health gets low.
+- **Auto Reconnect** (`AutoReconnect`, DONUT) — Joins the server again a few seconds after you were kicked or lost the connection.
+- **Auto Respawn** (`AutoRespawn`, COMBAT) — Respawns you right away when you die.
+- **Auto Sell** (`AutoSell`, DONUT) — Automatically sells the chosen item via /sell or /order.
+- **Auto Shop** (`AutoShop`, DONUT) — Automatically buys the chosen item from /shop.
+- **Auto Tool** (`AutoTool`, DONUT) — Switches to the best tool in your hotbar while mining.
+- **Auto Totem** (`AutoTotem`, COMBAT) — Keeps a totem of undying in your offhand.
+- **auto-jump** (`AutoJump`, MOVEMENT) — Auto Jump
+- **auto-walk** (`AutoWalk`, MOVEMENT) — Auto Walk
+- **Bedrock Void ESP** (`BedrockVoidESP`, BASE_FINDING) — Shows holes in the bedrock floor where you can look or fall into the void.
+- **Block Notifier** (`BlockNotifier`, BASE_FINDING) — Notifies you when blocks you picked show up.
+- **Block Overlay** (`BlockOverlay`, VISUALS) — Custom outline and overlay on the block you look at. Turn it off for the normal Minecraft outline.
+- **block-esp** (`BlockESP`, RENDER) — Block ESP
+- **BlockEntity ESP** (`BlockEntityESP`, BASE_FINDING) — Draws boxes around chests, furnaces, signs and every other block entity near you.
+- **boat-noclip** (`BoatNoclip`, MOVEMENT) — Boat Noclip
+- **Boatfly** (`Boatfly`, MOVEMENT) — Fly with a boat. WASD moves, hold the sprint key (Ctrl) and look up or down to change height, jump (Space) gets you out. All keys can be changed in the settings. Servers that do not allow flying can kick you after a few seconds in the air.
+- **BounceMode** (GENERAL)
+- **Capes** (`Capes`, VISUALS) — A SoberClient cape with the logo in different styles and effects. Only you can see it.
+- **chunk-scanner** (`ChunkScannerModule`, BASE_RAID) — Chunk Scanner
+- **ChunkFinder** (`ChunkFinder`, BASE_FINDING) — Highlights Donut SMP chunks that match a rare world signal worth checking.
+- **Clear View** (`ClearView`, VISUALS) — Removes rain and makes water clear when you are in it.
+- **Click GUI** (`ClickGui`, CLIENT) — Opens the module menu.
+- **click-tp** (`ClickTp`, MOVEMENT) — Click TP
+- **Color Sync** (`ColorSync`, CLIENT) — One color wheel for every module color at once.
+- **CombatItems** (GENERAL)
+- **Configs** (`Configs`, CONFIG) — Five configs you can save, activate, rename, delete and share with Export and Import.
+- **Coord Snapper** (`CoordSnapper`, CLIENT) — Writes the coordinates where you died into your chat.
+- **CosmeticAccent** (GENERAL)
+- **Creamy Keys** (`CreamyKeys`, CLIENT) — Every key press sounds like a real creamy mechanical keyboard.
+- **Criticals** (`Criticals`, MOVEMENT) — Every hit on the ground lands as a critical hit.
+- **CsPickaxe** (`CsPickaxe`, VISUALS) — Your pickaxes become a CS knife with the CS inspect, deploy and hit animations. Press the inspect key (F) while holding a pickaxe.
+- **Custom Accessories** (`CustomAccessories`, VISUALS) — The Sober Wings and a crown on your player. While you wear an elytra the normal elytra shows instead of the wings. Only you can see them.
+- **Custom Crosshair** (`CustomCrosshair`, VISUALS) — Replaces the Minecraft crosshair with SoberClient designs in your theme color, with an animated attack indicator.
+- **Custom Glint** (`CustomGlint`, VISUALS) — Custom enchantment glints and the item aura.
+- **Custom Inventory** (`CustomInventory`, CLIENT) — Recolors inventories to match your sky and client.
+- **Custom Models** (`CustomModels`, VISUALS) — Swaps pickaxes or any item for your own 3D models or item packs like Fortnite Pack and Watery.
+- **Custom Skin** (`CustomSkin`, VISUALS) — Shows your own 3D model instead of your player, with moving arms and legs. Only you can see it.
+- **Custom Totems** (`CustomTotems`, VISUALS) — Swaps the totem of undying for one of many totem styles, in your hand, your inventory and when a totem pops.
+- **Dialogs** (GENERAL)
+- **discord-presence** (`DiscordPresence`, CLIENT) — Discord Presence
+- **elytra-fly** (`ElytraFly`, MOVEMENT) — Elytra Fly
+- **elytra-swap** (`ElytraSwap`, MOVEMENT) — Elytra Swap
+- **ElytraFlightMode** (GENERAL)
+- **ElytraFlightModes** (GENERAL)
+- **ElytraFlyInventory** (GENERAL)
+- **entity-control** (`EntityControl`, MOVEMENT) — Entity Control
+- **entity-speed** (`EntitySpeed`, MOVEMENT) — Entity Speed
+- **EntityControlVehicleHook** (GENERAL)
+- **Fake Pay** (`FakePay`, DONUT) — While it is on, /pay <player> <amount> is not sent to the server and only shows the pay message in your own chat and action bar. /fakepay send and /fakepay receive show a message without paying. Nothing is sent and nobody else sees it.
+- **Fake Stats** (`FakeStats`, DONUT) — Changes your money, shards, kills, deaths and playtime on the scoreboard. Only you see it.
+- **Fast Use** (`FastUse`, COMBAT) — Removes the delay between placing blocks and throwing items while you hold right click.
+- **fly** (`Fly`, MOVEMENT) — Fly
+- **Fly Speed** (`FlySpeed`, MOVEMENT) — Fly faster with an elytra and in creative mode.
+- **fps-booster** (`FpsBooster`, CLIENT) — FPS Booster
+- **Freecam** (`Freecam`, VISUALS) — Fly the camera freely while your player stays where it is.
+- **Freelook** (`Freelook`, VISUALS) — Look around your player without turning. The camera goes through walls and zooms with the mouse wheel.
+- **Fullbright** (`Fullbright`, VISUALS) — Makes the whole game bright, even in caves and at night.
+- **Glass** (`Glass`, VISUALS) — Players, their armor and all items made of clear glass with glowing edges. Only you can see it.
+- **Gui** (GENERAL)
+- **Hitbox** (`Hitbox`, COMBAT) — Makes the hitboxes of players and mobs bigger, so they are easier to hit.
+- **Home Reset** (`HomeReset`, DONUT) — Deletes a home and sets it again where you stand, with one key press.
+- **home-meta** (`HomeMeta`, BASE_RAID) — Home Meta
+- **hotkeys** (`Hotkeys`, CLIENT) — Hotkeys
+- **HUD** (`Hud`, CLIENT) — Watermark, stats, radar, module list, keystrokes, staff list and notifications.
+- **Inventory HUD** (`InventoryHud`, CLIENT) — Movable inventory grid for the HUD editor.
+- **jesus** (`Jesus`, MOVEMENT) — Jesus
+- **Jump Circles** (`JumpCircles`, VISUALS) — A glowing SoberClient circle spreads out on the ground under you every time you jump.
+- **Key Homesetter** (`KeyHomesetter`, DONUT) — Sets a home where you stand each time you press the key.
+- **Key Pearl** (`KeyPearl`, COMBAT) — Throws an ender pearl from your hotbar with one key press.
+- **Kill Aura** (`KillAura`, MOVEMENT) — Hits the closest player or mob around you on its own.
+- **Light Finder** (`LightFinder`, BASE_FINDING) — Renders block light sections for base finding.
+- **light-debug** (`LightEsp`, BASE_RAID) — Light Debug
+- **MacroWorker** (GENERAL)
+- **Main Menu** (`MainMenu`, CLIENT) — Custom SoberClient title screen with an intro animation.
+- **Media Hider** (`MediaHider`, CLIENT) — Covers your inventory and hotbar with the SoberClient banner, for videos and streams.
+- **Motion Blur** (`MotionBlur`, VISUALS) — Smooth motion blur on the world when you move or turn. The HUD and menus stay sharp.
+- **Motion Scanner** (`MotionScanner`, BASE_FINDING) — Lights up chunks where something is happening right now: chests and doors opening, furnaces running, blocks being placed or broken, items, carts and block sounds.
+- **Name Tags** (`NameTags`, VISUALS) — Shows your own name tag and lets you change the name you see for yourself.
+- **netherite-finder** (`NetheriteFinder`, DONUT) — Netherite Finder
+- **NetheriteVisuals** (GENERAL)
+- **No Fall** (`NoFall`, MOVEMENT) — You take no fall damage.
+- **no-jump-delay** (`NoJumpDelay`, MOVEMENT) — No Jump Delay
+- **panic-pay** (`PanicPay`, DONUT_MACROS) — Panic Order/Pay
+- **Pitch40Mode** (GENERAL)
+- **Player ESP** (`PlayerESP`, BASE_FINDING) — Highlights other players and notifies you when someone shows up.
+- **Player Xray** (`SkeletonESP`, BASE_FINDING) — Shows the glowing skeleton inside every player like an X-ray, through their skin and through walls.
+- **Product** (GENERAL)
+- **Reach** (`Reach`, MOVEMENT) — Lets you hit players and reach blocks from further away.
+- **region-map** (`RegionMap`, CLIENT) — Region Map
+- **Relog Method** (`RelogMethod`, DONUT) — Logs out when you reach a set height or press your relog key, and joins again right away.
+- **render-distance-toggle** (`RenderDistanceToggle`, BASE_RAID) — Render Distance Toggle
+- **RTP Method** (`RtpMethod`, DONUT) — Runs a random teleport command again and again until you land as close to 0 0 as it gets.
+- **Seed Chunk Finder** (`SeedChunkFinder`, BASE_FINDING) — Finds player placed deepslate using the server seed.
+- **ServerText** (GENERAL)
+- **Shield Breaker** (`ShieldBreaker`, COMBAT) — Hits a player who blocks with a shield using an axe from your hotbar, which disables the shield.
+- **skin-change** (`SkinChange`, MISC) — Skin Change
+- **Sky** (`Sky`, VISUALS) — Animated aurora, galaxy, anime, storm sea, blood moon, petal dusk, event horizon, frost halo, firefly night, candy clouds, nebula bloom, ashen squall, nightshade, phantom mist, synthwave, black hole, sakura, underwater, cyberpunk and Sober skies. Sober is a black night with the glowing discord.gg/Soberclient around the horizon.
+- **sneak** (`Sneak`, MOVEMENT) — Sneak
+- **Spawner Beam** (`SpawnerBeam`, BASE_FINDING) — Shoots a beacon like beam into the sky above every mob spawner.
+- **speed** (`Speed`, MOVEMENT) — Speed
+- **Speed Mine** (`SpeedMine`, MOVEMENT) — Mines blocks faster. Servers with an anticheat can flag it, so keep the speed low there.
+- **SpeedMode** (GENERAL)
+- **spider** (`Spider`, MOVEMENT) — Spider
+- **spotify-player** (`SpotifyPlayer`, CLIENT) — Spotify Player
+- **sprint** (`Sprint`, MOVEMENT) — Sprint
+- **Staff Live** (`StaffLive`, DONUT) — Notifies you when Pastagamer08, W1zox_ or Munkerlich goes live on TikTok or YouTube.
+- **Step Tiles** (`StepTiles`, VISUALS) — The blocks you walk on light up as glowing tiles and slowly fade out.
+- **Storage ESP** (`StorageESP`, BASE_FINDING) — Highlights chests, barrels, shulkers
+- **StrafeSpeedMode** (GENERAL)
+- **sus-chunks** (`SusChunk`, BASE_RAID) — SusChunks
+- **Suspicious ESP** (`SuspiciousESP`, BASE_FINDING) — Highlights suspicious entities and blocks.
+- **Swing Animations** (`SwingAnimations`, VISUALS) — Custom swing animations, swing speed and item position.
+- **Target HUD** (`TargetHud`, VISUALS) — A card pinned right beside whoever you fight, with health, weapon, distance, combo and hits.
+- **tracers** (`Tracers`, RENDER) — Tracers
+- **trident-boost** (`TridentBoost`, MOVEMENT) — Trident Boost
+- **Trigger Bot** (`TriggerBot`, COMBAT) — Hits the player or mob under your crosshair as soon as your attack is charged.
+- **Tunnel Hole ESP** (`TunnelHoleESP`, BASE_FINDING) — Shows long vertical 1x1 and 3x1 shafts to check if someone already found a base.
+- **VanillaMode** (GENERAL)
+- **VanillaSpeedMode** (GENERAL)
+- **Velocity** (`Velocity`, MOVEMENT) — Takes away the knockback you get from hits and explosions.
+- **Weather Notifier** (`WeatherNotifier`, VISUALS) — Notifies you when the weather changes.
+- **Zoom** (`Zoom`, VISUALS) — Hold your zoom key (C) to zoom in like a spyglass. Scroll while zooming to zoom further.

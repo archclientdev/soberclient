@@ -1,0 +1,125 @@
+{
+  "menu_theme": {
+    "sounds": [
+      {
+        "name": "sober:menu_theme",
+        "stream": true
+      }
+    ]
+  },
+  "ui.silk_nav": {
+    "sounds": [
+      "sober:ui/silk_nav"
+    ]
+  },
+  "ui.silk_on": {
+    "sounds": [
+      "sober:ui/silk_on"
+    ]
+  },
+  "ui.silk_off": {
+    "sounds": [
+      "sober:ui/silk_off"
+    ]
+  },
+  "ui.silk_type": {
+    "sounds": [
+      "sober:ui/silk_type"
+    ]
+  },
+  "ui.silk_select": {
+    "sounds": [
+      "sober:ui/silk_select"
+    ]
+  },
+  "ui.silk_hover": {
+    "sounds": [
+      "sober:ui/silk_hover"
+    ]
+  },
+  "ui.silk_open": {
+    "sounds": [
+      "sober:ui/silk_open"
+    ]
+  },
+  "ui.silk_close": {
+    "sounds": [
+      "sober:ui/silk_close"
+    ]
+  },
+  "ui.glide_open": {
+    "sounds": [
+      "sober:ui/glide_open"
+    ]
+  },
+  "ui.glide_close": {
+    "sounds": [
+      "sober:ui/glide_close"
+    ]
+  },
+  "ui.glide_on": {
+    "sounds": [
+      "sober:ui/glide_on"
+    ]
+  },
+  "ui.glide_off": {
+    "sounds": [
+      "sober:ui/glide_off"
+    ]
+  },
+  "ui.glide_type": {
+    "sounds": [
+      "sober:ui/glide_type"
+    ]
+  },
+  "ui.glide_click": {
+    "sounds": [
+      "sober:ui/glide_click"
+    ]
+  },
+  "ui.glide_check_on": {
+    "sounds": [
+      "sober:ui/glide_check_on"
+    ]
+  },
+  "ui.glide_check_off": {
+    "sounds": [
+      "sober:ui/glide_check_off"
+    ]
+  },
+  "ui.glide_hover": {
+    "sounds": [
+      "sober:ui/glide_hover"
+    ]
+  },
+  "ui.pulse_on": {
+    "sounds": [
+      "sober:ui/pulse_on"
+    ]
+  },
+  "ui.pulse_off": {
+    "sounds": [
+      "sober:ui/pulse_off"
+    ]
+  },
+  "ui.pulse_swish": {
+    "sounds": [
+      "sober:ui/pulse_swish"
+    ]
+  },
+  "ui.pulse_open": {
+    "sounds": [
+      "sober:ui/pulse_open"
+    ]
+  },
+  "ui.pulse_close": {
+    "sounds": [
+      "sober:ui/pulse_close"
+    ]
+  },
+  "ui.pulse_check": {
+    "sounds": [
+      "sober:ui/pulse_check"
+    ]
+  }
+}

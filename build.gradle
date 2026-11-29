@@ -1,0 +1,62 @@
+// ============================================================================
+//  SoberClient (Minecraft 1.21.11) — offline build
+//  Run scripts/setup.sh once to download Minecraft + intermediary mappings +
+//  libraries and to apply Fabric API access wideners. `gradlew build` then
+//  compiles the full source tree and packages an installable Fabric mod jar.
+// ============================================================================
+apply plugin: 'base'
+
+import java.nio.file.Files
+
+def mcJar = file('minecraft/mc-intermediary-aw.jar')
+def outDir = file('build')
+def classesDir = new File(outDir, 'classes')
+def finalJar = new File(outDir, 'libs/soberclient-1.0.0.jar')
+
+def dependencyJars = files(
+        fileTree('libs').matching { include '*.jar' },
+        fileTree('fa-jars').matching { include '*.jar' }.files,
+        file('libs/fabric-loader.jar'),
+        file('libs/sponge-mixin.jar'),
+        file('libs/mixinextras-fabric.jar')
+)
+
+dependencies {
+    implementation files(mcJar)
+    implementation files(new File('libs').listFiles() ?: new File[0])
+}
+
+// --- compile ---------------------------------------------------------------
+def compileTask = tasks.register('compileSober', JavaCompile) { t ->
+    source = fileTree('src/main/java')
+    destinationDirectory = classesDir
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+    options.encoding = 'UTF-8'
+    classpath = files(mcJar) + files(fileTree('libs').matching { include '*.jar' }) +
+            files(fileTree('fa-jars').matching { include '*.jar' }) +
+            files(file('libs/sponge-mixin.jar'), file('libs/fabric-loader.jar'), file('libs/mixinextras-fabric.jar'))
+    // objectweb.asm comes with the gradle distribution's toolchain; provide ours if present
+    def asm = file('libs/asm.jar')
+    if (asm.exists()) t.classpath += files(asm)
+}
+
+// --- package ---------------------------------------------------------------
+def packageTask = tasks.register('packageSober', Jar) { t ->
+    dependsOn compileTask
+    archiveFileName = 'soberclient-1.0.0.jar'
+    destinationDirectory = new File(outDir, 'libs')
+    from(classesDir)
+    from('src/main/resources')
+    doLast {
+        println "built: ${finalJar}"
+    }
+}
+
+tasks.register('build') { t ->
+    dependsOn packageTask
+}
+
+tasks.register('clean', Delete) { t ->
+    delete outDir
+}

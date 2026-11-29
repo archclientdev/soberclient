@@ -1,0 +1,8 @@
+build/
+.gradle/
+minecraft/
+libs/
+fa-jars/
+dl/
+tools/tiny-remapper-fat.jar
+*.log
