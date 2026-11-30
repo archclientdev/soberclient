@@ -49,7 +49,11 @@ The full module catalogue lives in [docs/MODULES.md](docs/MODULES.md).
 ```text
 src/main/java/       full reconstructed sources (dev.sober.*)
 src/main/resources/  fabric.mod.json, mixin configs, assets, shaders, sounds
-docs/MODULES.md      module reference generated from the sources
+docs/MODULES.md          module reference generated from the sources
+docs/MIXINS.md           the 119 mixin/accessor hooks with real names
+docs/DECOMPILE-NOTES.md  how this tree was reconstructed from the jar
+NOTICE.md            third-party credits and licenses (SkyFX, Anubis, Odin, fonts)
+FONT-LICENSES.txt    full license texts of the bundled typefaces
 tools/AwApply.java   minimal access-widener applier used by the build
 scripts/setup.sh     downloads Minecraft 1.21.11 + intermediary + libraries,
                      applies Fabric API access wideners to the Minecraft jar
