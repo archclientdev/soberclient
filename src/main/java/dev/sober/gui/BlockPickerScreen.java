@@ -69,17 +69,17 @@ extends class_437 {
     private int columns;
     private int rows;
 
-    public BlockPickerScreen(class_437 parent, BlockListSetting setting) {
+    public BlockPickerScreen(class_437 class_4372, BlockListSetting blockListSetting) {
         super((class_2561)class_2561.method_43470((String)"Select blocks"));
-        this.parent = parent;
-        this.setting = setting;
+        this.parent = class_4372;
+        this.setting = blockListSetting;
         if (allBlocks == null) {
             allBlocks = new ArrayList<class_2248>();
-            for (class_2248 block : class_7923.field_41175) {
-                if (block.method_8389() == class_1802.field_8162) continue;
-                allBlocks.add(block);
+            for (class_2248 class_22483 : class_7923.field_41175) {
+                if (class_22483.method_8389() == class_1802.field_8162) continue;
+                allBlocks.add(class_22483);
             }
-            allBlocks.sort(Comparator.comparing(b -> b.method_9518().getString()));
+            allBlocks.sort(Comparator.comparing(class_22482 -> class_22482.method_9518().getString()));
         }
         this.filter();
     }
@@ -90,15 +90,15 @@ extends class_437 {
 
     private void filter() {
         this.shown.clear();
-        String query = this.search.toLowerCase(Locale.ROOT);
-        for (class_2248 block : allBlocks) {
-            if (this.onlySelected && !this.setting.contains(block)) continue;
-            if (!query.isEmpty()) {
-                String name = block.method_9518().getString().toLowerCase(Locale.ROOT);
-                String id = class_7923.field_41175.method_10221(block).method_12832();
-                if (!name.contains(query) && !id.contains(query.replace(' ', '_'))) continue;
+        String string = this.search.toLowerCase(Locale.ROOT);
+        for (class_2248 class_22482 : allBlocks) {
+            if (this.onlySelected && !this.setting.contains(class_22482)) continue;
+            if (!string.isEmpty()) {
+                String string2 = class_22482.method_9518().getString().toLowerCase(Locale.ROOT);
+                String string3 = class_7923.field_41175.method_10221((Object)class_22482).method_12832();
+                if (!string2.contains(string) && !string3.contains(string.replace(' ', '_'))) continue;
             }
-            this.shown.add(block);
+            this.shown.add(class_22482);
         }
         this.scroll = Math.min(this.scroll, this.maxScroll());
     }
@@ -113,236 +113,247 @@ extends class_437 {
     }
 
     private float maxScroll() {
-        int totalRows = (this.shown.size() + Math.max(1, this.columns) - 1) / Math.max(1, this.columns);
-        return Math.max(0, (totalRows - this.rows) * 22);
+        int n = (this.shown.size() + Math.max(1, this.columns) - 1) / Math.max(1, this.columns);
+        return Math.max(0, (n - this.rows) * 22);
     }
 
-    public void method_25420(class_332 context, int mouseX, int mouseY, float deltaTicks) {
-        context.method_25296(0, 0, this.field_22789, this.field_22790, 0x50000000, -1879048192);
+    public void method_25420(class_332 class_3322, int n, int n2, float f) {
+        class_3322.method_25296(0, 0, this.field_22789, this.field_22790, 0x50000000, -1879048192);
     }
 
-    public void method_25394(class_332 context, int mouseX, int mouseY, float deltaTicks) {
-        float max;
-        int first;
-        boolean filterHover;
+    public void method_25394(class_332 class_3322, int n, int n2, float f) {
+        int n3;
+        int n4;
+        float f2;
+        Integer n5;
+        boolean bl;
+        int n6;
+        int n7;
+        int n8;
+        int n9;
+        int n10;
+        boolean bl2;
+        int n11;
+        int n12;
         this.layout();
-        long now = System.nanoTime();
-        float delta = Math.min(0.1f, (float)(now - this.lastFrame) / 1.0E9f);
-        this.lastFrame = now;
-        float t = Math.min(1.0f, (float)(now - this.opened) / 2.6E8f);
-        float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t) * (1.0f - t);
-        this.shownScroll = MenuKit.approach(this.shownScroll, this.scroll, 16.0f, delta);
-        int accent = Theme.accent();
-        Matrix3x2fStack matrices = context.method_51448();
-        matrices.pushMatrix();
-        float s = 0.96f + 0.04f * ease;
-        matrices.translate((float)this.field_22789 / 2.0f, (float)this.field_22790 / 2.0f + (1.0f - ease) * 6.0f);
-        matrices.scale(s, s);
-        matrices.translate((float)(-this.field_22789) / 2.0f, (float)(-this.field_22790) / 2.0f);
-        int fade = Math.round(255.0f * ease);
+        long l = System.nanoTime();
+        float f3 = Math.min(0.1f, (float)(l - this.lastFrame) / 1.0E9f);
+        this.lastFrame = l;
+        float f4 = Math.min(1.0f, (float)(l - this.opened) / 2.6E8f);
+        float f5 = 1.0f - (1.0f - f4) * (1.0f - f4) * (1.0f - f4) * (1.0f - f4);
+        this.shownScroll = MenuKit.approach(this.shownScroll, this.scroll, 16.0f, f3);
+        int n13 = Theme.accent();
+        Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+        matrix3x2fStack.pushMatrix();
+        float f6 = 0.96f + 0.04f * f5;
+        matrix3x2fStack.translate((float)this.field_22789 / 2.0f, (float)this.field_22790 / 2.0f + (1.0f - f5) * 6.0f);
+        matrix3x2fStack.scale(f6, f6);
+        matrix3x2fStack.translate((float)(-this.field_22789) / 2.0f, (float)(-this.field_22790) / 2.0f);
+        int n14 = Math.round(255.0f * f5);
         for (int i = 0; i < 4; ++i) {
-            int spread = 7 - i * 2;
-            Smooth.rect(context, this.px - spread, this.py - spread + 3, this.pw + spread * 2, this.ph + spread * 2, 12 + spread, (new int[]{12, 20, 30, 42})[i] * fade / 255 << 24);
+            n12 = 7 - i * 2;
+            Smooth.rect(class_3322, this.px - n12, this.py - n12 + 3, this.pw + n12 * 2, this.ph + n12 * 2, 12 + n12, (new int[]{12, 20, 30, 42})[i] * n14 / 255 << 24);
         }
-        Smooth.rect(context, this.px, this.py, this.pw, this.ph, 12, BlockPickerScreen.withAlpha(Theme.panelSolid(242), fade));
-        Smooth.outline(context, this.px, this.py, this.pw, this.ph, 12, BlockPickerScreen.withAlpha(0x14FFFFFF, fade));
-        context.method_51439(this.field_22793, Theme.bold(Theme.label(this.setting.name)), this.px + 12, this.py + 10, BlockPickerScreen.withAlpha(Theme.text(), fade), false);
-        String count = ((Set)this.setting.get()).size() + " selected";
-        context.method_51439(this.field_22793, Theme.text(Theme.label(count)), this.px + this.pw - 12 - this.field_22793.method_27525((class_5348)Theme.text(Theme.label(count))), this.py + 10, BlockPickerScreen.withAlpha(BlockPickerScreen.lerp(-6383190, accent, 0.6f), fade), false);
-        int sx = this.px + 12;
-        int sy = this.py + 26;
-        int sw = this.pw - 24 - 74;
-        int sh = 18;
-        Smooth.rect(context, sx, sy, sw, sh, 9, BlockPickerScreen.withAlpha(0x1AFFFFFF, fade));
-        Smooth.outline(context, sx, sy, sw, sh, 9, BlockPickerScreen.withAlpha(this.search.isEmpty() ? 0x12FFFFFF : accent & 0xFFFFFF | 0xA0000000, fade));
-        class_2561 searchText = this.search.isEmpty() ? Theme.text(Theme.label("Search blocks...")) : class_2561.method_43470((String)this.search).method_10862(Theme.style());
-        context.method_51439(this.field_22793, searchText, sx + 9, sy + 5, BlockPickerScreen.withAlpha(this.search.isEmpty() ? -8618872 : Theme.text(), fade), false);
+        Smooth.rect(class_3322, this.px, this.py, this.pw, this.ph, 12, BlockPickerScreen.withAlpha(Theme.panelSolid(242), n14));
+        Smooth.outline(class_3322, this.px, this.py, this.pw, this.ph, 12, BlockPickerScreen.withAlpha(0x14FFFFFF, n14));
+        class_3322.method_51439(this.field_22793, Theme.bold(Theme.label(this.setting.name)), this.px + 12, this.py + 10, BlockPickerScreen.withAlpha(Theme.text(), n14), false);
+        String string = ((Set)this.setting.get()).size() + " selected";
+        class_3322.method_51439(this.field_22793, Theme.text(Theme.label(string)), this.px + this.pw - 12 - this.field_22793.method_27525((class_5348)Theme.text(Theme.label(string))), this.py + 10, BlockPickerScreen.withAlpha(BlockPickerScreen.lerp(-6383190, n13, 0.6f), n14), false);
+        n12 = this.px + 12;
+        int n15 = this.py + 26;
+        int n16 = this.pw - 24 - 74;
+        int n17 = 18;
+        Smooth.rect(class_3322, n12, n15, n16, n17, 9, BlockPickerScreen.withAlpha(0x1AFFFFFF, n14));
+        Smooth.outline(class_3322, n12, n15, n16, n17, 9, BlockPickerScreen.withAlpha(this.search.isEmpty() ? 0x12FFFFFF : n13 & 0xFFFFFF | 0xA0000000, n14));
+        class_2561 class_25612 = this.search.isEmpty() ? Theme.text(Theme.label("Search blocks...")) : class_2561.method_43470((String)this.search).method_10862(Theme.style());
+        class_3322.method_51439(this.field_22793, class_25612, n12 + 9, n15 + 5, BlockPickerScreen.withAlpha(this.search.isEmpty() ? -8618872 : Theme.text(), n14), false);
         if (!this.search.isEmpty() && System.currentTimeMillis() / 530L % 2L == 0L) {
-            int cx = sx + 10 + this.field_22793.method_27525((class_5348)searchText);
-            context.method_25294(cx, sy + 4, cx + 1, sy + 13, BlockPickerScreen.withAlpha(Theme.text(), fade));
+            n11 = n12 + 10 + this.field_22793.method_27525((class_5348)class_25612);
+            class_3322.method_25294(n11, n15 + 4, n11 + 1, n15 + 13, BlockPickerScreen.withAlpha(Theme.text(), n14));
         }
-        int fx = sx + sw + 6;
-        int fw = 68;
-        boolean bl = filterHover = mouseX >= fx && mouseX < fx + fw && mouseY >= sy && mouseY < sy + sh;
-        Smooth.rect(context, fx, sy, fw, sh, 9, BlockPickerScreen.withAlpha(this.onlySelected ? accent & 0xFFFFFF | 0x50000000 : (filterHover ? 0x24FFFFFF : 0x1AFFFFFF), fade));
-        class_2561 filterText = Theme.text(Theme.label("Selected"));
-        context.method_51439(this.field_22793, filterText, fx + (fw - this.field_22793.method_27525((class_5348)filterText)) / 2, sy + 5, BlockPickerScreen.withAlpha(this.onlySelected ? -1 : -4934466, fade), false);
-        int gx = this.px + 12 + (this.pw - 24 - this.columns * 22) / 2;
-        int gy = this.py + 54;
-        int gh = this.rows * 22;
-        context.method_44379(this.px + 2, gy - 2, this.px + this.pw - 2, gy + gh + 2);
-        class_2248 hovered = null;
-        for (int i = first = Math.max(0, (int)(this.shownScroll / 22.0f) * this.columns); i < this.shown.size(); ++i) {
-            boolean hover;
-            int col = i % this.columns;
-            int row = i / this.columns;
-            int cx = gx + col * 22;
-            int cy = gy + row * 22 - Math.round(this.shownScroll);
-            if (cy > gy + gh) break;
-            class_2248 block = this.shown.get(i);
-            boolean selected = this.setting.contains(block);
-            boolean bl2 = hover = mouseX >= cx && mouseX < cx + 22 && mouseY >= cy && mouseY < cy + 22 && mouseY >= gy && mouseY < gy + gh;
-            if (hover) {
-                hovered = block;
+        n11 = n12 + n16 + 6;
+        int n18 = 68;
+        boolean bl3 = bl2 = n >= n11 && n < n11 + n18 && n2 >= n15 && n2 < n15 + n17;
+        Smooth.rect(class_3322, n11, n15, n18, n17, 9, BlockPickerScreen.withAlpha(this.onlySelected ? n13 & 0xFFFFFF | 0x50000000 : (bl2 ? 0x24FFFFFF : 0x1AFFFFFF), n14));
+        class_2561 class_25613 = Theme.text(Theme.label("Selected"));
+        class_3322.method_51439(this.field_22793, class_25613, n11 + (n18 - this.field_22793.method_27525((class_5348)class_25613)) / 2, n15 + 5, BlockPickerScreen.withAlpha(this.onlySelected ? -1 : -4934466, n14), false);
+        int n19 = this.px + 12 + (this.pw - 24 - this.columns * 22) / 2;
+        int n20 = this.py + 54;
+        int n21 = this.rows * 22;
+        class_3322.method_44379(this.px + 2, n20 - 2, this.px + this.pw - 2, n20 + n21 + 2);
+        class_2248 class_22482 = null;
+        for (int i = n10 = Math.max(0, (int)(this.shownScroll / 22.0f) * this.columns); i < this.shown.size(); ++i) {
+            n9 = i % this.columns;
+            n8 = i / this.columns;
+            n7 = n19 + n9 * 22;
+            int n22 = n20 + n8 * 22 - Math.round(this.shownScroll);
+            if (n22 > n20 + n21) break;
+            class_2248 class_22483 = this.shown.get(i);
+            n6 = this.setting.contains(class_22483);
+            boolean bl4 = bl = n >= n7 && n < n7 + 22 && n2 >= n22 && n2 < n22 + 22 && n2 >= n20 && n2 < n20 + n21;
+            if (bl) {
+                class_22482 = class_22483;
             }
-            if (selected) {
-                Smooth.rect(context, cx + 1, cy + 1, 20, 20, 6, BlockPickerScreen.withAlpha(accent & 0xFFFFFF | 0x55000000, fade));
-                Smooth.outline(context, cx + 1, cy + 1, 20, 20, 6, BlockPickerScreen.withAlpha(accent & 0xFFFFFF | 0xC0000000, fade));
-            } else if (hover) {
-                Smooth.rect(context, cx + 1, cy + 1, 20, 20, 6, BlockPickerScreen.withAlpha(0x1CFFFFFF, fade));
+            if (n6 != 0) {
+                Smooth.rect(class_3322, n7 + 1, n22 + 1, 20, 20, 6, BlockPickerScreen.withAlpha(n13 & 0xFFFFFF | 0x55000000, n14));
+                Smooth.outline(class_3322, n7 + 1, n22 + 1, 20, 20, 6, BlockPickerScreen.withAlpha(n13 & 0xFFFFFF | 0xC0000000, n14));
+            } else if (bl) {
+                Smooth.rect(class_3322, n7 + 1, n22 + 1, 20, 20, 6, BlockPickerScreen.withAlpha(0x1CFFFFFF, n14));
             }
-            if (fade > 150) {
-                context.method_51427(new class_1799((class_1935)block.method_8389()), cx + 3, cy + 3);
+            if (n14 > 150) {
+                class_3322.method_51427(new class_1799((class_1935)class_22483.method_8389()), n7 + 3, n22 + 3);
             }
-            Integer custom = this.setting.color(block);
-            if (selected && custom != null) {
-                Smooth.rect(context, cx + 22 - 8, cy + 22 - 8, 6, 6, 3, BlockPickerScreen.withAlpha(0xFF000000 | custom, fade));
-                Smooth.outline(context, cx + 22 - 8, cy + 22 - 8, 6, 6, 3, BlockPickerScreen.withAlpha(-1056964609, fade));
+            n5 = this.setting.color(class_22483);
+            if (n6 != 0 && n5 != null) {
+                Smooth.rect(class_3322, n7 + 22 - 8, n22 + 22 - 8, 6, 6, 3, BlockPickerScreen.withAlpha(0xFF000000 | n5, n14));
+                Smooth.outline(class_3322, n7 + 22 - 8, n22 + 22 - 8, 6, 6, 3, BlockPickerScreen.withAlpha(-1056964609, n14));
             }
-            if (block != this.focused) continue;
-            Smooth.outline(context, cx, cy, 22, 22, 7, BlockPickerScreen.withAlpha(-1, fade));
+            if (class_22483 != this.focused) continue;
+            Smooth.outline(class_3322, n7, n22, 22, 22, 7, BlockPickerScreen.withAlpha(-1, n14));
         }
-        context.method_44380();
+        class_3322.method_44380();
         if (this.shown.isEmpty()) {
-            class_2561 empty = Theme.text(Theme.label(this.onlySelected ? "No blocks selected" : "Nothing found"));
-            context.method_51439(this.field_22793, empty, this.px + (this.pw - this.field_22793.method_27525((class_5348)empty)) / 2, gy + gh / 2 - 4, BlockPickerScreen.withAlpha(-8618872, fade), false);
+            class_2561 class_25614 = Theme.text(Theme.label(this.onlySelected ? "No blocks selected" : "Nothing found"));
+            class_3322.method_51439(this.field_22793, class_25614, this.px + (this.pw - this.field_22793.method_27525((class_5348)class_25614)) / 2, n20 + n21 / 2 - 4, BlockPickerScreen.withAlpha(-8618872, n14), false);
         }
-        if ((max = this.maxScroll()) > 0.0f) {
-            int trackH = gh;
-            int thumbH = Math.max(18, Math.round((float)trackH * ((float)gh / ((float)gh + max))));
-            int thumbY = gy + Math.round((float)(trackH - thumbH) * (this.shownScroll / max));
-            Smooth.rect(context, this.px + this.pw - 7, thumbY, 3, thumbH, 1, BlockPickerScreen.withAlpha(0x40FFFFFF, fade));
+        if ((f2 = this.maxScroll()) > 0.0f) {
+            n9 = n21;
+            n8 = Math.max(18, Math.round((float)n9 * ((float)n21 / ((float)n21 + f2))));
+            n7 = n20 + Math.round((float)(n9 - n8) * (this.shownScroll / f2));
+            Smooth.rect(class_3322, this.px + this.pw - 7, n7, 3, n8, 1, BlockPickerScreen.withAlpha(0x40FFFFFF, n14));
         }
-        int ry = this.py + this.ph - 54 + 4;
+        n9 = this.py + this.ph - 54 + 4;
         if (this.focused != null && this.setting.contains(this.focused)) {
-            boolean autoHover;
-            Object name = this.focused.method_9518().getString();
-            int room = this.paletteX(-1) - this.px - 12 - 6;
-            while (((String)name).length() > 1 && this.field_22793.method_27525((class_5348)Theme.text((String)name)) > room) {
-                name = ((String)name).substring(0, ((String)name).length() - 2) + "\u2026";
+            var31_34 = this.focused.method_9518().getString();
+            n7 = this.paletteX(-1) - this.px - 12 - 6;
+            while (((String)var31_34).length() > 1 && this.field_22793.method_27525((class_5348)Theme.text((String)var31_34)) > n7) {
+                var31_34 = ((String)var31_34).substring(0, ((String)var31_34).length() - 2) + "\u2026";
             }
-            context.method_51439(this.field_22793, Theme.text((String)name), this.px + 12, ry + 4, BlockPickerScreen.withAlpha(Theme.text(), fade), false);
-            Integer current = this.setting.color(this.focused);
-            int ax = this.paletteX(-1);
-            int aw = 30;
-            boolean bl3 = autoHover = mouseX >= ax && mouseX < ax + aw && mouseY >= ry && mouseY < ry + 14 + 2;
-            Smooth.rect(context, ax, ry, aw, 16, 7, BlockPickerScreen.withAlpha(current == null ? accent & 0xFFFFFF | 0x70000000 : (autoHover ? 0x30FFFFFF : 0x1AFFFFFF), fade));
-            class_2561 auto = Theme.text(Theme.label("Auto"));
-            context.method_51439(this.field_22793, auto, ax + (aw - this.field_22793.method_27525((class_5348)auto)) / 2, ry + 4, BlockPickerScreen.withAlpha(-1, fade), false);
-            for (int i = 0; i < PALETTE.length; ++i) {
-                int sx2 = this.paletteX(i);
-                boolean active = current != null && current == PALETTE[i];
-                boolean hover = mouseX >= sx2 && mouseX < sx2 + 14 && mouseY >= ry + 1 && mouseY < ry + 1 + 14;
-                Smooth.rect(context, sx2, ry + 1, 14, 14, 7, BlockPickerScreen.withAlpha(0xFF000000 | PALETTE[i], fade));
-                if (!active && !hover) continue;
-                Smooth.outline(context, sx2 - 2, ry - 1, 18, 18, 9, BlockPickerScreen.withAlpha(active ? -1 : -1862270977, fade));
+            class_3322.method_51439(this.field_22793, Theme.text((String)var31_34), this.px + 12, n9 + 4, BlockPickerScreen.withAlpha(Theme.text(), n14), false);
+            Integer n23 = this.setting.color(this.focused);
+            int n24 = this.paletteX(-1);
+            n6 = 30;
+            boolean bl5 = bl = n >= n24 && n < n24 + n6 && n2 >= n9 && n2 < n9 + 14 + 2;
+            Smooth.rect(class_3322, n24, n9, n6, 16, 7, BlockPickerScreen.withAlpha(n23 == null ? n13 & 0xFFFFFF | 0x70000000 : (bl ? 0x30FFFFFF : 0x1AFFFFFF), n14));
+            n5 = Theme.text(Theme.label("Auto"));
+            class_3322.method_51439(this.field_22793, (class_2561)n5, n24 + (n6 - this.field_22793.method_27525((class_5348)n5)) / 2, n9 + 4, BlockPickerScreen.withAlpha(-1, n14), false);
+            for (n4 = 0; n4 < PALETTE.length; ++n4) {
+                n3 = this.paletteX(n4);
+                boolean bl6 = n23 != null && n23 == PALETTE[n4];
+                boolean bl7 = n >= n3 && n < n3 + 14 && n2 >= n9 + 1 && n2 < n9 + 1 + 14;
+                Smooth.rect(class_3322, n3, n9 + 1, 14, 14, 7, BlockPickerScreen.withAlpha(0xFF000000 | PALETTE[n4], n14));
+                if (!bl6 && !bl7) continue;
+                Smooth.outline(class_3322, n3 - 2, n9 - 1, 18, 18, 9, BlockPickerScreen.withAlpha(bl6 ? -1 : -1862270977, n14));
             }
         } else {
-            class_2561 hint = Theme.text(Theme.label("Right click a block to give it its own color"));
-            context.method_51439(this.field_22793, hint, this.px + 12, ry + 4, BlockPickerScreen.withAlpha(-8618872, fade), false);
+            var31_34 = Theme.text(Theme.label("Right click a block to give it its own color"));
+            class_3322.method_51439(this.field_22793, (class_2561)var31_34, this.px + 12, n9 + 4, BlockPickerScreen.withAlpha(-8618872, n14), false);
         }
-        int fy = this.py + this.ph - 24;
-        class_2561 info = hovered != null ? Theme.text(hovered.method_9518().getString()) : Theme.text(Theme.label("Click to select"));
-        context.method_51439(this.field_22793, info, this.px + 12, fy + 5, BlockPickerScreen.withAlpha(hovered != null ? Theme.text() : -8618872, fade), false);
-        int dw = 54;
-        int dx = this.px + this.pw - 12 - dw;
-        boolean doneHover = mouseX >= dx && mouseX < dx + dw && mouseY >= fy && mouseY < fy + 18;
-        Smooth.rect(context, dx, fy, dw, 18, 9, BlockPickerScreen.withAlpha(accent & 0xFFFFFF | (doneHover ? -805306368 : -1879048192), fade));
-        class_2561 done = Theme.bold(Theme.label("Done"));
-        context.method_51439(this.field_22793, done, dx + (dw - this.field_22793.method_27525((class_5348)done)) / 2, fy + 5, BlockPickerScreen.withAlpha(-1, fade), false);
-        int cw = 50;
-        int cx2 = dx - cw - 6;
-        boolean clearHover = mouseX >= cx2 && mouseX < cx2 + cw && mouseY >= fy && mouseY < fy + 18;
-        Smooth.rect(context, cx2, fy, cw, 18, 9, BlockPickerScreen.withAlpha(clearHover ? 0x30FFFFFF : 0x1AFFFFFF, fade));
-        class_2561 clear = Theme.text(Theme.label("Clear"));
-        context.method_51439(this.field_22793, clear, cx2 + (cw - this.field_22793.method_27525((class_5348)clear)) / 2, fy + 5, BlockPickerScreen.withAlpha(-1775634, fade), false);
-        matrices.popMatrix();
+        int n25 = this.py + this.ph - 24;
+        class_2561 class_25615 = class_22482 != null ? Theme.text(class_22482.method_9518().getString()) : Theme.text(Theme.label("Click to select"));
+        class_3322.method_51439(this.field_22793, class_25615, this.px + 12, n25 + 5, BlockPickerScreen.withAlpha(class_22482 != null ? Theme.text() : -8618872, n14), false);
+        int n26 = 54;
+        int n27 = this.px + this.pw - 12 - n26;
+        n6 = n >= n27 && n < n27 + n26 && n2 >= n25 && n2 < n25 + 18 ? 1 : 0;
+        Smooth.rect(class_3322, n27, n25, n26, 18, 9, BlockPickerScreen.withAlpha(n13 & 0xFFFFFF | (n6 != 0 ? -805306368 : -1879048192), n14));
+        class_2561 class_25616 = Theme.bold(Theme.label("Done"));
+        class_3322.method_51439(this.field_22793, class_25616, n27 + (n26 - this.field_22793.method_27525((class_5348)class_25616)) / 2, n25 + 5, BlockPickerScreen.withAlpha(-1, n14), false);
+        int n28 = 50;
+        n4 = n27 - n28 - 6;
+        n3 = n >= n4 && n < n4 + n28 && n2 >= n25 && n2 < n25 + 18 ? 1 : 0;
+        Smooth.rect(class_3322, n4, n25, n28, 18, 9, BlockPickerScreen.withAlpha(n3 != 0 ? 0x30FFFFFF : 0x1AFFFFFF, n14));
+        class_2561 class_25617 = Theme.text(Theme.label("Clear"));
+        class_3322.method_51439(this.field_22793, class_25617, n4 + (n28 - this.field_22793.method_27525((class_5348)class_25617)) / 2, n25 + 5, BlockPickerScreen.withAlpha(-1775634, n14), false);
+        matrix3x2fStack.popMatrix();
     }
 
-    private int paletteX(int index) {
-        int end = this.px + this.pw - 12;
-        int start = end - PALETTE.length * 18 - 34;
-        return index < 0 ? start : start + 34 + index * 18;
+    private int paletteX(int n) {
+        int n2 = this.px + this.pw - 12;
+        int n3 = n2 - PALETTE.length * 18 - 34;
+        return n < 0 ? n3 : n3 + 34 + n * 18;
     }
 
-    private static int withAlpha(int color, int alpha) {
-        int a = (color >>> 24) * Math.max(0, Math.min(255, alpha)) / 255;
-        return a << 24 | color & 0xFFFFFF;
+    private static int withAlpha(int n, int n2) {
+        int n3 = (n >>> 24) * Math.max(0, Math.min(255, n2)) / 255;
+        return n3 << 24 | n & 0xFFFFFF;
     }
 
-    private static int lerp(int a, int b, float t) {
-        int ar = a >> 16 & 0xFF;
-        int ag = a >> 8 & 0xFF;
-        int ab = a & 0xFF;
-        int br = b >> 16 & 0xFF;
-        int bg = b >> 8 & 0xFF;
-        int bb = b & 0xFF;
-        return 0xFF000000 | (int)((float)ar + (float)(br - ar) * t) << 16 | (int)((float)ag + (float)(bg - ag) * t) << 8 | (int)((float)ab + (float)(bb - ab) * t);
+    private static int lerp(int n, int n2, float f) {
+        int n3 = n >> 16 & 0xFF;
+        int n4 = n >> 8 & 0xFF;
+        int n5 = n & 0xFF;
+        int n6 = n2 >> 16 & 0xFF;
+        int n7 = n2 >> 8 & 0xFF;
+        int n8 = n2 & 0xFF;
+        return 0xFF000000 | (int)((float)n3 + (float)(n6 - n3) * f) << 16 | (int)((float)n4 + (float)(n7 - n4) * f) << 8 | (int)((float)n5 + (float)(n8 - n5) * f);
     }
 
-    public boolean method_25402(class_11909 click, boolean doubled) {
+    public boolean method_25402(class_11909 class_119092, boolean bl) {
+        int n;
+        int n2;
+        int n3;
         this.layout();
-        double mx = click.comp_4798();
-        double my = click.comp_4799();
-        int sy = this.py + 26;
-        int sw = this.pw - 24 - 74;
-        int fx = this.px + 12 + sw + 6;
-        if (mx >= (double)fx && mx < (double)(fx + 68) && my >= (double)sy && my < (double)(sy + 18)) {
+        double d = class_119092.comp_4798();
+        double d2 = class_119092.comp_4799();
+        int n4 = this.py + 26;
+        int n5 = this.pw - 24 - 74;
+        int n6 = this.px + 12 + n5 + 6;
+        if (d >= (double)n6 && d < (double)(n6 + 68) && d2 >= (double)n4 && d2 < (double)(n4 + 18)) {
             this.onlySelected = !this.onlySelected;
             this.scroll = 0.0f;
             this.filter();
             UiSounds.click();
             return true;
         }
-        int fy = this.py + this.ph - 24;
-        int dx = this.px + this.pw - 12 - 54;
-        int cx = dx - 56;
-        if (mx >= (double)dx && mx < (double)(dx + 54) && my >= (double)fy && my < (double)(fy + 18)) {
+        int n7 = this.py + this.ph - 24;
+        int n8 = this.px + this.pw - 12 - 54;
+        int n9 = n8 - 56;
+        if (d >= (double)n8 && d < (double)(n8 + 54) && d2 >= (double)n7 && d2 < (double)(n7 + 18)) {
             this.method_25419();
             return true;
         }
-        if (mx >= (double)cx && mx < (double)(cx + 50) && my >= (double)fy && my < (double)(fy + 18)) {
+        if (d >= (double)n9 && d < (double)(n9 + 50) && d2 >= (double)n7 && d2 < (double)(n7 + 18)) {
             this.setting.clear();
             this.focused = null;
             this.filter();
             UiSounds.click();
             return true;
         }
-        int ry = this.py + this.ph - 54 + 4;
-        if (this.focused != null && this.setting.contains(this.focused) && my >= (double)(ry - 1) && my < (double)(ry + 14 + 3)) {
-            int ax = this.paletteX(-1);
-            if (mx >= (double)ax && mx < (double)(ax + 30)) {
+        int n10 = this.py + this.ph - 54 + 4;
+        if (this.focused != null && this.setting.contains(this.focused) && d2 >= (double)(n10 - 1) && d2 < (double)(n10 + 14 + 3)) {
+            n3 = this.paletteX(-1);
+            if (d >= (double)n3 && d < (double)(n3 + 30)) {
                 this.setting.setColor(this.focused, null);
                 UiSounds.click();
                 return true;
             }
-            for (int i = 0; i < PALETTE.length; ++i) {
-                int sx2 = this.paletteX(i);
-                if (!(mx >= (double)(sx2 - 1)) || !(mx < (double)(sx2 + 14 + 1))) continue;
-                this.setting.setColor(this.focused, PALETTE[i]);
+            for (n2 = 0; n2 < PALETTE.length; ++n2) {
+                n = this.paletteX(n2);
+                if (!(d >= (double)(n - 1)) || !(d < (double)(n + 14 + 1))) continue;
+                this.setting.setColor(this.focused, PALETTE[n2]);
                 UiSounds.click();
                 return true;
             }
         }
-        int gx = this.px + 12 + (this.pw - 24 - this.columns * 22) / 2;
-        int gy = this.py + 54;
-        int gh = this.rows * 22;
-        if (my >= (double)gy && my < (double)(gy + gh) && mx >= (double)gx && mx < (double)(gx + this.columns * 22)) {
-            int row = (int)((my - (double)gy + (double)this.shownScroll) / 22.0);
-            int col = (int)((mx - (double)gx) / 22.0);
-            int index = row * this.columns + col;
-            if (index >= 0 && index < this.shown.size()) {
-                class_2248 block = this.shown.get(index);
-                if (click.method_74245() == 1) {
-                    if (!this.setting.contains(block)) {
-                        this.setting.toggle(block);
+        n3 = this.px + 12 + (this.pw - 24 - this.columns * 22) / 2;
+        n2 = this.py + 54;
+        n = this.rows * 22;
+        if (d2 >= (double)n2 && d2 < (double)(n2 + n) && d >= (double)n3 && d < (double)(n3 + this.columns * 22)) {
+            int n11 = (int)((d2 - (double)n2 + (double)this.shownScroll) / 22.0);
+            int n12 = (int)((d - (double)n3) / 22.0);
+            int n13 = n11 * this.columns + n12;
+            if (n13 >= 0 && n13 < this.shown.size()) {
+                class_2248 class_22482 = this.shown.get(n13);
+                if (class_119092.method_74245() == 1) {
+                    if (!this.setting.contains(class_22482)) {
+                        this.setting.toggle(class_22482);
                     }
-                    this.focused = block;
+                    this.focused = class_22482;
                     UiSounds.click();
                 } else {
-                    this.setting.toggle(block);
-                    this.focused = this.setting.contains(block) ? block : null;
-                    UiSounds.toggle(this.setting.contains(block));
+                    this.setting.toggle(class_22482);
+                    this.focused = this.setting.contains(class_22482) ? class_22482 : null;
+                    UiSounds.toggle(this.setting.contains(class_22482));
                     if (this.onlySelected) {
                         this.filter();
                     }
@@ -350,21 +361,21 @@ extends class_437 {
             }
             return true;
         }
-        if (!(mx < (double)this.px || mx > (double)(this.px + this.pw) || my < (double)this.py || my > (double)(this.py + this.ph))) {
-            return super.method_25402(click, doubled);
+        if (!(d < (double)this.px || d > (double)(this.px + this.pw) || d2 < (double)this.py || d2 > (double)(this.py + this.ph))) {
+            return super.method_25402(class_119092, bl);
         }
         this.method_25419();
         return true;
     }
 
-    public boolean method_25401(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        this.scroll = Math.max(0.0f, Math.min(this.maxScroll(), this.scroll - (float)verticalAmount * 22.0f * 2.0f));
+    public boolean method_25401(double d, double d2, double d3, double d4) {
+        this.scroll = Math.max(0.0f, Math.min(this.maxScroll(), this.scroll - (float)d4 * 22.0f * 2.0f));
         return true;
     }
 
-    public boolean method_25404(class_11908 input) {
-        int key = input.comp_4795();
-        if (key == 256) {
+    public boolean method_25404(class_11908 class_119082) {
+        int n = class_119082.comp_4795();
+        if (n == 256) {
             if (!this.search.isEmpty()) {
                 this.search = "";
                 this.filter();
@@ -373,18 +384,18 @@ extends class_437 {
             }
             return true;
         }
-        if (key == 259 && !this.search.isEmpty()) {
+        if (n == 259 && !this.search.isEmpty()) {
             this.search = this.search.substring(0, this.search.length() - 1);
             this.scroll = 0.0f;
             this.filter();
             return true;
         }
-        return super.method_25404(input);
+        return super.method_25404(class_119082);
     }
 
-    public boolean method_25400(class_11905 input) {
-        if (input.method_74227() && this.search.length() < 32) {
-            this.search = this.search + input.method_74226();
+    public boolean method_25400(class_11905 class_119052) {
+        if (class_119052.method_74227() && this.search.length() < 32) {
+            this.search = this.search + class_119052.method_74226();
             this.scroll = 0.0f;
             this.filter();
             return true;

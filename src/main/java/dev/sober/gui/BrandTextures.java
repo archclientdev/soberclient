@@ -65,7 +65,7 @@ public final class BrandTextures {
             }
         }
         catch (Exception e) {
-            SoberClient.LOG.warn("Could not load SoberClient texture {}", name, e);
+            SoberClient.LOG.warn("Could not load SoberClient texture {}", (Object)name, (Object)e);
         }
         CACHE.put(name, levels);
         return levels;

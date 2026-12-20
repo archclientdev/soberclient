@@ -15,20 +15,20 @@ public class EnumSetting<E extends Enum<E>>
 extends Setting<E> {
     private final E[] values;
 
-    public EnumSetting(String name, String description, E defaultValue) {
-        super(name, description, defaultValue);
-        this.values = defaultValue.getDeclaringClass().getEnumConstants();
+    public EnumSetting(String string, String string2, E e) {
+        super(string, string2, e);
+        this.values = (Enum[])((Enum)e).getDeclaringClass().getEnumConstants();
     }
 
-    public void cycle(boolean forward) {
-        int index = ((Enum)this.value).ordinal() + (forward ? 1 : -1);
-        if (index < 0) {
-            index = this.values.length - 1;
+    public void cycle(boolean bl) {
+        int n = ((Enum)this.value).ordinal() + (bl ? 1 : -1);
+        if (n < 0) {
+            n = this.values.length - 1;
         }
-        if (index >= this.values.length) {
-            index = 0;
+        if (n >= this.values.length) {
+            n = 0;
         }
-        this.set(this.values[index]);
+        this.set(this.values[n]);
     }
 
     @Override
@@ -42,11 +42,11 @@ extends Setting<E> {
     }
 
     @Override
-    public void load(JsonElement element) {
-        if (element.isJsonPrimitive()) {
-            String name = element.getAsString();
+    public void load(JsonElement jsonElement) {
+        if (jsonElement.isJsonPrimitive()) {
+            String string = jsonElement.getAsString();
             for (E e : this.values) {
-                if (!((Enum)e).name().equals(name)) continue;
+                if (!((Enum)e).name().equals(string)) continue;
                 this.value = e;
             }
         }

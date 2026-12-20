@@ -21,7 +21,7 @@ final class ListenerErrorReporter {
         int count = failureCounts.merge(handle, 1, Integer::sum);
         String string = owner = handle.owner() == null ? "<static>" : handle.owner().getClass().getName();
         if (count <= 4) {
-            System.err.println("[SoberEventBus] Listener threw (failure #" + count + "): owner=" + owner + " event=" + event.getClass().getSimpleName() + " stage=" + String.valueOf(handle.stage()) + " priority=" + String.valueOf(handle.priority()));
+            System.err.println("[SoberEventBus] Listener threw (failure #" + count + "): owner=" + owner + " event=" + event.getClass().getSimpleName() + " stage=" + String.valueOf((Object)handle.stage()) + " priority=" + String.valueOf((Object)handle.priority()));
             ex.printStackTrace();
         } else if (count % 256 == 0) {
             System.err.println("[SoberEventBus] Listener still failing (" + count + " total): owner=" + owner + " event=" + event.getClass().getSimpleName() + ": " + String.valueOf(ex));

@@ -164,7 +164,6 @@ implements class_12175 {
     public void ribbon(double ax, double ay, double az, double bx, double by, double bz, int argb, float width, double pixel) {
         double depthA = this.depth(ax, ay, az);
         double depthB = this.depth(bx, by, bz);
-        double t;
         if (!(depthA < 0.05) || !(depthB < 0.05)) {
             if (depthA < 0.05) {
                 t = (0.05 - depthA) / (depthB - depthA);

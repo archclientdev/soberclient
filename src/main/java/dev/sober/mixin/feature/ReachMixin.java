@@ -21,17 +21,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ReachMixin {
     @Inject(method={"method_55755"}, at={@At(value="RETURN")}, cancellable=true)
     private void sober$entityReach(CallbackInfoReturnable<Double> cir) {
-        double extra = Reach.entityExtra((class_1657)(Object)this);
+        double extra = Reach.entityExtra((class_1657)this);
         if (extra > 0.0) {
-            cir.setReturnValue((cir.getReturnValueD() + extra));
+            cir.setReturnValue((Object)(cir.getReturnValueD() + extra));
         }
     }
 
     @Inject(method={"method_55754"}, at={@At(value="RETURN")}, cancellable=true)
     private void sober$blockReach(CallbackInfoReturnable<Double> cir) {
-        double extra = Reach.blockExtra((class_1657)(Object)this);
+        double extra = Reach.blockExtra((class_1657)this);
         if (extra > 0.0) {
-            cir.setReturnValue((cir.getReturnValueD() + extra));
+            cir.setReturnValue((Object)(cir.getReturnValueD() + extra));
         }
     }
 }

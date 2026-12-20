@@ -16,7 +16,6 @@
  */
 package dev.sober.mixin.feature;
 
-import dev.sober.event.impl.ChatSendEvent;
 import dev.sober.event.impl.PacketAppliedEvent;
 import net.minecraft.class_2626;
 import net.minecraft.class_2637;
@@ -32,13 +31,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={class_634.class})
 public abstract class NetworkEventsMixin {
-    @Inject(method={"method_45729"}, at={@At(value="HEAD")}, cancellable=true)
-    private void sober$onSendChat(String message, CallbackInfo ci) {
-        if (ChatSendEvent.dispatch(message)) {
-            ci.cancel();
-        }
-    }
-
     @Inject(method={"method_11120"}, at={@At(value="TAIL")})
     private void sober$afterLogin(class_2678 packet, CallbackInfo ci) {
         PacketAppliedEvent.dispatch(packet);

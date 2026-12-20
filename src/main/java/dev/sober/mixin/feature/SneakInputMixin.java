@@ -27,7 +27,7 @@ public abstract class SneakInputMixin {
     private void sober$forceSneak(CallbackInfo ci) {
         Sneak sneak = Sneak.active;
         if (sneak != null && sneak.doVanilla()) {
-            class_744 input = (class_744)(Object)this;
+            class_744 input = (class_744)this;
             class_10185 keys = input.field_54155;
             if (!keys.comp_3164()) {
                 input.field_54155 = new class_10185(keys.comp_3159(), keys.comp_3160(), keys.comp_3161(), keys.comp_3162(), keys.comp_3163(), true, keys.comp_3165());

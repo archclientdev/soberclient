@@ -2,8 +2,10 @@
  * Decompiled with CFR 0.152.
  * 
  * Could not load the following classes:
+ *  it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap
  *  it.unimi.dsi.fastutil.longs.Long2ObjectMap
  *  net.minecraft.class_1944
+ *  net.minecraft.class_2338
  *  net.minecraft.class_2804
  *  net.minecraft.class_3556
  *  net.minecraft.class_3558
@@ -25,10 +27,12 @@ import dev.sober.setting.ColorSetting;
 import dev.sober.setting.EnumSetting;
 import dev.sober.setting.IntSetting;
 import dev.sober.setting.Setting;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1944;
+import net.minecraft.class_2338;
 import net.minecraft.class_2804;
 import net.minecraft.class_3556;
 import net.minecraft.class_3558;
@@ -42,10 +46,12 @@ extends Module {
     private final Setting<Integer> range = this.add(new IntSetting("Range", "Horizontal range in chunks.", 8, 1, 32));
     private final Setting<Integer> maxBlocks = this.add(new IntSetting("Max Blocks", "Limit of rendered blocks to keep the framerate up.", 20000, 100, 100000));
     private final Setting<Integer> updateInterval = this.add(new IntSetting("Update Interval", "Ticks between light scans.", 20, 1, 200));
+    private final Setting<Show> show;
     private final Setting<ShapeMode> shapeMode;
     private final Setting<Color> dimColor;
     private final Setting<Color> brightColor;
     private volatile List<LitBlock> litBlocks;
+    private volatile List<LitBlock> sources = List.of();
     private int timer;
     private long[] pendingKeys;
     private int pendingIndex;
@@ -54,11 +60,12 @@ extends Module {
     private boolean first;
 
     public LightFinder() {
-        super("Light Finder", "Renders block light sections for base finding.", Category.BASE_FINDING);
+        super("Light Finder", "Finds torches, lanterns and other placed lights underground, through walls, for base finding.", Category.BASE_FINDING);
         this.group("Render");
-        this.shapeMode = this.add(new EnumSetting<ShapeMode>("Shape Mode", "How lit blocks are drawn.", ShapeMode.Lines));
-        this.dimColor = this.add(new ColorSetting("Dim Color", "Color for light level 1.", new Color(40, 40, 50, 80)));
-        this.brightColor = this.add(new ColorSetting("Bright Color", "Color for light level 15.", new Color(255, 255, 50, 120)));
+        this.show = this.add(new EnumSetting<Show>("Show", "Sources marks each light (torch, lantern, glowstone). Lit Area outlines the space they light up.", Show.Sources));
+        this.shapeMode = this.add(new EnumSetting<ShapeMode>("Shape Mode", "How the lit area is drawn.", ShapeMode.Sides)).visible(() -> this.show.get() != Show.Sources);
+        this.dimColor = this.add(new ColorSetting("Dim Color", "Color for light level 1.", new Color(255, 170, 60, 40)));
+        this.brightColor = this.add(new ColorSetting("Bright Color", "Color for light level 15.", new Color(255, 214, 90, 150)));
         this.litBlocks = List.of();
         this.perTick = 1;
     }
@@ -67,6 +74,7 @@ extends Module {
     public void onEnable() {
         this.timer = 0;
         this.litBlocks = List.of();
+        this.sources = List.of();
         this.pendingKeys = null;
         this.building = null;
         this.first = true;
@@ -152,15 +160,58 @@ extends Module {
             }
         }
         if (full || arrays == null || this.pendingIndex >= this.pendingKeys.length) {
-            this.litBlocks = result;
+            this.finish(result);
             this.pendingKeys = null;
             this.building = null;
             this.timer = 0;
         }
     }
 
+    private void finish(List<LitBlock> all) {
+        Long2IntOpenHashMap levels = new Long2IntOpenHashMap(all.size() * 2);
+        for (LitBlock b : all) {
+            levels.put(class_2338.method_10064((int)b.x, (int)b.y, (int)b.z), b.level);
+        }
+        ArrayList<LitBlock> shell = new ArrayList<LitBlock>();
+        ArrayList<LitBlock> found = new ArrayList<LitBlock>();
+        int[][] dirs = new int[][]{{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        for (LitBlock b : all) {
+            boolean edge = false;
+            boolean peak = b.level >= 9;
+            for (int[] d : dirs) {
+                int n = levels.getOrDefault(class_2338.method_10064((int)(b.x + d[0]), (int)(b.y + d[1]), (int)(b.z + d[2])), 0);
+                if (n == 0) {
+                    edge = true;
+                }
+                if (n <= b.level) continue;
+                peak = false;
+            }
+            if (edge) {
+                shell.add(b);
+            }
+            if (!peak) continue;
+            found.add(b);
+        }
+        this.litBlocks = shell;
+        this.sources = found;
+    }
+
     @Override
     public void onRender(Render3D renderer) {
+        if (this.show.get() != Show.LitArea) {
+            for (LitBlock s : this.sources) {
+                double cx = (double)s.x + 0.5;
+                double cy = (double)s.y + 0.5;
+                double cz = (double)s.z + 0.5;
+                float k = (float)s.level / 15.0f;
+                Color core = new Color(255, 214, 90, Math.round(90.0f + 80.0f * k));
+                renderer.box((double)s.x + 0.2, (double)s.y + 0.2, (double)s.z + 0.2, (double)s.x + 0.8, (double)s.y + 0.8, (double)s.z + 0.8, core, new Color(255, 236, 160, 230), ShapeMode.Both);
+                renderer.billboardGlow(cx, cy, cz, 0.9 + 0.5 * (double)k, new Color(255, 200, 80, Math.round(110.0f * k)), new Color(255, 160, 40, 0), 20);
+            }
+        }
+        if (this.show.get() == Show.Sources) {
+            return;
+        }
         Color dim = this.dimColor.get();
         Color bright = this.brightColor.get();
         Color[] palette = new Color[16];
@@ -171,6 +222,13 @@ extends Module {
             Color color = palette[Math.max(1, Math.min(15, block.level))];
             renderer.box(block.x, block.y, block.z, block.x + 1, block.y + 1, block.z + 1, color, color, this.shapeMode.get());
         }
+    }
+
+    public static enum Show {
+        Sources,
+        LitArea,
+        Both;
+
     }
 
     private record LitBlock(int x, int y, int z, int level) {

@@ -53,7 +53,7 @@ extends ElytraFlightMode {
             if (BounceMode.checkConditions(player)) {
                 if (!this.rubberbanded) {
                     if (this.prevFov != 0.0 && !this.elytraFly.sprint.get()) {
-                        this.mc.field_1690.method_42454().method_41748(0.0);
+                        this.mc.field_1690.method_42454().method_41748((Object)0.0);
                     }
                     if (this.elytraFly.autoJump.get()) {
                         this.mc.field_1690.field_1903.method_23481(true);
@@ -163,7 +163,7 @@ extends ElytraFlightMode {
         this.unpress();
         this.rubberbanded = false;
         if (this.prevFov != 0.0 && !this.elytraFly.sprint.get()) {
-            this.mc.field_1690.method_42454().method_41748(this.prevFov);
+            this.mc.field_1690.method_42454().method_41748((Object)this.prevFov);
         }
     }
 }

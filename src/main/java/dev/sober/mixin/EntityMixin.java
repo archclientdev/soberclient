@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityMixin {
     @Inject(method={"method_5784"}, at={@At(value="HEAD")}, cancellable=true)
     private void sober$move(class_1313 type, class_243 movement, CallbackInfo ci) {
-        if (Boatfly.move((class_1297)(Object)this, type)) {
+        if (Boatfly.move((class_1297)this, type)) {
             ci.cancel();
         }
     }

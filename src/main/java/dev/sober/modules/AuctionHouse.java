@@ -194,7 +194,7 @@ final class AuctionHouse {
         if (stack.method_7960()) {
             return false;
         }
-        String path = class_7923.field_41178.method_10221(stack.method_7909()).method_12832();
+        String path = class_7923.field_41178.method_10221((Object)stack.method_7909()).method_12832();
         return path.equals("chest") || path.equals("trapped_chest");
     }
 
@@ -394,7 +394,7 @@ final class AuctionHouse {
                     class_746 player = Gui.player();
                     int sync = player.field_7512.field_7763;
                     class_1799 button = Gui.slotNow(15);
-                    if (sync != pressedChest[0] && !button.method_7960() && class_7923.field_41178.method_10221(button.method_7909()).method_12832().contains("lime")) {
+                    if (sync != pressedChest[0] && !button.method_7960() && class_7923.field_41178.method_10221((Object)button.method_7909()).method_12832().contains("lime")) {
                         Gui.mc().field_1761.method_2906(sync, 15, 0, class_1713.field_7790, (class_1657)player);
                         pressedChest[0] = sync;
                         confirmed[0] = true;

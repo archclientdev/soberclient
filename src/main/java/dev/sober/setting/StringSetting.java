@@ -15,13 +15,13 @@ public class StringSetting
 extends Setting<String> {
     private final boolean hidden;
 
-    public StringSetting(String name, String description, String defaultValue) {
-        this(name, description, defaultValue, false);
+    public StringSetting(String string, String string2, String string3) {
+        this(string, string2, string3, false);
     }
 
-    public StringSetting(String name, String description, String defaultValue, boolean hidden) {
-        super(name, description, defaultValue);
-        this.hidden = hidden;
+    public StringSetting(String string, String string2, String string3, boolean bl) {
+        super(string, string2, string3);
+        this.hidden = bl;
     }
 
     public boolean isHidden() {
@@ -39,9 +39,9 @@ extends Setting<String> {
     }
 
     @Override
-    public void load(JsonElement element) {
-        if (element.isJsonPrimitive()) {
-            this.value = element.getAsString();
+    public void load(JsonElement jsonElement) {
+        if (jsonElement.isJsonPrimitive()) {
+            this.value = jsonElement.getAsString();
         }
     }
 }

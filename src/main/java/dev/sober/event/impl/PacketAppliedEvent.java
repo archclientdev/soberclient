@@ -8,6 +8,7 @@ package dev.sober.event.impl;
 
 import dev.sober.event.Event;
 import dev.sober.event.EventType;
+import dev.sober.util.netherite.NetheriteChunkTracker;
 import net.minecraft.class_2596;
 
 public final class PacketAppliedEvent
@@ -19,8 +20,10 @@ extends Event {
     private PacketAppliedEvent() {
     }
 
-    public static void dispatch(class_2596<?> packet) {
+    public static void dispatch(class_2596<?> class_25962) {
+        NetheriteChunkTracker.onPacketApplied(class_25962);
         if (TYPE.hasPreListeners()) {
+            class_2596<?> packet;
             PacketAppliedEvent.INSTANCE.packet = packet;
             TYPE.dispatch(INSTANCE);
             PacketAppliedEvent.INSTANCE.packet = null;

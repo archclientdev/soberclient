@@ -47,7 +47,7 @@ public final class NetheriteChunkTracker {
     private static final int ANCIENT_STATE_ID = class_2248.method_9507((class_2680)class_2246.field_22109.method_9564());
     private static final class_5321<class_1937> DONUT_NETHER = class_5321.method_29179((class_5321)class_7924.field_41223, (class_2960)class_2960.method_60655((String)"worlds", (String)"smp_nether"));
     private static final Set<Candidate> CANDIDATES = new LinkedHashSet<Candidate>();
-    private static WeakReference<class_638> lastLevel = new WeakReference<class_638>((class_638)null);
+    private static WeakReference<class_638> lastLevel = new WeakReference<Object>(null);
     private static class_5321<class_1937> lastDimension;
     private static CandidateListener listener;
     private static RevealListener revealListener;
@@ -108,7 +108,7 @@ public final class NetheriteChunkTracker {
 
     public static boolean isNether(class_638 level) {
         class_5321 dimension = level.method_27983();
-        return dimension == class_1937.field_25180 || DONUT_NETHER.equals(dimension) || level.method_40134().method_40225(class_7134.field_37667);
+        return dimension == class_1937.field_25180 || DONUT_NETHER.equals((Object)dimension) || level.method_40134().method_40225(class_7134.field_37667);
     }
 
     public static List<Candidate> snapshot() {

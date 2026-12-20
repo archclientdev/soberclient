@@ -2,25 +2,47 @@
   "schemaVersion": 1,
   "id": "soberclient",
   "version": "1.0.0",
-  "name": "SoberClient",
-  "description": "Base finding and DonutSMP utility client with animated skies. discord.gg/soberclient",
+  "name": "Sober Client",
+  "description": "Sober Client: base finding, DonutSMP utilities and visuals. Right Shift opens the menu. Includes Player ESP, Light Finder, Sus Chunks, Spawner Beam, Activity Inspector, Cord Finder, shaders, custom glints, totems, skies, pearls, skins and name tags, plus the SC HUD: separate glass cards you can drag and resize in chat. Includes client-side Atmosphere weather and the Sober combat module suite.",
   "authors": [
-    "Violet"
+    "yepestein"
   ],
   "license": "GPL-3.0-only",
   "icon": "assets/sober/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.sober.SoberClient"
+      "dev.sober.SoberClient",
+      "dusk.light.Entry",
+      "dusk.cord.CordFinder",
+      "dusk.cord.Shaders",
+      "dusk.cord.ClientWidgets",
+      "dusk.StreamHud",
+      "dusk.cord.ClearView",
+      "dusk.optics.VisualTrio",
+      "dusk.bridge.Addons",
+      "dusk.bridge.BaseFindingPort",
+      "dusk.cord.FieldKit",
+      "dev.sober.combat.Combat"
     ]
   },
+  "accessWidener": "soberclient.accesswidener",
   "mixins": [
-    "soberclient.mixins.json",
-    "soberclient.features.mixins.json"
+    "dusk.mixins.json",
+    "sober-player.mixins.json",
+    "sober-cameras.mixins.json",
+    "sober-wear.mixins.json",
+    "sober-light.mixins.json",
+    "sober-wave.mixins.json",
+    "pearl-impact.mixins.json",
+    "soberwidgets.mixins.json",
+    "sober-optics.mixins.json",
+    "sober-donut.mixins.json",
+    "sober-air.mixins.json",
+    "sobercombat.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.2",
+    "fabricloader": ">=0.18.4",
     "fabric-api": "*",
     "minecraft": "1.21.11",
     "java": ">=21"

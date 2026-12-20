@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "dusk.optics.hooks",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TotemPop",
+    "AspectView",
+    "FlameModel",
+    "VisualUpdate",
+    "FirePalette",
+    "QuietParticles",
+    "AnchorSparks",
+    "BlastDebris",
+    "Smoke"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -98,7 +98,7 @@ final class Gui {
             text.append(player.field_7512.field_7763).append('#');
         }
         for (class_1799 stack : Gui.containerNow()) {
-            text.append(class_7923.field_41178.method_10221(stack.method_7909())).append(':').append(stack.method_7947()).append(':').append(stack.method_7964().getString()).append('|');
+            text.append(class_7923.field_41178.method_10221((Object)stack.method_7909())).append(':').append(stack.method_7947()).append(':').append(stack.method_7964().getString()).append('|');
         }
         return text.toString();
     }

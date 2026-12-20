@@ -26,7 +26,7 @@ public abstract class SpeedMixin {
     @ModifyVariable(method={"method_5784"}, at=@At(value="HEAD"), argsOnly=true)
     private class_243 sober$speedMove(class_243 movement, @Local(argsOnly=true) class_1313 type) {
         Speed speed = Speed.active;
-        return speed != null && type == class_1313.field_6308 ? speed.onSelfMove((class_746)(Object)this, movement) : movement;
+        return speed != null && type == class_1313.field_6308 ? speed.onSelfMove((class_746)this, movement) : movement;
     }
 }
 

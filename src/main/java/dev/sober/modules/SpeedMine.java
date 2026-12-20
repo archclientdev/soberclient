@@ -58,7 +58,7 @@ extends Module {
                         if (progress >= (float)this.finishAt.get().intValue() / 100.0f && progress < 1.0f) {
                             manager.sober$setBreakingProgress(1.0f);
                         }
-                    } else if (pos != null && pos.equals(this.lastPos) && progress > this.lastProgress) {
+                    } else if (pos != null && pos.equals((Object)this.lastPos) && progress > this.lastProgress) {
                         float boosted = progress + (progress - this.lastProgress) * ((float)this.speed.get().intValue() / 100.0f - 1.0f);
                         manager.sober$setBreakingProgress(Math.min(1.0f, boosted));
                         progress = Math.min(1.0f, boosted);

@@ -50,7 +50,7 @@ public final class OverlayCanvas {
         OverlayCanvas canvas = null;
         for (Module module : SoberClient.MODULES.all()) {
             HudOverlayProvider provider;
-            if (!(module instanceof HudOverlayProvider) || !(provider = (HudOverlayProvider)(module)).isHudOverlayEnabled()) continue;
+            if (!(module instanceof HudOverlayProvider) || !(provider = (HudOverlayProvider)((Object)module)).isHudOverlayEnabled()) continue;
             if (canvas == null) {
                 canvas = new OverlayCanvas(context);
             }
@@ -61,7 +61,7 @@ public final class OverlayCanvas {
                 provider.renderHudOverlay(canvas, width, height);
             }
             catch (RuntimeException e) {
-                SoberClient.LOG.debug("Overlay of {} failed", module.name, e);
+                SoberClient.LOG.debug("Overlay of {} failed", (Object)module.name, (Object)e);
             }
             finally {
                 matrices.popMatrix();

@@ -32,114 +32,135 @@ final class SharpTexture {
     private class_1011 image;
     private boolean failed;
 
-    SharpTexture(String path) {
-        this.source = class_2960.method_60655((String)"sober", (String)path);
-        this.key = path.replace('/', '_').replace(".png", "");
+    SharpTexture(String string) {
+        this.source = class_2960.method_60655((String)"sober", (String)string);
+        this.key = string.replace('/', '_').replace(".png", "");
     }
 
     private boolean load() {
-        if (this.image != null) {
-            return true;
+        boolean bl;
+        block10: {
+            if (this.image != null) {
+                return true;
+            }
+            if (this.failed) {
+                return false;
+            }
+            InputStream inputStream = class_310.method_1551().method_1478().open(this.source);
+            try {
+                this.image = class_1011.method_4309((InputStream)inputStream);
+                bl = true;
+                if (inputStream == null) break block10;
+            }
+            catch (Throwable throwable) {
+                try {
+                    if (inputStream != null) {
+                        try {
+                            inputStream.close();
+                        }
+                        catch (Throwable throwable2) {
+                            throwable.addSuppressed(throwable2);
+                        }
+                    }
+                    throw throwable;
+                }
+                catch (Exception exception) {
+                    this.failed = true;
+                    SoberClient.LOG.error("Could not load {}", (Object)this.source, (Object)exception);
+                    return false;
+                }
+            }
+            inputStream.close();
         }
-        if (this.failed) {
-            return false;
-        }
-        try (InputStream stream = class_310.method_1551().method_1478().open(this.source)) {
-            this.image = class_1011.method_4309((InputStream)stream);
-            return true;
-        }
-        catch (Exception e) {
-            this.failed = true;
-            SoberClient.LOG.error("Could not load {}", this.source, e);
-            return false;
-        }
+        return bl;
     }
 
     float aspect() {
         return this.load() ? (float)this.image.method_4323() / (float)this.image.method_4307() : 1.0f;
     }
 
-    void draw(class_332 context, float x, float y, float w, float h, int color) {
-        this.draw(context, x, y, w, h, w, color);
+    void draw(class_332 class_3322, float f, float f2, float f3, float f4, int n) {
+        this.draw(class_3322, f, f2, f3, f4, f3, n);
     }
 
-    void draw(class_332 context, float x, float y, float w, float h, float levelWidth, int color) {
-        if (color >>> 24 != 0 && !(w <= 0.0f) && !(h <= 0.0f) && this.load()) {
-            Matrix3x2fStack matrices = context.method_51448();
-            float scale = (float)Math.sqrt(matrices.m00() * matrices.m00() + matrices.m01() * matrices.m01());
-            float pixels = levelWidth * scale * (float)class_310.method_1551().method_22683().method_4495();
-            int level = pixels >= (float)this.image.method_4307() ? 0 : Math.max(0, (int)Math.floor(Math.log(pixels / (float)this.image.method_4307()) / Math.log(0.84f)));
-            class_2960 id = this.levels.get(level);
-            if (id == null) {
-                id = this.create(level);
+    void draw(class_332 class_3322, float f, float f2, float f3, float f4, float f5, int n) {
+        if (n >>> 24 != 0 && !(f3 <= 0.0f) && !(f4 <= 0.0f) && this.load()) {
+            Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+            float f6 = (float)Math.sqrt(matrix3x2fStack.m00() * matrix3x2fStack.m00() + matrix3x2fStack.m01() * matrix3x2fStack.m01());
+            float f7 = f5 * f6 * (float)class_310.method_1551().method_22683().method_4495();
+            int n2 = f7 >= (float)this.image.method_4307() ? 0 : Math.max(0, (int)Math.floor(Math.log(f7 / (float)this.image.method_4307()) / Math.log(0.84f)));
+            class_2960 class_29602 = this.levels.get(n2);
+            if (class_29602 == null) {
+                class_29602 = this.create(n2);
             }
-            int[] size = this.sizes.get(level);
-            matrices.pushMatrix();
-            matrices.translate(x, y);
-            matrices.scale(w / (float)size[0], h / (float)size[1]);
-            context.method_25293(class_10799.field_56883, id, 0, 0, 0.0f, 0.0f, size[0], size[1], size[0], size[1], size[0], size[1], color);
-            matrices.popMatrix();
+            int[] nArray = this.sizes.get(n2);
+            matrix3x2fStack.pushMatrix();
+            matrix3x2fStack.translate(f, f2);
+            matrix3x2fStack.scale(f3 / (float)nArray[0], f4 / (float)nArray[1]);
+            class_3322.method_25293(class_10799.field_56883, class_29602, 0, 0, 0.0f, 0.0f, nArray[0], nArray[1], nArray[0], nArray[1], nArray[0], nArray[1], n);
+            matrix3x2fStack.popMatrix();
         }
     }
 
-    private class_2960 create(int level) {
-        class_1011 scaled;
-        int w = Math.max(1, Math.round((float)this.image.method_4307() * (float)Math.pow(0.84f, level)));
-        int h = Math.max(1, Math.round((float)this.image.method_4323() * (float)Math.pow(0.84f, level)));
-        if (level == 0) {
-            scaled = new class_1011(this.image.method_4307(), this.image.method_4323(), false);
-            scaled.method_4317(this.image);
-            w = this.image.method_4307();
-            h = this.image.method_4323();
+    private class_2960 create(int n) {
+        class_1011 class_10112;
+        int n2 = Math.max(1, Math.round((float)this.image.method_4307() * (float)Math.pow(0.84f, n)));
+        int n3 = Math.max(1, Math.round((float)this.image.method_4323() * (float)Math.pow(0.84f, n)));
+        if (n == 0) {
+            class_10112 = new class_1011(this.image.method_4307(), this.image.method_4323(), false);
+            class_10112.method_4317(this.image);
+            n2 = this.image.method_4307();
+            n3 = this.image.method_4323();
         } else {
-            scaled = SharpTexture.downscale(this.image, w, h);
+            class_10112 = SharpTexture.downscale(this.image, n2, n3);
         }
-        class_2960 id = class_2960.method_60655((String)"sober", (String)("dynamic/" + this.key + "_" + level));
-        Smooth.register(id, scaled);
-        this.levels.put(level, id);
-        this.sizes.put(level, new int[]{w, h});
-        return id;
+        class_2960 class_29602 = class_2960.method_60655((String)"sober", (String)("dynamic/" + this.key + "_" + n));
+        Smooth.register(class_29602, class_10112);
+        this.levels.put(n, class_29602);
+        this.sizes.put(n, new int[]{n2, n3});
+        return class_29602;
     }
 
-    static class_1011 downscale(class_1011 source, int width, int height) {
-        int sw = source.method_4307();
-        int sh = source.method_4323();
-        float rx = (float)sw / (float)width;
-        float ry = (float)sh / (float)height;
-        class_1011 out = new class_1011(width, height, false);
-        for (int oy = 0; oy < height; ++oy) {
-            float y0 = (float)oy * ry;
-            float y1 = y0 + ry;
-            for (int ox = 0; ox < width; ++ox) {
-                float x0 = (float)ox * rx;
-                float x1 = x0 + rx;
-                double a = 0.0;
-                double r = 0.0;
-                double g = 0.0;
-                double b = 0.0;
-                double total = 0.0;
-                for (int sy = (int)y0; sy < Math.min(sh, (int)Math.ceil(y1)); ++sy) {
-                    float wy = Math.min(y1, (float)(sy + 1)) - Math.max(y0, (float)sy);
-                    for (int sx = (int)x0; sx < Math.min(sw, (int)Math.ceil(x1)); ++sx) {
-                        float weight = wy * (Math.min(x1, (float)(sx + 1)) - Math.max(x0, (float)sx));
-                        int argb = source.method_61940(sx, sy);
-                        double alpha = (double)(argb >>> 24) / 255.0 * (double)weight;
-                        a += alpha;
-                        r += (double)(argb >> 16 & 0xFF) * alpha;
-                        g += (double)(argb >> 8 & 0xFF) * alpha;
-                        b += (double)(argb & 0xFF) * alpha;
-                        total += (double)weight;
+    static class_1011 downscale(class_1011 class_10112, int n, int n2) {
+        int n3 = class_10112.method_4307();
+        int n4 = class_10112.method_4323();
+        float f = (float)n3 / (float)n;
+        float f2 = (float)n4 / (float)n2;
+        class_1011 class_10113 = new class_1011(n, n2, false);
+        for (int i = 0; i < n2; ++i) {
+            float f3 = (float)i * f2;
+            float f4 = f3 + f2;
+            for (int j = 0; j < n; ++j) {
+                int n5;
+                float f5 = (float)j * f;
+                float f6 = f5 + f;
+                double d = 0.0;
+                double d2 = 0.0;
+                double d3 = 0.0;
+                double d4 = 0.0;
+                double d5 = 0.0;
+                for (n5 = (int)f3; n5 < Math.min(n4, (int)Math.ceil(f4)); ++n5) {
+                    float f7 = Math.min(f4, (float)(n5 + 1)) - Math.max(f3, (float)n5);
+                    for (int k = (int)f5; k < Math.min(n3, (int)Math.ceil(f6)); ++k) {
+                        float f8 = f7 * (Math.min(f6, (float)(k + 1)) - Math.max(f5, (float)k));
+                        int n6 = class_10112.method_61940(k, n5);
+                        double d6 = (double)(n6 >>> 24) / 255.0 * (double)f8;
+                        d += d6;
+                        d2 += (double)(n6 >> 16 & 0xFF) * d6;
+                        d3 += (double)(n6 >> 8 & 0xFF) * d6;
+                        d4 += (double)(n6 & 0xFF) * d6;
+                        d5 += (double)f8;
                     }
                 }
-                if (!(a <= 0.0) && !(total <= 0.0)) {
-                    int alpha = (int)Math.round(Math.min(1.0, a / total) * 255.0);
-                    out.method_61941(ox, oy, alpha << 24 | (int)Math.round(r / a) << 16 | (int)Math.round(g / a) << 8 | (int)Math.round(b / a));
+                if (!(d <= 0.0) && !(d5 <= 0.0)) {
+                    n5 = (int)Math.round(Math.min(1.0, d / d5) * 255.0);
+                    class_10113.method_61941(j, i, n5 << 24 | (int)Math.round(d2 / d) << 16 | (int)Math.round(d3 / d) << 8 | (int)Math.round(d4 / d));
                     continue;
                 }
-                out.method_61941(ox, oy, 0);
+                class_10113.method_61941(j, i, 0);
             }
         }
-        return out;
+        return class_10113;
     }
 }
 

@@ -94,7 +94,7 @@ final class MacroWorker {
 
     <T> T call(Supplier<T> task) {
         this.check();
-        CompletableFuture<T> future = class_310.method_1551().method_5385(task);
+        CompletableFuture future = class_310.method_1551().method_5385(task);
         try {
             return future.get(10L, TimeUnit.SECONDS);
         }

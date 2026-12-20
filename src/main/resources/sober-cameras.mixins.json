@@ -1,0 +1,1 @@
+{"required":true,"package":"dusk.camhooks","compatibilityLevel":"JAVA_21","client":["CameraMixin","MouseMixin","EntityLookMixin","KeyboardInputMixin","GameRendererMixin"],"injectors":{"defaultRequire":1}}

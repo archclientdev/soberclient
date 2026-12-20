@@ -30,35 +30,35 @@ public class BlockListSetting
 extends Setting<Set<class_2248>> {
     private final Map<class_2248, Integer> colors = new ConcurrentHashMap<class_2248, Integer>();
 
-    public BlockListSetting(String name, String description, class_2248 ... defaults) {
-        super(name, description, Collections.unmodifiableSet(new LinkedHashSet<class_2248>(Arrays.asList(defaults))));
+    public BlockListSetting(String string, String string2, class_2248 ... class_2248Array) {
+        super(string, string2, Collections.unmodifiableSet(new LinkedHashSet<class_2248>(Arrays.asList(class_2248Array))));
     }
 
-    public boolean contains(class_2248 block) {
-        return ((Set)this.value).contains(block);
+    public boolean contains(class_2248 class_22482) {
+        return ((Set)this.value).contains(class_22482);
     }
 
-    public void toggle(class_2248 block) {
-        LinkedHashSet<class_2248> next = new LinkedHashSet<class_2248>((Collection)this.value);
-        if (!next.remove(block)) {
-            next.add(block);
+    public void toggle(class_2248 class_22482) {
+        LinkedHashSet<class_2248> linkedHashSet = new LinkedHashSet<class_2248>((Collection)this.value);
+        if (!linkedHashSet.remove(class_22482)) {
+            linkedHashSet.add(class_22482);
         }
-        this.set(Collections.unmodifiableSet(next));
+        this.set(Collections.unmodifiableSet(linkedHashSet));
     }
 
     public void clear() {
         this.set(Collections.unmodifiableSet(new LinkedHashSet()));
     }
 
-    public Integer color(class_2248 block) {
-        return this.colors.get(block);
+    public Integer color(class_2248 class_22482) {
+        return this.colors.get(class_22482);
     }
 
-    public void setColor(class_2248 block, Integer rgb) {
-        if (rgb == null) {
-            this.colors.remove(block);
+    public void setColor(class_2248 class_22482, Integer n) {
+        if (n == null) {
+            this.colors.remove(class_22482);
         } else {
-            this.colors.put(block, rgb & 0xFFFFFF);
+            this.colors.put(class_22482, n & 0xFFFFFF);
         }
     }
 
@@ -69,51 +69,52 @@ extends Setting<Set<class_2248>> {
 
     @Override
     public JsonElement save() {
-        JsonObject object = new JsonObject();
-        JsonArray array = new JsonArray();
-        for (class_2248 block : this.value) {
-            array.add(class_7923.field_41175.method_10221(block).toString());
+        JsonObject jsonObject = new JsonObject();
+        JsonArray jsonArray = new JsonArray();
+        for (Object object : (Set)this.value) {
+            jsonArray.add(class_7923.field_41175.method_10221(object).toString());
         }
-        object.add("blocks", (JsonElement)array);
-        JsonObject colorObject = new JsonObject();
-        for (Map.Entry<class_2248, Integer> entry : this.colors.entrySet()) {
-            colorObject.addProperty(class_7923.field_41175.method_10221(entry.getKey()).toString(), String.format("%06X", entry.getValue()));
+        jsonObject.add("blocks", (JsonElement)jsonArray);
+        JsonObject jsonObject2 = new JsonObject();
+        for (Map.Entry entry : this.colors.entrySet()) {
+            jsonObject2.addProperty(class_7923.field_41175.method_10221((Object)((class_2248)entry.getKey())).toString(), String.format("%06X", entry.getValue()));
         }
-        object.add("colors", (JsonElement)colorObject);
-        return object;
+        jsonObject.add("colors", (JsonElement)jsonObject2);
+        return jsonObject;
     }
 
     @Override
-    public void load(JsonElement element) {
-        class_2960 id;
-        JsonArray array = null;
+    public void load(JsonElement jsonElement) {
+        class_2960 class_29602;
+        Object object;
+        JsonArray jsonArray = null;
         this.colors.clear();
-        if (element.isJsonArray()) {
-            array = element.getAsJsonArray();
-        } else if (element.isJsonObject()) {
-            JsonObject object = element.getAsJsonObject();
+        if (jsonElement.isJsonArray()) {
+            jsonArray = jsonElement.getAsJsonArray();
+        } else if (jsonElement.isJsonObject()) {
+            object = jsonElement.getAsJsonObject();
             if (object.has("blocks") && object.get("blocks").isJsonArray()) {
-                array = object.getAsJsonArray("blocks");
+                jsonArray = object.getAsJsonArray("blocks");
             }
             if (object.has("colors") && object.get("colors").isJsonObject()) {
-                for (Map.Entry<String, JsonElement> entry : object.getAsJsonObject("colors").entrySet()) {
-                    id = class_2960.method_12829((String)((String)entry.getKey()));
-                    if (id == null || !class_7923.field_41175.method_10250(id)) continue;
+                for (Object object2 : object.getAsJsonObject("colors").entrySet()) {
+                    class_29602 = class_2960.method_12829((String)((String)object2.getKey()));
+                    if (class_29602 == null || !class_7923.field_41175.method_10250(class_29602)) continue;
                     try {
-                        this.colors.put((class_2248)class_7923.field_41175.method_63535(id), Integer.parseInt(((JsonElement)entry.getValue()).getAsString(), 16) & 0xFFFFFF);
+                        this.colors.put((class_2248)class_7923.field_41175.method_63535(class_29602), Integer.parseInt(((JsonElement)object2.getValue()).getAsString(), 16) & 0xFFFFFF);
                     }
                     catch (NumberFormatException numberFormatException) {}
                 }
             }
         }
-        if (array != null) {
-            LinkedHashSet<class_2248> loaded = new LinkedHashSet<class_2248>();
-            for (JsonElement entry : array) {
-                id = class_2960.method_12829((String)entry.getAsString());
-                if (id == null || !class_7923.field_41175.method_10250(id)) continue;
-                loaded.add((class_2248)class_7923.field_41175.method_63535(id));
+        if (jsonArray != null) {
+            object = new LinkedHashSet();
+            for (Object object2 : jsonArray) {
+                class_29602 = class_2960.method_12829((String)object2.getAsString());
+                if (class_29602 == null || !class_7923.field_41175.method_10250(class_29602)) continue;
+                object.add((class_2248)class_7923.field_41175.method_63535(class_29602));
             }
-            this.value = Collections.unmodifiableSet(loaded);
+            this.value = Collections.unmodifiableSet(object);
         }
     }
 }

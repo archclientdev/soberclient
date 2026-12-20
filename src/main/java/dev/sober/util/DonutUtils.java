@@ -117,7 +117,7 @@ public final class DonutUtils {
             if (!line.getString().contains(option)) continue;
             AtomicBoolean white = new AtomicBoolean(false);
             line.method_27658((style, part) -> {
-                if (part.contains(option) && WHITE.equals(style.method_10973())) {
+                if (part.contains(option) && WHITE.equals((Object)style.method_10973())) {
                     white.set(true);
                 }
                 return Optional.empty();

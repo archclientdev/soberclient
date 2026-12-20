@@ -1,8 +1,13 @@
-build/
+# gradle
 .gradle/
-minecraft/
-libs/
-fa-jars/
-dl/
-tools/tiny-remapper-fat.jar
-*.log
+build/
+out/
+classes/
+# ide
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/

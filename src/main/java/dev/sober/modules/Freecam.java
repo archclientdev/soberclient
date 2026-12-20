@@ -14,6 +14,7 @@ import dev.sober.module.Module;
 import dev.sober.setting.BoolSetting;
 import dev.sober.setting.IntSetting;
 import dev.sober.setting.Setting;
+import dusk.Cameras;
 import net.minecraft.class_10185;
 import net.minecraft.class_243;
 import net.minecraft.class_3532;
@@ -39,11 +40,12 @@ extends Module {
     private boolean previousCulling = true;
 
     public Freecam() {
-        super("Freecam", "Fly the camera freely while your player stays where it is.", Category.VISUALS);
+        super("Freecam", "Fly the camera freely while your player stays where it is.", Category.BASE_FINDING);
     }
 
     @Override
     public void onEnable() {
+        Cameras.exclusive(this);
         if (Freecam.mc.field_1724 == null) {
             this.setEnabledSilently(false);
         } else {
@@ -85,62 +87,64 @@ extends Module {
     }
 
     public class_243 update() {
-        long now = System.nanoTime();
-        double dt = this.lastFrame == 0L ? 0.0 : Math.min(0.1, (double)(now - this.lastFrame) / 1.0E9);
-        this.lastFrame = now;
-        class_243 target = class_243.field_1353;
+        double d;
+        long l = System.nanoTime();
+        double d2 = this.lastFrame == 0L ? 0.0 : Math.min(0.1, (double)(l - this.lastFrame) / 1.0E9);
+        this.lastFrame = l;
+        class_243 class_2432 = class_243.field_1353;
         if (Freecam.mc.field_1755 == null) {
-            class_243 wish;
-            double forward = Freecam.axis(Freecam.mc.field_1690.field_1894.method_1434(), Freecam.mc.field_1690.field_1881.method_1434());
-            double strafe = Freecam.axis(Freecam.mc.field_1690.field_1913.method_1434(), Freecam.mc.field_1690.field_1849.method_1434());
-            double vertical = Freecam.axis(Freecam.mc.field_1690.field_1903.method_1434(), Freecam.mc.field_1690.field_1832.method_1434());
-            double yawRad = Math.toRadians(this.yaw);
-            double sin = Math.sin(yawRad);
-            double cos = Math.cos(yawRad);
+            class_243 class_2433;
+            double d3;
+            d = Freecam.axis(Freecam.mc.field_1690.field_1894.method_1434(), Freecam.mc.field_1690.field_1881.method_1434());
+            double d4 = Freecam.axis(Freecam.mc.field_1690.field_1913.method_1434(), Freecam.mc.field_1690.field_1849.method_1434());
+            double d5 = Freecam.axis(Freecam.mc.field_1690.field_1903.method_1434(), Freecam.mc.field_1690.field_1832.method_1434());
+            double d6 = Math.toRadians(this.yaw);
+            double d7 = Math.sin(d6);
+            double d8 = Math.cos(d6);
             if (this.lookDirection.get().booleanValue()) {
-                double pitchRad = Math.toRadians(this.pitch);
-                double flat = Math.cos(pitchRad);
-                wish = new class_243(-sin * flat * forward + cos * strafe, -Math.sin(pitchRad) * forward + vertical, cos * flat * forward + sin * strafe);
+                d3 = Math.toRadians(this.pitch);
+                double d9 = Math.cos(d3);
+                class_2433 = new class_243(-d7 * d9 * d + d8 * d4, -Math.sin(d3) * d + d5, d8 * d9 * d + d7 * d4);
             } else {
-                wish = new class_243(-sin * forward + cos * strafe, vertical, cos * forward + sin * strafe);
+                class_2433 = new class_243(-d7 * d + d8 * d4, d5, d8 * d + d7 * d4);
             }
-            if (wish.method_1027() > 1.0) {
-                wish = wish.method_1029();
+            if (class_2433.method_1027() > 1.0) {
+                class_2433 = class_2433.method_1029();
             }
-            double blocksPerSecond = this.speed.get().intValue();
+            d3 = this.speed.get().intValue();
             if (Freecam.mc.field_1690.field_1867.method_1434()) {
-                blocksPerSecond *= 2.0;
+                d3 *= 2.0;
             }
-            target = wish.method_1021(blocksPerSecond);
+            class_2432 = class_2433.method_1021(d3);
         }
         if (this.smoothness.get() == 0) {
-            this.velocity = target;
+            this.velocity = class_2432;
         } else {
-            double rate = 30.0 / (double)this.smoothness.get().intValue();
-            this.velocity = this.velocity.method_1019(target.method_1020(this.velocity).method_1021(1.0 - Math.exp(-rate * dt)));
-            if (target.method_1027() == 0.0 && this.velocity.method_1027() < 1.0E-4) {
+            d = 30.0 / (double)this.smoothness.get().intValue();
+            this.velocity = this.velocity.method_1019(class_2432.method_1020(this.velocity).method_1021(1.0 - Math.exp(-d * d2)));
+            if (class_2432.method_1027() == 0.0 && this.velocity.method_1027() < 1.0E-4) {
                 this.velocity = class_243.field_1353;
             }
         }
-        this.pos = this.pos.method_1019(this.velocity.method_1021(dt));
+        this.pos = this.pos.method_1019(this.velocity.method_1021(d2));
         return this.pos;
     }
 
-    private static double axis(boolean positive, boolean negative) {
-        return positive == negative ? 0.0 : (positive ? 1.0 : -1.0);
+    private static double axis(boolean bl, boolean bl2) {
+        return bl == bl2 ? 0.0 : (bl ? 1.0 : -1.0);
     }
 
-    public void turn(double dx, double dy) {
-        this.yaw += (float)dx * 0.15f;
-        this.pitch = class_3532.method_15363((float)(this.pitch + (float)dy * 0.15f), (float)-90.0f, (float)90.0f);
+    public void turn(double d, double d2) {
+        this.yaw += (float)d * 0.15f;
+        this.pitch = class_3532.method_15363((float)(this.pitch + (float)d2 * 0.15f), (float)-90.0f, (float)90.0f);
     }
 
-    public boolean scroll(double amount) {
+    public boolean scroll(double d) {
         if (!this.scrollSpeed.get().booleanValue()) {
             return false;
         }
-        int step = this.speed.get() >= 40 ? 5 : (this.speed.get() >= 10 ? 2 : 1);
-        this.speed.set(this.speed.get() + (int)Math.signum(amount) * step);
+        int n = this.speed.get() >= 40 ? 5 : (this.speed.get() >= 10 ? 2 : 1);
+        this.speed.set(this.speed.get() + (int)Math.signum(d) * n);
         return true;
     }
 
@@ -148,9 +152,9 @@ extends Module {
         if (!this.isActive()) {
             return 0.0f;
         }
-        float t = Math.min(1.0f, (float)(System.nanoTime() - this.enabledAt) / 1.0E9f / 0.2f);
-        float f = 1.0f - t;
-        return 1.0f - f * f * f;
+        float f = Math.min(1.0f, (float)(System.nanoTime() - this.enabledAt) / 1.0E9f / 0.2f);
+        float f2 = 1.0f - f;
+        return 1.0f - f2 * f2 * f2;
     }
 
     public class_10185 frozenInput() {

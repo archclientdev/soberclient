@@ -1,0 +1,1 @@
+{"required": true, "package": "dusk.airhooks", "compatibilityLevel": "JAVA_21", "client": ["M1786", "M1787", "M1788", "SnowBlast", "FreshBlock"], "injectors": {"defaultRequire": 1}}

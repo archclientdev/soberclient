@@ -74,7 +74,7 @@ final class Dialogs {
         if (dialog == null) {
             return null;
         }
-        ArrayList<class_11519> raw = new ArrayList<class_11519>();
+        ArrayList raw = new ArrayList();
         if (dialog instanceof class_11426) {
             class_11426 multi = (class_11426)dialog;
             raw.addAll(multi.comp_4317());
@@ -211,14 +211,15 @@ final class Dialogs {
         }
 
         Button labelled(String ... words) {
+            String wanted;
             for (String word : words) {
-                String wanted = ServerText.key(word);
+                wanted = ServerText.key(word);
                 Button exact = this.find(button -> button.key().equals(wanted));
                 if (exact == null) continue;
                 return exact;
             }
             for (String wordx : words) {
-                String wanted = ServerText.key(wordx);
+                wanted = ServerText.key(wordx);
                 Button partial = this.find(button -> button.key().contains(wanted));
                 if (partial == null) continue;
                 return partial;

@@ -25,7 +25,6 @@ import net.minecraft.class_1799;
 import net.minecraft.class_1802;
 import net.minecraft.class_1890;
 import net.minecraft.class_2960;
-import net.minecraft.class_1887;
 import net.minecraft.class_6880;
 import net.minecraft.class_7923;
 import net.minecraft.class_9304;
@@ -53,7 +52,7 @@ record Product(class_1792 item, String id, String search, String displayName, lo
     }
 
     static String searchText(class_1792 item) {
-        return class_7923.field_41178.method_10221(item).method_12832().replace('_', ' ');
+        return class_7923.field_41178.method_10221((Object)item).method_12832().replace('_', ' ');
     }
 
     static List<Enchant> parseEnchants(String raw) {
@@ -121,8 +120,8 @@ record Product(class_1792 item, String id, String search, String displayName, lo
     }
 
     private static int levelOf(class_9304 present, String key) {
-        for (Object2IntMap.Entry<class_6880<class_1887>> entry : present.method_57539()) {
-            String path = entry.getKey().method_40230().map(k -> k.method_29177().method_12832()).orElse("");
+        for (Object2IntMap.Entry entry : present.method_57539()) {
+            String path = ((class_6880)entry.getKey()).method_40230().map(k -> k.method_29177().method_12832()).orElse("");
             if (!ServerText.key(path).equals(key)) continue;
             return entry.getIntValue();
         }
@@ -131,7 +130,7 @@ record Product(class_1792 item, String id, String search, String displayName, lo
 
     boolean nameMatches(String label, boolean loose) {
         String key = ServerText.key(label);
-        String byId = ServerText.key(class_7923.field_41178.method_10221(this.item).method_12832());
+        String byId = ServerText.key(class_7923.field_41178.method_10221((Object)this.item).method_12832());
         String byName = ServerText.key(this.displayName);
         return !key.equals(byId) && !key.equals(byName) ? loose && (key.endsWith(byId) || !byName.isEmpty() && key.endsWith(byName)) : true;
     }

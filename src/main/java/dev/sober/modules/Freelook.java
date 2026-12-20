@@ -12,6 +12,7 @@ import dev.sober.module.Module;
 import dev.sober.setting.BoolSetting;
 import dev.sober.setting.IntSetting;
 import dev.sober.setting.Setting;
+import dusk.Cameras;
 import net.minecraft.class_3532;
 import net.minecraft.class_5498;
 
@@ -39,11 +40,12 @@ extends Module {
     private double exitFrom;
 
     public Freelook() {
-        super("Freelook", "Look around your player without turning. The camera goes through walls and zooms with the mouse wheel.", Category.VISUALS);
+        super("Freelook", "Look around your player without turning. The camera goes through walls and zooms with the mouse wheel.", Category.BASE_FINDING);
     }
 
     @Override
     public void onEnable() {
+        Cameras.exclusive(this);
         if (Freelook.mc.field_1724 == null) {
             this.setEnabledSilently(false);
         } else {
@@ -106,22 +108,22 @@ extends Module {
         return this.exiting;
     }
 
-    public void turn(double dx, double dy) {
-        this.yaw += (float)dx * 0.15f;
-        this.pitch = class_3532.method_15363((float)(this.pitch + (float)dy * 0.15f), (float)-90.0f, (float)90.0f);
+    public void turn(double d, double d2) {
+        this.yaw += (float)d * 0.15f;
+        this.pitch = class_3532.method_15363((float)(this.pitch + (float)d2 * 0.15f), (float)-90.0f, (float)90.0f);
     }
 
-    public void scroll(double amount) {
-        this.distance.set(this.distance.get() - (int)Math.signum(amount));
+    public void scroll(double d) {
+        this.distance.set(this.distance.get() - (int)Math.signum(d));
     }
 
-    private static double easeOut(double t) {
-        double f = 1.0 - Math.max(0.0, Math.min(1.0, t));
-        return 1.0 - f * f * f;
+    private static double easeOut(double d) {
+        double d2 = 1.0 - Math.max(0.0, Math.min(1.0, d));
+        return 1.0 - d2 * d2 * d2;
     }
 
-    private static double easeInOut(double t) {
-        return (t = Math.max(0.0, Math.min(1.0, t))) < 0.5 ? 4.0 * t * t * t : 1.0 - Math.pow(-2.0 * t + 2.0, 3.0) / 2.0;
+    private static double easeInOut(double d) {
+        return (d = Math.max(0.0, Math.min(1.0, d))) < 0.5 ? 4.0 * d * d * d : 1.0 - Math.pow(-2.0 * d + 2.0, 3.0) / 2.0;
     }
 
     private double exitProgress() {
@@ -129,24 +131,24 @@ extends Module {
     }
 
     public double distance() {
-        long now = System.nanoTime();
-        double dt = this.lastFrame == 0L ? 0.0 : Math.min(0.1, (double)(now - this.lastFrame) / 1.0E9);
-        this.lastFrame = now;
+        long l = System.nanoTime();
+        double d = this.lastFrame == 0L ? 0.0 : Math.min(0.1, (double)(l - this.lastFrame) / 1.0E9);
+        this.lastFrame = l;
         if (this.exiting) {
-            double p = this.exitProgress();
-            double end = this.previous == class_5498.field_26664 ? 0.0 : 4.0;
-            this.shownDistance = class_3532.method_16436((double)p, (double)this.exitFrom, (double)end);
+            double d2 = this.exitProgress();
+            double d3 = this.previous == class_5498.field_26664 ? 0.0 : 4.0;
+            this.shownDistance = class_3532.method_16436((double)d2, (double)this.exitFrom, (double)d3);
             if (this.previous == class_5498.field_26664 && this.shownDistance < 0.7) {
                 Freelook.mc.field_1690.method_31043(class_5498.field_26664);
             }
-            if (p >= 1.0) {
+            if (d2 >= 1.0) {
                 this.finishExit();
             }
             return this.shownDistance;
         }
-        double target = this.distance.get().intValue();
-        double age = (double)(now - this.enterAt) / 1.0E9;
-        this.shownDistance = this.animation.get().booleanValue() && age < 0.28 ? class_3532.method_16436((double)Freelook.easeOut(age / 0.28), (double)this.enterFrom, (double)target) : (this.smoothness.get() == 0 ? target : (this.shownDistance += (target - this.shownDistance) * (1.0 - Math.exp(-dt * (22.0 - (double)this.smoothness.get().intValue() * 2.0)))));
+        double d4 = this.distance.get().intValue();
+        double d5 = (double)(l - this.enterAt) / 1.0E9;
+        this.shownDistance = this.animation.get().booleanValue() && d5 < 0.28 ? class_3532.method_16436((double)Freelook.easeOut(d5 / 0.28), (double)this.enterFrom, (double)d4) : (this.smoothness.get() == 0 ? d4 : (this.shownDistance += (d4 - this.shownDistance) * (1.0 - Math.exp(-d * (22.0 - (double)this.smoothness.get().intValue() * 2.0)))));
         if (this.shownDistance >= 0.7 && Freelook.mc.field_1690.method_31044() == class_5498.field_26664) {
             Freelook.mc.field_1690.method_31043(class_5498.field_26665);
         }
@@ -167,8 +169,8 @@ extends Module {
 
     public float hint() {
         if (!this.exiting && this.isActive()) {
-            double age = (double)(System.nanoTime() - this.enterAt) / 1.0E9;
-            return age < 0.2 ? (float)Freelook.easeOut(age / 0.2) : 1.0f;
+            double d = (double)(System.nanoTime() - this.enterAt) / 1.0E9;
+            return d < 0.2 ? (float)Freelook.easeOut(d / 0.2) : 1.0f;
         }
         return 0.0f;
     }

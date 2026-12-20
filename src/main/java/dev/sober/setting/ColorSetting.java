@@ -17,68 +17,68 @@ extends Setting<Color> {
     private float hue = -1.0f;
     private float saturation;
 
-    public ColorSetting(String name, String description, Color defaultValue) {
-        super(name, description, defaultValue);
+    public ColorSetting(String string, String string2, Color color) {
+        super(string, string2, color);
     }
 
-    public void setChannel(int channel, int v) {
-        Color c = (Color)this.value;
-        int clamped = Math.max(0, Math.min(255, v));
-        this.set(switch (channel) {
-            case 0 -> new Color(clamped, c.g(), c.b(), c.a());
-            case 1 -> new Color(c.r(), clamped, c.b(), c.a());
-            case 2 -> new Color(c.r(), c.g(), clamped, c.a());
-            default -> new Color(c.r(), c.g(), c.b(), clamped);
+    public void setChannel(int n, int n2) {
+        Color color = (Color)this.value;
+        int n3 = Math.max(0, Math.min(255, n2));
+        this.set(switch (n) {
+            case 0 -> new Color(n3, color.g(), color.b(), color.a());
+            case 1 -> new Color(color.r(), n3, color.b(), color.a());
+            case 2 -> new Color(color.r(), color.g(), n3, color.a());
+            default -> new Color(color.r(), color.g(), color.b(), n3);
         });
     }
 
     public float[] hsv() {
-        float[] hsv = ((Color)this.value).toHsv();
+        float[] fArray = ((Color)this.value).toHsv();
         if (this.hue < 0.0f) {
-            this.hue = hsv[0];
-            this.saturation = hsv[1];
+            this.hue = fArray[0];
+            this.saturation = fArray[1];
         }
-        if (hsv[2] > 0.001f && hsv[1] > 0.001f) {
-            this.hue = hsv[0];
-            this.saturation = hsv[1];
-        } else if (hsv[2] > 0.001f) {
-            this.saturation = hsv[1];
+        if (fArray[2] > 0.001f && fArray[1] > 0.001f) {
+            this.hue = fArray[0];
+            this.saturation = fArray[1];
+        } else if (fArray[2] > 0.001f) {
+            this.saturation = fArray[1];
         }
-        return new float[]{this.hue, this.saturation, hsv[2]};
+        return new float[]{this.hue, this.saturation, fArray[2]};
     }
 
-    public void setHsv(float h, float s, float v) {
-        this.hue = h;
-        this.saturation = s;
-        this.set(Color.fromHsv(h, s, v, ((Color)this.value).a()));
+    public void setHsv(float f, float f2, float f3) {
+        this.hue = f;
+        this.saturation = f2;
+        this.set(Color.fromHsv(f, f2, f3, ((Color)this.value).a()));
     }
 
-    public void setAlpha(int alpha) {
-        this.set(((Color)this.value).withAlpha(alpha));
+    public void setAlpha(int n) {
+        this.set(((Color)this.value).withAlpha(n));
     }
 
-    public boolean setHex(String text) {
-        Object hex = text.trim();
-        if (((String)hex).startsWith("#")) {
-            hex = ((String)hex).substring(1);
-        } else if (((String)hex).regionMatches(true, 0, "0x", 0, 2)) {
-            hex = ((String)hex).substring(2);
+    public boolean setHex(String string) {
+        Object object = string.trim();
+        if (((String)object).startsWith("#")) {
+            object = ((String)object).substring(1);
+        } else if (((String)object).regionMatches(true, 0, "0x", 0, 2)) {
+            object = ((String)object).substring(2);
         }
-        if (!((String)hex).matches("[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}")) {
+        if (!((String)object).matches("[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}")) {
             return false;
         }
-        if (((String)hex).length() == 3) {
-            hex = "" + ((String)hex).charAt(0) + ((String)hex).charAt(0) + ((String)hex).charAt(1) + ((String)hex).charAt(1) + ((String)hex).charAt(2) + ((String)hex).charAt(2);
+        if (((String)object).length() == 3) {
+            object = "" + ((String)object).charAt(0) + ((String)object).charAt(0) + ((String)object).charAt(1) + ((String)object).charAt(1) + ((String)object).charAt(2) + ((String)object).charAt(2);
         }
-        int rgb = Integer.parseInt(((String)hex).substring(0, 6), 16);
-        int alpha = ((String)hex).length() == 8 ? Integer.parseInt(((String)hex).substring(6), 16) : ((Color)this.value).a();
+        int n = Integer.parseInt(((String)object).substring(0, 6), 16);
+        int n2 = ((String)object).length() == 8 ? Integer.parseInt(((String)object).substring(6), 16) : ((Color)this.value).a();
         this.hue = -1.0f;
-        this.set(new Color(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF, alpha));
+        this.set(new Color(n >> 16 & 0xFF, n >> 8 & 0xFF, n & 0xFF, n2));
         return true;
     }
 
-    public int channel(int channel) {
-        return switch (channel) {
+    public int channel(int n) {
+        return switch (n) {
             case 0 -> ((Color)this.value).r();
             case 1 -> ((Color)this.value).g();
             case 2 -> ((Color)this.value).b();
@@ -97,9 +97,9 @@ extends Setting<Color> {
     }
 
     @Override
-    public void load(JsonElement element) {
-        if (element.isJsonPrimitive()) {
-            this.value = Color.fromPacked(element.getAsInt());
+    public void load(JsonElement jsonElement) {
+        if (jsonElement.isJsonPrimitive()) {
+            this.value = Color.fromPacked(jsonElement.getAsInt());
         }
     }
 }

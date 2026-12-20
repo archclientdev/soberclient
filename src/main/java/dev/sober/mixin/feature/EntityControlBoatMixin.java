@@ -19,12 +19,12 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class EntityControlBoatMixin {
     @ModifyExpressionValue(method={"method_64482"}, at={@At(value="FIELD", target="Lnet/minecraft/class_10255;field_54444:Z", opcode=180)})
     private boolean sober$entityControlInputLeft(boolean original) {
-        return original && !EntityControlVehicleHook.locksBoatTurning((class_10255)(Object)this);
+        return original && !EntityControlVehicleHook.locksBoatTurning((class_10255)this);
     }
 
     @ModifyExpressionValue(method={"method_64482"}, at={@At(value="FIELD", target="Lnet/minecraft/class_10255;field_54428:Z", opcode=180)})
     private boolean sober$entityControlInputRight(boolean original) {
-        return original && !EntityControlVehicleHook.locksBoatTurning((class_10255)(Object)this);
+        return original && !EntityControlVehicleHook.locksBoatTurning((class_10255)this);
     }
 }
 

@@ -13,8 +13,8 @@ package dev.sober.gui;
 
 import dev.sober.SoberClient;
 import dev.sober.gui.Fonts;
+import dev.sober.gui.MenuOptions;
 import dev.sober.gui.SdfText;
-import dev.sober.modules.ClickGui;
 import dev.sober.render.Color;
 import java.util.Locale;
 import net.minecraft.class_11719;
@@ -28,14 +28,14 @@ public final class Theme {
     private static final Color[] GALAXY = new Color[]{new Color(120, 60, 255, 255), new Color(60, 140, 255, 255), new Color(220, 80, 220, 255), new Color(90, 40, 200, 255)};
     private static final int DEFAULT_PANEL = 1777187;
     private static final int DEFAULT_OPACITY = 88;
-    private static ClickGui gui;
+    private static MenuOptions gui;
 
     private Theme() {
     }
 
-    private static ClickGui gui() {
+    private static MenuOptions gui() {
         if (gui == null) {
-            gui = SoberClient.MODULES.get(ClickGui.class);
+            gui = SoberClient.MODULES.get(MenuOptions.class);
         }
         return gui;
     }
@@ -44,125 +44,125 @@ public final class Theme {
         return Theme.accent(0.0);
     }
 
-    public static int accent(double offset) {
-        ClickGui gui = Theme.gui();
-        double speed = (double)gui.accentSpeed.get().intValue() * 0.04;
-        return Theme.neon(switch (gui.accentMode.get()) {
+    public static int accent(double d) {
+        MenuOptions menuOptions = Theme.gui();
+        double d2 = (double)menuOptions.accentSpeed.get().intValue() * 0.04;
+        return Theme.neon(switch (menuOptions.accentMode.get()) {
             default -> throw new MatchException(null, null);
-            case ClickGui.AccentMode.Static -> 0xFF000000 | gui.accent.get().packed();
-            case ClickGui.AccentMode.Rainbow -> Color.rainbow(offset, speed, 0.7f, 1.0f, 255).packed();
-            case ClickGui.AccentMode.Galaxy -> Theme.galaxy((double)System.currentTimeMillis() / 1000.0 * speed + offset).packed();
+            case MenuOptions.AccentMode.Static -> 0xFF000000 | menuOptions.accent.get().packed();
+            case MenuOptions.AccentMode.Rainbow -> Color.rainbow(d, d2, 0.7f, 1.0f, 255).packed();
+            case MenuOptions.AccentMode.Galaxy -> Theme.galaxy((double)System.currentTimeMillis() / 1000.0 * d2 + d).packed();
         });
     }
 
-    public static int neon(int color) {
-        float r = (float)(color >> 16 & 0xFF) / 255.0f;
-        float g = (float)(color >> 8 & 0xFF) / 255.0f;
-        float b = (float)(color & 0xFF) / 255.0f;
-        float max = Math.max(r, Math.max(g, b));
-        float min = Math.min(r, Math.min(g, b));
-        if (!(max <= 0.001f) && !(max - min <= 0.001f)) {
-            float saturation = (max - min) / max;
-            if (saturation < 0.12f) {
-                return color;
+    public static int neon(int n) {
+        float f = (float)(n >> 16 & 0xFF) / 255.0f;
+        float f2 = (float)(n >> 8 & 0xFF) / 255.0f;
+        float f3 = (float)(n & 0xFF) / 255.0f;
+        float f4 = Math.max(f, Math.max(f2, f3));
+        float f5 = Math.min(f, Math.min(f2, f3));
+        if (!(f4 <= 0.001f) && !(f4 - f5 <= 0.001f)) {
+            float f6 = (f4 - f5) / f4;
+            if (f6 < 0.12f) {
+                return n;
             }
-            float value = Math.max(max, 0.97f);
-            float vivid = Math.min(saturation, Math.max(0.3f, Math.min(0.62f, saturation * 0.62f + 0.08f)));
-            int nr = Math.round(value * (1.0f - vivid * (1.0f - (r - min) / (max - min))) * 255.0f);
-            int ng = Math.round(value * (1.0f - vivid * (1.0f - (g - min) / (max - min))) * 255.0f);
-            int nb = Math.round(value * (1.0f - vivid * (1.0f - (b - min) / (max - min))) * 255.0f);
-            return color & 0xFF000000 | nr << 16 | ng << 8 | nb;
+            float f7 = Math.max(f4, 0.97f);
+            float f8 = Math.min(f6, Math.max(0.3f, Math.min(0.62f, f6 * 0.62f + 0.08f)));
+            int n2 = Math.round(f7 * (1.0f - f8 * (1.0f - (f - f5) / (f4 - f5))) * 255.0f);
+            int n3 = Math.round(f7 * (1.0f - f8 * (1.0f - (f2 - f5) / (f4 - f5))) * 255.0f);
+            int n4 = Math.round(f7 * (1.0f - f8 * (1.0f - (f3 - f5) / (f4 - f5))) * 255.0f);
+            return n & 0xFF000000 | n2 << 16 | n3 << 8 | n4;
         }
-        return color;
+        return n;
     }
 
-    public static Color galaxy(double t) {
-        double scaled = (t % 1.0 + 1.0) % 1.0 * (double)GALAXY.length;
-        int index = (int)Math.floor(scaled);
-        double f = scaled - (double)index;
-        f = f * f * (3.0 - 2.0 * f);
-        return GALAXY[index % GALAXY.length].lerp(GALAXY[(index + 1) % GALAXY.length], f);
+    public static Color galaxy(double d) {
+        double d2 = (d % 1.0 + 1.0) % 1.0 * (double)GALAXY.length;
+        int n = (int)Math.floor(d2);
+        double d3 = d2 - (double)n;
+        d3 = d3 * d3 * (3.0 - 2.0 * d3);
+        return GALAXY[n % GALAXY.length].lerp(GALAXY[(n + 1) % GALAXY.length], d3);
     }
 
     public static int panel() {
-        ClickGui gui = Theme.gui();
-        int alpha = Math.round((float)gui.panelOpacity.get().intValue() / 100.0f * 255.0f);
-        return alpha << 24 | gui.panelColor.get().packed() & 0xFFFFFF;
+        MenuOptions menuOptions = Theme.gui();
+        int n = Math.round((float)menuOptions.panelOpacity.get().intValue() / 100.0f * 255.0f);
+        return n << 24 | menuOptions.panelColor.get().packed() & 0xFFFFFF;
     }
 
     public static boolean liquidGlass() {
-        ClickGui gui = Theme.gui();
-        return gui != null && gui.format.get() == ClickGui.Format.LiquidGlass;
+        MenuOptions menuOptions = Theme.gui();
+        return menuOptions != null && menuOptions.format.get() == MenuOptions.Format.LiquidGlass;
     }
 
     public static boolean shimmer() {
-        ClickGui gui = Theme.gui();
-        return gui != null && gui.format.get() == ClickGui.Format.LiquidGlass && gui.shimmer.get() != false;
+        MenuOptions menuOptions = Theme.gui();
+        return menuOptions != null && menuOptions.format.get() == MenuOptions.Format.LiquidGlass && menuOptions.shimmer.get() != false;
     }
 
     public static int glassTint() {
-        ClickGui gui = Theme.gui();
-        float amount = gui == null ? 0.0f : (float)gui.glassTint.get().intValue() / 100.0f * 0.6f;
-        return Theme.mix(724241, Theme.accent(), amount);
+        MenuOptions menuOptions = Theme.gui();
+        float f = menuOptions == null ? 0.0f : (float)menuOptions.glassTint.get().intValue() / 100.0f * 0.6f;
+        return Theme.mix(724241, Theme.accent(), f);
     }
 
     public static int glassRim() {
-        ClickGui gui = Theme.gui();
-        float amount = gui == null ? 0.0f : Math.min(1.0f, (float)gui.glassTint.get().intValue() / 100.0f + 0.15f) * 0.5f;
-        return Theme.mix(0xFFFFFF, Theme.accent(), amount);
+        MenuOptions menuOptions = Theme.gui();
+        float f = menuOptions == null ? 0.0f : Math.min(1.0f, (float)menuOptions.glassTint.get().intValue() / 100.0f + 0.15f) * 0.5f;
+        return Theme.mix(0xFFFFFF, Theme.accent(), f);
     }
 
-    private static int mix(int from, int to, float amount) {
-        int r = Math.round((float)(from >> 16 & 0xFF) + (float)((to >> 16 & 0xFF) - (from >> 16 & 0xFF)) * amount);
-        int g = Math.round((float)(from >> 8 & 0xFF) + (float)((to >> 8 & 0xFF) - (from >> 8 & 0xFF)) * amount);
-        int b = Math.round((float)(from & 0xFF) + (float)((to & 0xFF) - (from & 0xFF)) * amount);
-        return r << 16 | g << 8 | b;
+    private static int mix(int n, int n2, float f) {
+        int n3 = Math.round((float)(n >> 16 & 0xFF) + (float)((n2 >> 16 & 0xFF) - (n >> 16 & 0xFF)) * f);
+        int n4 = Math.round((float)(n >> 8 & 0xFF) + (float)((n2 >> 8 & 0xFF) - (n >> 8 & 0xFF)) * f);
+        int n5 = Math.round((float)(n & 0xFF) + (float)((n2 & 0xFF) - (n & 0xFF)) * f);
+        return n3 << 16 | n4 << 8 | n5;
     }
 
-    public static int panelSolid(int alpha) {
-        return (alpha & 0xFF) << 24 | Theme.gui().panelColor.get().packed() & 0xFFFFFF;
+    public static int panelSolid(int n) {
+        return (n & 0xFF) << 24 | Theme.gui().panelColor.get().packed() & 0xFFFFFF;
     }
 
     public static int text() {
         return 0xFF000000 | Theme.gui().textColor.get().packed();
     }
 
-    public static int fill(int base) {
-        int start = base >>> 24;
-        int opacity = Theme.gui().panelOpacity.get();
-        int alpha = opacity <= 88 ? Math.round((float)(start * opacity) / 88.0f) : Math.round((float)start + (float)((255 - start) * (opacity - 88)) / 12.0f);
-        return Math.max(0, Math.min(255, alpha)) << 24 | Theme.tint(base) & 0xFFFFFF;
+    public static int fill(int n) {
+        int n2 = n >>> 24;
+        int n3 = Theme.gui().panelOpacity.get();
+        int n4 = n3 <= 88 ? Math.round((float)(n2 * n3) / 88.0f) : Math.round((float)n2 + (float)((255 - n2) * (n3 - 88)) / 12.0f);
+        return Math.max(0, Math.min(255, n4)) << 24 | Theme.tint(n) & 0xFFFFFF;
     }
 
-    public static int opacity(int base) {
-        ClickGui gui = Theme.gui();
-        if (gui == null) {
-            return base;
+    public static int opacity(int n) {
+        MenuOptions menuOptions = Theme.gui();
+        if (menuOptions == null) {
+            return n;
         }
-        int start = base >>> 24;
-        int opacity = gui.panelOpacity.get();
-        int alpha = opacity <= 88 ? Math.round((float)(start * opacity) / 88.0f) : Math.round((float)start + (float)((255 - start) * (opacity - 88)) / 12.0f);
-        return Math.max(0, Math.min(255, alpha)) << 24 | base & 0xFFFFFF;
+        int n2 = n >>> 24;
+        int n3 = menuOptions.panelOpacity.get();
+        int n4 = n3 <= 88 ? Math.round((float)(n2 * n3) / 88.0f) : Math.round((float)n2 + (float)((255 - n2) * (n3 - 88)) / 12.0f);
+        return Math.max(0, Math.min(255, n4)) << 24 | n & 0xFFFFFF;
     }
 
-    public static int tint(int base) {
-        int panel = Theme.gui().panelColor.get().packed();
-        int r = Theme.shift(base >> 16, panel >> 16, 27);
-        int g = Theme.shift(base >> 8, panel >> 8, 6942);
-        int b = Theme.shift(base, panel, 1777187);
-        return base & 0xFF000000 | r << 16 | g << 8 | b;
+    public static int tint(int n) {
+        int n2 = Theme.gui().panelColor.get().packed();
+        int n3 = Theme.shift(n >> 16, n2 >> 16, 27);
+        int n4 = Theme.shift(n >> 8, n2 >> 8, 6942);
+        int n5 = Theme.shift(n, n2, 1777187);
+        return n & 0xFF000000 | n3 << 16 | n4 << 8 | n5;
     }
 
-    private static int shift(int base, int panel, int reference) {
-        return Math.max(0, Math.min(255, (base & 0xFF) + (panel & 0xFF) - (reference & 0xFF)));
+    private static int shift(int n, int n2, int n3) {
+        return Math.max(0, Math.min(255, (n & 0xFF) + (n2 & 0xFF) - (n3 & 0xFF)));
     }
 
-    public static int textTint(int base) {
-        int text = Theme.gui().textColor.get().packed();
-        int r = (base >> 16 & 0xFF) * (text >> 16 & 0xFF) / 255;
-        int g = (base >> 8 & 0xFF) * (text >> 8 & 0xFF) / 255;
-        int b = (base & 0xFF) * (text & 0xFF) / 255;
-        return base & 0xFF000000 | r << 16 | g << 8 | b;
+    public static int textTint(int n) {
+        int n2 = Theme.gui().textColor.get().packed();
+        int n3 = (n >> 16 & 0xFF) * (n2 >> 16 & 0xFF) / 255;
+        int n4 = (n >> 8 & 0xFF) * (n2 >> 8 & 0xFF) / 255;
+        int n5 = (n & 0xFF) * (n2 & 0xFF) / 255;
+        return n & 0xFF000000 | n3 << 16 | n4 << 8 | n5;
     }
 
     public static float animationSpeed() {
@@ -183,28 +183,36 @@ public final class Theme {
     }
 
     public static class_2583 style() {
-        return Theme.styleFor(Theme.gui().font.get(), Theme.gui().fontWeight.get());
+        Theme.gui().font.get();
+        return Theme.styleFor(Fonts.Family.Xuong, Theme.gui().fontWeight.get());
     }
 
-    public static class_11719 gameFont(class_11719 source) {
-        if (source != class_11719.field_61972 && !class_11719.field_61972.equals(source)) {
-            return source;
+    public static class_11719 gameFont(class_11719 class_117192) {
+        if (class_117192 != class_11719.field_61972 && !class_11719.field_61972.equals((Object)class_117192)) {
+            return class_117192;
         }
-        ClickGui gui = Theme.gui();
-        if (gui == null) {
-            return source;
+        MenuOptions menuOptions = Theme.gui();
+        if (menuOptions == null) {
+            return class_117192;
         }
-        Fonts.Family family = gui.gameFont.get();
+        Fonts.Family family = menuOptions.gameFont.get();
         if (family == Fonts.Family.Minecraft) {
-            return source;
+            return class_117192;
         }
-        return family == Fonts.Family.Unifont ? Fonts.UNIFONT : family.font(gui.gameWeight.get());
+        return family == Fonts.Family.Unifont ? Fonts.UNIFONT : family.font(menuOptions.gameWeight.get());
     }
 
     private static Fonts.Family cleanFamily() {
-        ClickGui gui = Theme.gui();
-        Fonts.Family family = gui == null ? Fonts.Family.Ubuntu : gui.font.get();
-        return family.custom() ? family : Fonts.Family.Ubuntu;
+        Fonts.Family family;
+        MenuOptions menuOptions = Theme.gui();
+        if (menuOptions == null) {
+            family = Fonts.Family.Ubuntu;
+        } else {
+            menuOptions.font.get();
+            family = Fonts.Family.Xuong;
+        }
+        Fonts.Family family2 = family;
+        return family2.custom() ? family2 : Fonts.Family.Ubuntu;
     }
 
     public static class_2583 crispStyle() {
@@ -212,45 +220,63 @@ public final class Theme {
     }
 
     public static class_342.class_11734 fieldFormatter() {
-        return (value, first) -> visitor -> class_5223.method_27479((String)value, (class_2583)Theme.crispStyle(), (class_5224)visitor);
+        return (string, n) -> class_52242 -> class_5223.method_27479((String)string, (class_2583)Theme.crispStyle(), (class_5224)class_52242);
     }
 
-    public static String crispFile(boolean heavy) {
-        ClickGui gui = Theme.gui();
-        Fonts.Weight weight = gui == null ? Fonts.Weight.Medium : gui.fontWeight.get();
-        return Theme.cleanFamily().file(heavy ? weight.heavier() : weight);
+    public static String crispFile(boolean bl) {
+        MenuOptions menuOptions = Theme.gui();
+        Fonts.Weight weight = menuOptions == null ? Fonts.Weight.Medium : menuOptions.fontWeight.get();
+        return Theme.cleanFamily().file(bl ? weight.heavier() : weight);
     }
 
     public static float crispScale() {
         return Theme.cleanFamily().scale();
     }
 
+    /*
+     * Enabled force condition propagation
+     * Lifted jumps to return sites
+     */
     public static boolean menuCrisp() {
-        ClickGui gui = Theme.gui();
-        return gui != null && gui.font.get().custom();
+        MenuOptions menuOptions = Theme.gui();
+        if (menuOptions == null) return false;
+        menuOptions.font.get();
+        if (!Fonts.Family.Xuong.custom()) return false;
+        return true;
     }
 
-    public static class_2561 text(String value) {
-        return class_2561.method_43470((String)value).method_10862(Theme.style());
+    public static class_2561 text(String string) {
+        return class_2561.method_43470((String)string).method_10862(Theme.style());
     }
 
-    public static boolean smoothFont(String value) {
-        ClickGui gui = Theme.gui();
-        return (gui == null || gui.font.get() == Fonts.Family.Xuong) && SdfText.supports(value);
+    /*
+     * Enabled force condition propagation
+     * Lifted jumps to return sites
+     */
+    public static boolean smoothFont(String string) {
+        MenuOptions menuOptions = Theme.gui();
+        if (menuOptions != null) {
+            menuOptions.font.get();
+            if (Fonts.Family.Xuong != Fonts.Family.Xuong) return false;
+        }
+        if (!SdfText.supports(string)) return false;
+        return true;
     }
 
-    public static class_2561 bold(String value) {
-        Fonts.Family family = Theme.gui().font.get();
-        return class_2561.method_43470((String)value).method_10862(Theme.styleFor(family, family == Fonts.Family.Minecraft ? Fonts.Weight.Bold : Theme.gui().fontWeight.get().heavier()));
+    public static class_2561 bold(String string) {
+        Theme.gui().font.get();
+        Fonts.Family family = Fonts.Family.Xuong;
+        return class_2561.method_43470((String)string).method_10862(Theme.styleFor(family, family == Fonts.Family.Minecraft ? Fonts.Weight.Bold : Theme.gui().fontWeight.get().heavier()));
     }
 
-    public static class_2561 large(String value) {
-        Fonts.Family family = Theme.gui().font.get();
-        return !family.custom() ? Theme.bold(value) : class_2561.method_43470((String)value).method_10862(class_2583.field_24360.method_27704((class_11719)family.large(Theme.gui().fontWeight.get().heavier())));
+    public static class_2561 large(String string) {
+        Theme.gui().font.get();
+        Fonts.Family family = Fonts.Family.Xuong;
+        return !family.custom() ? Theme.bold(string) : class_2561.method_43470((String)string).method_10862(class_2583.field_24360.method_27704((class_11719)family.large(Theme.gui().fontWeight.get().heavier())));
     }
 
-    public static String label(String value) {
-        return Theme.gui().uppercase.get() != false ? value.toUpperCase(Locale.ROOT) : value;
+    public static String label(String string) {
+        return Theme.gui().uppercase.get() != false ? string.toUpperCase(Locale.ROOT) : string;
     }
 }
 

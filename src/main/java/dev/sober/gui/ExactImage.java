@@ -37,71 +37,91 @@ final class ExactImage {
     private int texH;
     private static int instances;
 
-    ExactImage(String path) {
-        this.source = class_2960.method_60655((String)"sober", (String)path);
-        this.key = path.replace('/', '_').replace(".png", "") + "_" + instances++;
+    ExactImage(String string) {
+        this.source = class_2960.method_60655((String)"sober", (String)string);
+        this.key = string.replace('/', '_').replace(".png", "") + "_" + instances++;
     }
 
     private boolean load() {
-        if (this.image != null) {
-            return true;
+        boolean bl;
+        block10: {
+            if (this.image != null) {
+                return true;
+            }
+            if (this.failed) {
+                return false;
+            }
+            InputStream inputStream = class_310.method_1551().method_1478().open(this.source);
+            try {
+                this.image = class_1011.method_4309((InputStream)inputStream);
+                bl = true;
+                if (inputStream == null) break block10;
+            }
+            catch (Throwable throwable) {
+                try {
+                    if (inputStream != null) {
+                        try {
+                            inputStream.close();
+                        }
+                        catch (Throwable throwable2) {
+                            throwable.addSuppressed(throwable2);
+                        }
+                    }
+                    throw throwable;
+                }
+                catch (Exception exception) {
+                    this.failed = true;
+                    SoberClient.LOG.error("Could not load {}", (Object)this.source, (Object)exception);
+                    return false;
+                }
+            }
+            inputStream.close();
         }
-        if (this.failed) {
-            return false;
-        }
-        try (InputStream stream = class_310.method_1551().method_1478().open(this.source)) {
-            this.image = class_1011.method_4309((InputStream)stream);
-            return true;
-        }
-        catch (Exception e) {
-            this.failed = true;
-            SoberClient.LOG.error("Could not load {}", this.source, e);
-            return false;
-        }
+        return bl;
     }
 
     float aspect() {
         return this.load() ? (float)this.image.method_4323() / (float)this.image.method_4307() : 1.0f;
     }
 
-    void draw(class_332 context, float x, float y, float w, int color) {
-        if (color >>> 24 != 0 && !(w <= 0.0f) && this.load()) {
-            Matrix3x2fStack matrices = context.method_51448();
-            class_1041 window = class_310.method_1551().method_22683();
-            float ratio = (float)window.method_4506() / (float)Math.max(1, window.method_4502());
-            float zoom = (float)Math.sqrt(matrices.m00() * matrices.m00() + matrices.m01() * matrices.m01());
-            int pw = Math.max(1, Math.round(w * zoom * ratio));
-            int ph = Math.max(1, Math.round((float)(pw * this.image.method_4323()) / (float)this.image.method_4307()));
-            if (this.current == null || pw != this.shownW) {
-                this.rebuild(pw, ph);
+    void draw(class_332 class_3322, float f, float f2, float f3, int n) {
+        if (n >>> 24 != 0 && !(f3 <= 0.0f) && this.load()) {
+            Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+            class_1041 class_10412 = class_310.method_1551().method_22683();
+            float f4 = (float)class_10412.method_4506() / (float)Math.max(1, class_10412.method_4502());
+            float f5 = (float)Math.sqrt(matrix3x2fStack.m00() * matrix3x2fStack.m00() + matrix3x2fStack.m01() * matrix3x2fStack.m01());
+            int n2 = Math.max(1, Math.round(f3 * f5 * f4));
+            int n3 = Math.max(1, Math.round((float)(n2 * this.image.method_4323()) / (float)this.image.method_4307()));
+            if (this.current == null || n2 != this.shownW) {
+                this.rebuild(n2, n3);
             }
-            Vector2f origin = matrices.transformPosition(x, y, new Vector2f());
-            int px = Math.round(origin.x * ratio);
-            int py = Math.round(origin.y * ratio);
-            matrices.pushMatrix();
-            matrices.identity();
-            matrices.scale(1.0f / ratio, 1.0f / ratio);
-            context.method_25293(class_10799.field_56883, this.current, px, py, 0.0f, 0.0f, pw, ph, this.texW, this.texH, this.texW, this.texH, color);
-            matrices.popMatrix();
+            Vector2f vector2f = matrix3x2fStack.transformPosition(f, f2, new Vector2f());
+            int n4 = Math.round(vector2f.x * f4);
+            int n5 = Math.round(vector2f.y * f4);
+            matrix3x2fStack.pushMatrix();
+            matrix3x2fStack.identity();
+            matrix3x2fStack.scale(1.0f / f4, 1.0f / f4);
+            class_3322.method_25293(class_10799.field_56883, this.current, n4, n5, 0.0f, 0.0f, n2, n3, this.texW, this.texH, this.texW, this.texH, n);
+            matrix3x2fStack.popMatrix();
         }
     }
 
-    private void rebuild(int pw, int ph) {
-        class_1011 scaled;
-        if (pw >= this.image.method_4307()) {
-            scaled = new class_1011(this.image.method_4307(), this.image.method_4323(), false);
-            scaled.method_4317(this.image);
+    private void rebuild(int n, int n2) {
+        class_1011 class_10112;
+        if (n >= this.image.method_4307()) {
+            class_10112 = new class_1011(this.image.method_4307(), this.image.method_4323(), false);
+            class_10112.method_4317(this.image);
         } else {
-            scaled = SharpTexture.downscale(this.image, pw, ph);
+            class_10112 = SharpTexture.downscale(this.image, n, n2);
         }
         if (this.current != null) {
             class_310.method_1551().method_1531().method_4615(this.current);
         }
-        this.current = class_2960.method_60655((String)"sober", (String)("dynamic/exact_" + this.key + "_" + pw));
-        Smooth.register(this.current, scaled);
-        this.shownW = pw;
-        this.texW = scaled.method_4307();
-        this.texH = scaled.method_4323();
+        this.current = class_2960.method_60655((String)"sober", (String)("dynamic/exact_" + this.key + "_" + n));
+        Smooth.register(this.current, class_10112);
+        this.shownW = n;
+        this.texW = class_10112.method_4307();
+        this.texH = class_10112.method_4323();
     }
 }
 

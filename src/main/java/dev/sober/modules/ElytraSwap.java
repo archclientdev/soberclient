@@ -324,7 +324,7 @@ extends BusModule {
     }
 
     private static double armorScore(class_1799 stack) {
-        class_9285 modifiers = (class_9285)stack.method_58695(class_9334.field_49636, class_9285.field_49326);
+        class_9285 modifiers = (class_9285)stack.method_58695(class_9334.field_49636, (Object)class_9285.field_49326);
         return modifiers.method_57481(class_5134.field_23724, 0.0, class_1304.field_6174) + modifiers.method_57481(class_5134.field_23725, 0.0, class_1304.field_6174);
     }
 

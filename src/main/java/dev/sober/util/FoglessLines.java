@@ -91,7 +91,6 @@ public final class FoglessLines {
     private void scalarLine(double fromX, double fromY, double fromZ, double toX, double toY, double toZ, int argb, float width) {
         double depthFrom = this.depth(fromX, fromY, fromZ);
         double depthTo = this.depth(toX, toY, toZ);
-        double amount;
         if (!(depthFrom < 0.05) || !(depthTo < 0.05)) {
             if (depthFrom < 0.05) {
                 amount = (0.05 - depthFrom) / (depthTo - depthFrom);

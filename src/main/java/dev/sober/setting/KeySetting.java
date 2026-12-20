@@ -25,30 +25,30 @@ public class KeySetting
 extends Setting<Integer> {
     private final Supplier<class_304> fallback;
 
-    public KeySetting(String name, String description, Supplier<class_304> fallback) {
-        super(name, description, -1);
-        this.fallback = fallback;
+    public KeySetting(String string, String string2, Supplier<class_304> supplier) {
+        super(string, string2, -1);
+        this.fallback = supplier;
     }
 
-    public KeySetting(String name, String description, int defaultKey) {
-        super(name, description, defaultKey);
+    public KeySetting(String string, String string2, int n) {
+        super(string, string2, n);
         this.fallback = null;
     }
 
     public boolean isPressed() {
-        class_310 mc = class_310.method_1551();
-        if (mc.field_1755 != null) {
+        class_310 class_3102 = class_310.method_1551();
+        if (class_3102.field_1755 != null) {
             return false;
         }
         if ((Integer)this.value >= 0) {
-            return class_3675.method_15987((class_1041)mc.method_22683(), (int)((Integer)this.value));
+            return class_3675.method_15987((class_1041)class_3102.method_22683(), (int)((Integer)this.value));
         }
-        class_304 binding = this.fallback == null ? null : this.fallback.get();
-        return binding != null && binding.method_1434();
+        class_304 class_3042 = this.fallback == null ? null : this.fallback.get();
+        return class_3042 != null && class_3042.method_1434();
     }
 
-    public void bind(int key) {
-        this.set(key < 0 ? -1 : key);
+    public void bind(int n) {
+        this.set(n < 0 ? -1 : n);
     }
 
     @Override
@@ -56,8 +56,8 @@ extends Setting<Integer> {
         if ((Integer)this.value >= 0) {
             return class_3675.class_307.field_1668.method_1447(((Integer)this.value).intValue()).method_27445().getString();
         }
-        class_304 binding = this.fallback == null ? null : this.fallback.get();
-        return binding == null ? "None" : "Game (" + binding.method_16007().getString() + ")";
+        class_304 class_3042 = this.fallback == null ? null : this.fallback.get();
+        return class_3042 == null ? "None" : "Game (" + class_3042.method_16007().getString() + ")";
     }
 
     @Override
@@ -66,9 +66,9 @@ extends Setting<Integer> {
     }
 
     @Override
-    public void load(JsonElement element) {
-        if (element.isJsonPrimitive()) {
-            this.value = element.getAsInt() < 0 ? -1 : element.getAsInt();
+    public void load(JsonElement jsonElement) {
+        if (jsonElement.isJsonPrimitive()) {
+            this.value = jsonElement.getAsInt() < 0 ? -1 : jsonElement.getAsInt();
         }
     }
 }

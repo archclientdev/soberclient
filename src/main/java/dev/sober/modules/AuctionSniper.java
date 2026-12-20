@@ -174,7 +174,7 @@ extends Module {
             } else {
                 this.apiQuerying = true;
                 String key = this.apiKey.get().trim();
-                String targetId = class_7923.field_41178.method_10221(this.item.get()).method_12832();
+                String targetId = class_7923.field_41178.method_10221((Object)this.item.get()).method_12832();
                 double limit = DonutUtils.parsePrice(this.maxPrice.get());
                 this.http.sendAsync(HttpRequest.newBuilder(URI.create(API_URL)).timeout(Duration.ofSeconds(10L)).header("Authorization", "Bearer " + key).header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString("{\"sort\": \"recently_listed\"}")).build(), HttpResponse.BodyHandlers.ofString()).whenComplete((response, throwable) -> mc.execute(() -> {
                     this.apiQuerying = false;
@@ -305,8 +305,8 @@ extends Module {
     }
 
     private static boolean hasEnchantment(class_1799 stack, class_2960 id) {
-        class_9304 enchants = (class_9304)stack.method_58695(class_9334.field_49633, class_9304.field_49385);
-        class_9304 stored = (class_9304)stack.method_58695(class_9334.field_49643, class_9304.field_49385);
+        class_9304 enchants = (class_9304)stack.method_58695(class_9334.field_49633, (Object)class_9304.field_49385);
+        class_9304 stored = (class_9304)stack.method_58695(class_9334.field_49643, (Object)class_9304.field_49385);
         return enchants.method_57534().stream().anyMatch(e -> e.method_40226(id)) || stored.method_57534().stream().anyMatch(e -> e.method_40226(id));
     }
 

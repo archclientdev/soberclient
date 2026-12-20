@@ -33,7 +33,7 @@ public class AutoReconnect
 extends Module {
     private static boolean skip;
     private final Setting<Integer> delay = this.add(new IntSetting("Delay", "Seconds to wait before joining again.", 5, 1, 60));
-    private final Setting<Integer> attempts = this.add(new IntSetting("Attempts", "How often it tries in a row before giving up. 0 tries forever.", 5, 0, 50){
+    private final Setting<Integer> attempts = this.add(new IntSetting(this, "Attempts", "How often it tries in a row before giving up. 0 tries forever.", 5, 0, 50){
 
         @Override
         public String display() {

@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerAttackMixin {
     @Inject(method={"method_7324"}, at={@At(value="HEAD")})
     private void sober$onAttack(class_1297 target, CallbackInfo ci) {
-        if ((Object)this == class_310.method_1551().field_1724) {
+        if (this == class_310.method_1551().field_1724) {
             PlayerAttackEntityEvent.dispatch(target);
         }
     }
@@ -42,7 +42,7 @@ public abstract class PlayerAttackMixin {
             return original;
         }
         class_746 player = class_310.method_1551().field_1724;
-        if (player != null && (Object)this == player) {
+        if (player != null && this == player) {
             float override = fly.getOffGroundSpeed(player);
             return override != -1.0f ? override : original;
         }

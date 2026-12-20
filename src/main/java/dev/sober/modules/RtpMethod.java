@@ -75,7 +75,7 @@ extends Module {
         this.group("Good Coordinates");
         this.mode = this.add(new EnumSetting<Mode>("Mode", "Smart looks at a few test spots first and then stops at the first spot that is closer to 0 0 than all spots before. It does not have to be perfect, just as close as it gets. Max Distance only stops inside the max distance.", Mode.Smart));
         this.testTries = this.add(new IntSetting("Test Tries", "Spots Smart only looks at to learn how close the rtp usually gets.", 5, 1, 30)).visible(() -> this.mode.get() == Mode.Smart);
-        this.maxDistance = this.add(new IntSetting("Max Distance", "Spots within this distance from 0 0 are always good and stop right away. Hold Ctrl and scroll for steps of 100 blocks.", 50, 1, 1000){
+        this.maxDistance = this.add(new IntSetting(this, "Max Distance", "Spots within this distance from 0 0 are always good and stop right away. Hold Ctrl and scroll for steps of 100 blocks.", 50, 1, 1000){
 
             @Override
             public String display() {

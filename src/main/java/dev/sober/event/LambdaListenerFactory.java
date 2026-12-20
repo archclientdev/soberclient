@@ -25,7 +25,7 @@ public final class LambdaListenerFactory {
             return LambdaListenerFactory.createStatic(method);
         }
         try {
-            return (Listener<E>)(Listener)LambdaListenerFactory.createFactory(method).invoke(instance);
+            return LambdaListenerFactory.createFactory(method).invoke(instance);
         }
         catch (RuntimeException var3) {
             throw var3;
@@ -42,7 +42,7 @@ public final class LambdaListenerFactory {
             MethodHandle directHandle = targetLookup.unreflect(method);
             MethodType instantiatedType = MethodType.methodType(Void.TYPE, method.getParameterTypes()[0]);
             CallSite site = LambdaMetafactory.metafactory(targetLookup, "invoke", MethodType.methodType(Listener.class), ERASED_INVOKE_TYPE, directHandle, instantiatedType);
-            return (Listener<E>)(Listener)site.getTarget().invoke();
+            return site.getTarget().invoke();
         }
         catch (Throwable var5) {
             throw LambdaListenerFactory.wrap(method, var5);

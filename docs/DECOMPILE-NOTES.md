@@ -1,67 +1,67 @@
-# Decompile notes
+# De-compile & De-obfuscation Notes
 
-This repository is a **decompiled reconstruction** of `Sober-Client-Mod-v1.0.0-Fabric-1.21.11.jar`
-with CFR 0.152. Unlike obfuscated clients, Sober ships **readable class names** — every class,
-method, field, setting and module name in the original release survived into the jar untouched.
-The work here was therefore about turning the jar back into a *buildable source tree*.
+This document describes how the reconstructed source tree in this repository
+was produced from the release jar `SOBER CLIENT FREE (ACTIVITIY) YEPESTEIN.jar`
+(build date 2026-12-19, sha256 `3ad57be758c625c456193471c839e361f7135729cde3636dbf823edb1653bf4c`).
 
-## What was restored
+## 1. Starting point
 
-| Step | Result |
-|---|---|
-| Decompile 886 classes | 525 top-level source files, all compile cleanly under Java 21 |
-| Encrypted strings | none found — Sober does not encrypt string constants |
-| Generic type info | erased by javac at compile time; ~120 cast/generic annotations re-added where javac required them |
-| Lambda re-materialisation | CFR rendered invokedynamic lambdas as synthetic `(...) ->` blocks; they compile back to identical lambda classes |
-| Record re-materialisation | 2 records (`GuiBatch.Element`, `GuiQuads.Element`) were emitted as pseudo-classes and converted back to `record` declarations |
-| Try-with-resources | 6 `try-with-resources` blocks (ExactImage, SharpTexture, CrispText, GlintManager, SkinManager, ModelManager) restored from bytecode exception tables |
-| Switch-on-enum | 3 switch statements re-materialised (SpotifyPlayer.control, NameTags.icon, Tracers) |
-| Access wideners | `tools/soberclient-compile.accesswidener` — Fabric API's own wideners (770 entries, the same set Loom applies to the compile classpath) plus `net/minecraft/class_332$class_8214` and `net/minecraft/class_350$class_351`, applied at build time by `tools/AwApply.java` |
+- Fabric mod jar, 767 classes, Minecraft **1.21.11**, Fabric Loader >= 0.18.4, Java 21.
+- Entrypoints: `dev.sober.SoberClient` plus 10 more `client` entrypoints in
+  `fabric.mod.json`; 12 mixin configs; 1 access widener.
+- Most of the codebase already carried readable names (`dev.sober.*`, `dusk.*`):
+  this free build only minified names inside five `dusk` sub-packages
+  (`feather`, `festive`, `light`, `wave`, `air`) — 29 top-level classes with
+  1–2 character names plus their nested types.
 
-## Source fixes applied during reconstruction
+## 2. Verification passes (before renaming)
 
-All edits are pure compile-structural fixes — no behaviour was changed:
+- **constant pool scan** (custom parser): 0 `invokedynamic`, 0 obfuscation
+  `constantdynamic` — the 1147 condy entries are standard javac output
+  (`makeConcatWithConstants` 389, `getAsBoolean` 104, `accept` 102, `get` 87,
+  record `toString/hashCode/equals` 78+78+78, ...).
+- **string encryption scan**: no long base64/hex blobs, no AES/DES machinery
+  classes, no junk getter calls. Strings are plaintext in the pool.
+- **member name scan**: single-letter fields such as `x/y/z/w/h/mc/uv` are the
+  author's own idioms (coordinates, sizes, `mc` = MinecraftClient), not
+  obfuscation; they were kept.
 
-* removed `(Object)` erasure casts that javac rejected against generic methods
-  (`Option#set`, `Registry#get`, `CallbackInfoReturnable#setReturnValue`, ...)
-* restored double-casts `((Target)(Object)this` in mixins (mixin classes cannot be
-  directly cast to their target type)
-* replaced CFR's `super.method_...()` on an interface default with `Interface.super.method_...()`
-  (`GlintFit`)
-* converted 9 `new IntSetting(this, ...){...}` anonymous-class constructor calls back to
-  the real parameter list (CFR leaked the synthetic outer-instance argument)
-* rewrote `LyricsService.resolve` and `ExactImage.load`, `SharpTexture.load`, `CrispText.base`,
-  `GlintManager.load`, `SkinManager`, `ModelManager.prepare` from their bytecode control flow
-  (CFR's "Unable to fully structure code" output)
-* fixed ~15 definite-assignment sites where CFR hid assignments inside ternary branches
-  (`int n = c ? x : (y = z);` patterns)
-* renamed the two render overrides `XrayFeature.render` / `AccessoryFeature.render` to
-  `method_4199` so the abstract contract of `class_3887` is satisfied (the original jar
-  carried a latent mismatch: it contained both `render` and a non-matching `method_4199`)
+## 3. Renaming
 
-## Known limitations
+Each of the 59 minified classes (top-level + nested + javac `$SwitchMap`
+holders) was analyzed:
 
-* **Comments and local variable names** are lost by decompilation (the jar carries no debug
-  information for locals).
-* Synthetic lambda/switch-map names differ from the original compiler output; the bytecode
-  semantics are identical.
-* Sources are in the **intermediary** namespace (`net.minecraft.class_1297` = `Entity`), exactly
-  as the shipped jar was compiled. A named-mapping (Mojmap/Yarn) variant can be produced with
-  tiny-remapper if desired.
-* `Kotlin` is not used by this client — the whole codebase is pure Java 21.
+- class hierarchy (superclass, interfaces, e.g. `extends class_3887` ⇒ feature renderer),
+- field set and method set (e.g. `dusk.feather.u` has 2600-particle arrays and
+  RAIN/SNOW/FIRE/RING kind constants ⇒ `WeatherParticles`),
+- referenced Minecraft classes and asset ids (`pipeline/drops`,
+  `core/weather_particles` ⇒ Atmosphere weather),
+- literal strings ("Seraph", "Raven", ... ⇒ wing designs).
 
-## Build pipeline
+Renames were applied **at the bytecode level** using ASM `ClassRemapper`
+(`scripts/sober/SoberRename.java`), so `InnerClasses`/`NestMembers`
+attributes, signatures, descriptors and every cross-class reference were
+rewritten atomically. The mapping table lives in
+[CLASS-MAPPING.md](CLASS-MAPPING.md).
 
-1. `scripts/setup.sh` — downloads Minecraft 1.21.11 (Mojang), intermediary mappings +
-   tiny-remapper (FabricMC maven), Fabric API (Modrinth, nested jars extracted), Fabric loader,
-   sponge-mixin, mixinextras, ASM and every Minecraft runtime library (parsed from the official
-   version json). Remaps the client jar official → intermediary.
-2. `tools/AwApply.java` — applies the compile-time access wideners to the remapped jar.
-3. `./gradlew build` — compiles all 525 sources and zips classes + resources into
-   `build/libs/soberclient-1.0.0.jar`.
+## 4. Decompilation
 
-## License
+The whole renamed jar was decompiled in a single CFR 0.152 pass:
 
-The original release is `GPL-3.0-only` (see `fabric.mod.json` inside the jar, plus the bundled
-`LICENSE` / `LICENSE_soberclient`). This reconstruction inherits GPL-3.0. See `NOTICE.md` and
-`FONT-LICENSES.txt` for bundled asset and font attributions.
+```text
+java -jar cfr.jar sober-renamed.jar --outputdir src-final
+```
+
+- 498 `.java` files = all 767 classes (nested and anonymous classes are merged
+  into their outer file by CFR, verified 0 missing top-level classes).
+- `net.minecraft.class_*` / `method_*` / `field_*` intermediary names are kept
+  exactly as authored — resolving them needs the yarn mappings at build time.
+
+## 5. Post-decompile checks
+
+- `grep` scans for 1–2 character class/enum/interface/record declarations: **0 hits**.
+- `invokedynamic` in sources: **0 hits**.
+- encrypted-string patterns (40+ base64 chars): **0 hits**.
+- All 59 renamed classes verified present under their new names; spot-checked
+  cross-package references (`SoberClient` → `WeatherSounds.tick`, `Wave` →
+  `Shockwaves.clear`) resolve.

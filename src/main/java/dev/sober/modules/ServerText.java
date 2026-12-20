@@ -173,7 +173,7 @@ final class ServerText {
 
     static List<String> lore(class_1799 stack) {
         ArrayList<String> out = new ArrayList<String>();
-        for (class_2561 line : ((class_9290)stack.method_58695(class_9334.field_49632, class_9290.field_49340)).comp_2400()) {
+        for (class_2561 line : ((class_9290)stack.method_58695(class_9334.field_49632, (Object)class_9290.field_49340)).comp_2400()) {
             out.add(line.getString());
         }
         return out;

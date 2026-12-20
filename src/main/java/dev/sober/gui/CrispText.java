@@ -54,7 +54,7 @@ import net.minecraft.class_332;
 import org.joml.Matrix3x2fStack;
 import org.joml.Vector2f;
 
-final class CrispText {
+public final class CrispText {
     private static final int PHASES = 4;
     private static final int PAD = 1;
     private static final int MAX_ATLASES = 24;
@@ -67,107 +67,149 @@ final class CrispText {
     private CrispText() {
     }
 
-    private static Font base(String file) {
-        return FONTS.computeIfAbsent(file, name -> {
-            try (InputStream stream = class_310.method_1551().method_1478().open(class_2960.method_60655((String)"sober", (String)("font/" + name)))) {
-                return Font.createFont(0, stream);
+    private static Font base(String string2) {
+        return FONTS.computeIfAbsent(string2, string -> {
+            Font font;
+            block8: {
+                InputStream inputStream = class_310.method_1551().method_1478().open(class_2960.method_60655((String)"sober", (String)("font/" + string)));
+                try {
+                    font = Font.createFont(0, inputStream);
+                    if (inputStream == null) break block8;
+                }
+                catch (Throwable throwable) {
+                    try {
+                        if (inputStream != null) {
+                            try {
+                                inputStream.close();
+                            }
+                            catch (Throwable throwable2) {
+                                throwable.addSuppressed(throwable2);
+                            }
+                        }
+                        throw throwable;
+                    }
+                    catch (Exception exception) {
+                        SoberClient.LOG.warn("Could not load {} for crisp text", string, (Object)exception);
+                        return new Font("SansSerif", 1, 12);
+                    }
+                }
+                inputStream.close();
             }
-            catch (Exception e) {
-                SoberClient.LOG.warn("Could not load {} for crisp text", name, e);
-                return new Font("SansSerif", 1, 12);
-            }
+            return font;
         });
     }
 
-    private static Atlas atlas(String file, int pixels, float tracking) {
-        String key = file + "|" + pixels + "|" + tracking;
-        Atlas atlas = ATLASES.get(key);
+    private static Atlas atlas(String string, int n, float f) {
+        String string2 = string + "|" + n + "|" + f;
+        Atlas atlas = ATLASES.get(string2);
         if (atlas == null) {
             if (ATLASES.size() >= 24) {
                 CrispText.evict();
             }
-            atlas = new Atlas(CrispText.base(file).deriveFont((float)pixels), pixels, tracking);
-            ATLASES.put(key, atlas);
+            atlas = new Atlas(CrispText.base(string).deriveFont((float)n), n, f);
+            ATLASES.put(string2, atlas);
         }
         atlas.used = System.currentTimeMillis();
         return atlas;
     }
 
     private static void evict() {
-        long now = System.currentTimeMillis();
+        long l = System.currentTimeMillis();
         Iterator<Map.Entry<String, Atlas>> iterator = ATLASES.entrySet().iterator();
         while (iterator.hasNext() && ATLASES.size() >= 24) {
             Atlas atlas = iterator.next().getValue();
-            if (now - atlas.used < 2000L) continue;
+            if (l - atlas.used < 2000L) continue;
             atlas.close();
             iterator.remove();
         }
     }
 
-    private static Atlas metrics(String file, float tracking) {
-        return METRICS.computeIfAbsent(file + "|" + tracking, key -> new Atlas(CrispText.base(file).deriveFont(100.0f), 100, tracking));
+    private static Atlas metrics(String string, float f) {
+        return METRICS.computeIfAbsent(string + "|" + f, string2 -> new Atlas(CrispText.base(string).deriveFont(100.0f), 100, f));
     }
 
-    static boolean canDisplay(String text, String file) {
-        return text.isEmpty() || CrispText.base(file).canDisplayUpTo(text) == -1;
+    static boolean canDisplay(String string, String string2) {
+        string2 = "xuong-regular.ttf";
+        return string.isEmpty() || CrispText.base(string2).canDisplayUpTo(string) == -1;
     }
 
-    static float width(String text, String file, float em, float tracking) {
-        int codePoint;
-        if (text.isEmpty()) {
+    private static float vanillaScale(float f) {
+        return f / 8.0f;
+    }
+
+    public static float width(String string, String string2, float f, float f2) {
+        int n;
+        string2 = "xuong-regular.ttf";
+        if (string.isEmpty()) {
             return 0.0f;
         }
-        Atlas atlas = CrispText.metrics(file, tracking);
-        float total = 0.0f;
-        for (int i = 0; i < text.length(); i += Character.charCount(codePoint)) {
-            codePoint = text.codePointAt(i);
-            total += atlas.advance(codePoint);
+        if (!CrispText.canDisplay(string, "xuong-regular.ttf")) {
+            return (float)class_310.method_1551().field_1772.method_1727(string) * CrispText.vanillaScale(f);
         }
-        return total / 100.0f * em;
+        Atlas atlas = CrispText.metrics(string2, f2);
+        float f3 = 0.0f;
+        for (int i = 0; i < string.length(); i += Character.charCount(n)) {
+            n = string.codePointAt(i);
+            f3 += atlas.advance(n);
+        }
+        return f3 / 100.0f * f;
     }
 
-    static void draw(class_332 context, String text, String file, float x, float y, float em, float tracking, int color) {
-        if (!text.isEmpty() && color >>> 24 != 0) {
-            Matrix3x2fStack matrices = context.method_51448();
-            float ppu = Smooth.pixelsPerUnit(context);
-            int pixels = Math.max(6, Math.round(em * ppu));
-            Atlas atlas = CrispText.atlas(file, pixels, tracking);
-            class_1041 window = class_310.method_1551().method_22683();
-            float ratio = (float)window.method_4506() / (float)Math.max(1, window.method_4502());
-            Vector2f origin = matrices.transformPosition(x, y, new Vector2f());
-            float start = origin.x * ratio;
-            int baseline = Math.round(origin.y * ratio);
-            int length = text.codePointCount(0, text.length());
-            Glyph[] glyphs = new Glyph[length];
-            int[] lefts = new int[length];
-            float pen = start;
-            int n = 0;
-            int i = 0;
-            while (i < text.length()) {
-                int codePoint = text.codePointAt(i);
-                i += Character.charCount(codePoint);
-                int whole = (int)Math.floor(pen);
-                int phase = Math.min(3, (int)((pen - (float)whole) * 4.0f));
-                glyphs[n] = atlas.glyph(codePoint, phase);
-                lefts[n] = whole;
-                pen += atlas.advance(codePoint);
-                ++n;
+    public static void draw(class_332 class_3322, String string, String string2, float f, float f2, float f3, float f4, int n) {
+        string2 = "xuong-regular.ttf";
+        if (!CrispText.canDisplay(string, "xuong-regular.ttf")) {
+            if (!string.isEmpty() && n >>> 24 != 0) {
+                float f5 = CrispText.vanillaScale(f3);
+                Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+                matrix3x2fStack.pushMatrix();
+                matrix3x2fStack.translate(f, f2 - 7.0f * f5);
+                matrix3x2fStack.scale(f5, f5);
+                class_3322.method_51433(class_310.method_1551().field_1772, string, 0, 0, n, false);
+                matrix3x2fStack.popMatrix();
+            }
+            return;
+        }
+        if (!string.isEmpty() && n >>> 24 != 0) {
+            Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+            float f6 = Smooth.pixelsPerUnit(class_3322);
+            int n2 = Math.max(6, Math.round(f3 * f6));
+            Atlas atlas = CrispText.atlas(string2, n2, f4);
+            class_1041 class_10412 = class_310.method_1551().method_22683();
+            float f7 = (float)class_10412.method_4506() / (float)Math.max(1, class_10412.method_4502());
+            Vector2f vector2f = matrix3x2fStack.transformPosition(f, f2, new Vector2f());
+            float f8 = vector2f.x * f7;
+            int n3 = Math.round(vector2f.y * f7);
+            int n4 = string.codePointCount(0, string.length());
+            Glyph[] glyphArray = new Glyph[n4];
+            int[] nArray = new int[n4];
+            float f9 = f8;
+            int n5 = 0;
+            int n6 = 0;
+            while (n6 < string.length()) {
+                int n7 = string.codePointAt(n6);
+                n6 += Character.charCount(n7);
+                int n8 = (int)Math.floor(f9);
+                int n9 = Math.min(3, (int)((f9 - (float)n8) * 4.0f));
+                glyphArray[n5] = atlas.glyph(n7, n9);
+                nArray[n5] = n8;
+                f9 += atlas.advance(n7);
+                ++n5;
             }
             for (Page page : atlas.pages) {
                 if (!page.dirty) continue;
                 page.texture.method_4524();
                 page.dirty = false;
             }
-            matrices.pushMatrix();
-            matrices.identity();
-            matrices.scale(1.0f / ratio, 1.0f / ratio);
-            for (i = 0; i < n; ++i) {
-                Glyph glyph = glyphs[i];
+            matrix3x2fStack.pushMatrix();
+            matrix3x2fStack.identity();
+            matrix3x2fStack.scale(1.0f / f7, 1.0f / f7);
+            for (int i = 0; i < n5; ++i) {
+                Glyph glyph = glyphArray[i];
                 if (glyph.page() < 0) continue;
-                class_2960 id = atlas.pages.get((int)glyph.page()).id;
-                context.method_25293(class_10799.field_56883, id, lefts[i] + glyph.left(), baseline + glyph.top(), (float)glyph.u(), (float)glyph.v(), glyph.w(), glyph.h(), glyph.w(), glyph.h(), atlas.size, atlas.size, color);
+                class_2960 class_29602 = atlas.pages.get((int)glyph.page()).id;
+                class_3322.method_25293(class_10799.field_56883, class_29602, nArray[i] + glyph.left(), n3 + glyph.top(), (float)glyph.u(), (float)glyph.v(), glyph.w(), glyph.h(), glyph.w(), glyph.h(), atlas.size, atlas.size, n);
             }
-            matrices.popMatrix();
+            matrix3x2fStack.popMatrix();
         }
     }
 
@@ -185,76 +227,76 @@ final class CrispText {
         int row;
         long used;
 
-        Atlas(Font font, int pixels, float tracking) {
+        Atlas(Font font, int n, float f) {
             this.font = font;
-            this.pixels = pixels;
-            this.size = pixels <= 20 ? 256 : (pixels <= 48 ? 512 : 1024);
-            this.extra = tracking * (float)pixels;
-            double gamma = pixels <= 12 ? 0.6 : (pixels <= 24 ? 0.72 : (pixels <= 40 ? 0.84 : 1.0));
-            for (int a = 0; a < 256; ++a) {
-                this.boost[a] = (int)Math.round(255.0 * Math.pow((double)a / 255.0, gamma));
+            this.pixels = n;
+            this.size = n <= 20 ? 256 : (n <= 48 ? 512 : 1024);
+            this.extra = f * (float)n;
+            double d = n <= 12 ? 0.6 : (n <= 24 ? 0.72 : (n <= 40 ? 0.84 : 1.0));
+            for (int i = 0; i < 256; ++i) {
+                this.boost[i] = (int)Math.round(255.0 * Math.pow((double)i / 255.0, d));
             }
         }
 
-        float advance(int codePoint) {
-            if (this.advances.containsKey(codePoint)) {
-                return this.advances.get(codePoint);
+        float advance(int n) {
+            if (this.advances.containsKey(n)) {
+                return this.advances.get(n);
             }
-            GlyphVector vector = this.font.createGlyphVector(RENDER, Character.toChars(codePoint));
-            float advance = vector.getNumGlyphs() == 0 ? 0.0f : vector.getGlyphMetrics(0).getAdvance();
-            this.advances.put(codePoint, advance + this.extra);
-            return advance + this.extra;
+            GlyphVector glyphVector = this.font.createGlyphVector(RENDER, Character.toChars(n));
+            float f = glyphVector.getNumGlyphs() == 0 ? 0.0f : glyphVector.getGlyphMetrics(0).getAdvance();
+            this.advances.put(n, f + this.extra);
+            return f + this.extra;
         }
 
-        Glyph glyph(int codePoint, int phase) {
-            int key = codePoint * 4 + phase;
-            Glyph glyph = (Glyph)this.glyphs.get(key);
+        Glyph glyph(int n, int n2) {
+            int n3 = n * 4 + n2;
+            Glyph glyph = (Glyph)this.glyphs.get(n3);
             if (glyph != null) {
                 return glyph;
             }
-            glyph = this.rasterize(codePoint, phase);
-            this.glyphs.put(key, glyph);
+            glyph = this.rasterize(n, n2);
+            this.glyphs.put(n3, (Object)glyph);
             return glyph;
         }
 
-        private Glyph rasterize(int codePoint, int phase) {
-            GlyphVector vector = this.font.createGlyphVector(RENDER, Character.toChars(codePoint));
-            float shift = (float)phase / 4.0f;
-            Rectangle bounds = vector.getPixelBounds(RENDER, shift, 0.0f);
-            if (bounds.width > 0 && bounds.height > 0) {
-                int w = bounds.width + 2;
-                int h = bounds.height + 2;
-                if (w <= this.size && h <= this.size) {
-                    BufferedImage image = new BufferedImage(w, h, 2);
-                    Graphics2D graphics = image.createGraphics();
-                    graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-                    graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                    graphics.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
-                    graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-                    graphics.setColor(Color.WHITE);
-                    graphics.drawGlyphVector(vector, shift + 1.0f - (float)bounds.x, 1 - bounds.y);
-                    graphics.dispose();
-                    if (this.x + w > this.size) {
+        private Glyph rasterize(int n, int n2) {
+            GlyphVector glyphVector = this.font.createGlyphVector(RENDER, Character.toChars(n));
+            float f = (float)n2 / 4.0f;
+            Rectangle rectangle = glyphVector.getPixelBounds(RENDER, f, 0.0f);
+            if (rectangle.width > 0 && rectangle.height > 0) {
+                int n3 = rectangle.width + 2;
+                int n4 = rectangle.height + 2;
+                if (n3 <= this.size && n4 <= this.size) {
+                    BufferedImage bufferedImage = new BufferedImage(n3, n4, 2);
+                    Graphics2D graphics2D = bufferedImage.createGraphics();
+                    graphics2D.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                    graphics2D.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    graphics2D.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+                    graphics2D.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+                    graphics2D.setColor(Color.WHITE);
+                    graphics2D.drawGlyphVector(glyphVector, f + 1.0f - (float)rectangle.x, 1 - rectangle.y);
+                    graphics2D.dispose();
+                    if (this.x + n3 > this.size) {
                         this.x = 0;
                         this.y += this.row;
                         this.row = 0;
                     }
-                    if (this.pages.isEmpty() || this.y + h > this.size) {
+                    if (this.pages.isEmpty() || this.y + n4 > this.size) {
                         this.pages.add(new Page(class_2960.method_60655((String)"sober", (String)("dynamic/crisp_atlas_" + counter++)), this.size));
                         this.x = 0;
                         this.y = 0;
                         this.row = 0;
                     }
                     Page page = this.pages.get(this.pages.size() - 1);
-                    for (int py = 0; py < h; ++py) {
-                        for (int px = 0; px < w; ++px) {
-                            page.image.method_61941(this.x + px, this.y + py, this.boost[image.getRGB(px, py) >>> 24] << 24 | 0xFFFFFF);
+                    for (int i = 0; i < n4; ++i) {
+                        for (int j = 0; j < n3; ++j) {
+                            page.image.method_61941(this.x + j, this.y + i, this.boost[bufferedImage.getRGB(j, i) >>> 24] << 24 | 0xFFFFFF);
                         }
                     }
                     page.dirty = true;
-                    Glyph glyph = new Glyph(this.pages.size() - 1, this.x, this.y, w, h, bounds.x - 1, bounds.y - 1);
-                    this.x += w;
-                    this.row = Math.max(this.row, h);
+                    Glyph glyph = new Glyph(this.pages.size() - 1, this.x, this.y, n3, n4, rectangle.x - 1, rectangle.y - 1);
+                    this.x += n3;
+                    this.row = Math.max(this.row, n4);
                     return glyph;
                 }
                 return new Glyph(-1, 0, 0, 0, 0, 0, 0);
@@ -279,18 +321,18 @@ final class CrispText {
         final Texture texture;
         boolean dirty;
 
-        Page(class_2960 id, int size) {
-            this.id = id;
-            this.image = new class_1011(size, size, true);
-            this.texture = new Texture(id, this.image);
-            class_310.method_1551().method_1531().method_4616(id, (class_1044)this.texture);
+        Page(class_2960 class_29602, int n) {
+            this.id = class_29602;
+            this.image = new class_1011(n, n, true);
+            this.texture = new Texture(class_29602, this.image);
+            class_310.method_1551().method_1531().method_4616(class_29602, (class_1044)this.texture);
         }
     }
 
     private static final class Texture
     extends class_1043 {
-        Texture(class_2960 id, class_1011 image) {
-            super(() -> ((class_2960)id).toString(), image);
+        Texture(class_2960 class_29602, class_1011 class_10112) {
+            super(() -> ((class_2960)class_29602).toString(), class_10112);
         }
 
         public class_12137 method_75484() {

@@ -1,0 +1,5 @@
+﻿NanoVG for the Spotify overlay
+------------------------------
+This jar bundles the LWJGL 3.3.3 NanoVG binding (org.lwjgl.nanovg) and its Windows x64 native library.
+LWJGL is Copyright (c) 2012-present Lightweight Java Game Library, released under the BSD 3-Clause license: https://www.lwjgl.org/license
+NanoVG is Copyright (c) 2013 Mikko Mononen, released under the zlib license: https://github.com/memononen/nanovg

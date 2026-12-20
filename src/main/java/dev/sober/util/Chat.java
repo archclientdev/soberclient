@@ -9,20 +9,20 @@ public final class Chat {
     private Chat() {
     }
 
-    public static void info(String source, String message) {
-        Notifications.push(source, message, Notifications.Type.INFO);
+    public static void info(String string, String string2) {
+        Notifications.push(string, string2, Notifications.Type.INFO);
     }
 
-    public static void success(String source, String message) {
-        Notifications.push(source, message, Notifications.Type.SUCCESS);
+    public static void success(String string, String string2) {
+        Notifications.push(string, string2, Notifications.Type.SUCCESS);
     }
 
-    public static void warning(String source, String message) {
-        Notifications.push(source, message, Notifications.Type.WARNING);
+    public static void warning(String string, String string2) {
+        Notifications.push(string, string2, Notifications.Type.WARNING);
     }
 
-    public static void error(String source, String message) {
-        Notifications.push(source, message, Notifications.Type.ERROR);
+    public static void error(String string, String string2) {
+        Notifications.push(string, string2, Notifications.Type.ERROR);
     }
 }
 

@@ -1,0 +1,6 @@
+Integrated from user-supplied Sober-Player-PvP-Fire-Particles-1.21.11.jar (SoberClient, copyright 2026 Violet, GPL-3.0-only; see LICENSE and NOTICE.md).
+Includes its Sober combat suite (21 modules) and local Atmosphere weather module, rendering hooks, shaders, and sound resources.
+Krypton-master.zip was used as a module inventory only; no Krypton loader, native binaries, or unrelated classes were imported.
+The NanoVG client is the base; existing visual and GUI code/resources are retained. Combat modules use the existing Addons registration/keybind/settings bridge.
+Atmosphere persists in the existing Dusk visuals file. The donor combat Elytra Swap label is distinguished from the preexisting Movement module.
+Static validation: bytecode analysis and internal class references checked, no Minecraft runtime launch.

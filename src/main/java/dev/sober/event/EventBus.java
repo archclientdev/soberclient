@@ -115,8 +115,7 @@ public final class EventBus {
                 entry.register();
             }
         }
-        catch (Error | RuntimeException var9) {
-            Throwable failure = var9;
+        catch (Error | RuntimeException failure) {
             for (RegistrationEntry<?> entry : entries) {
                 try {
                     entry.unregister();
@@ -126,7 +125,7 @@ public final class EventBus {
                     failure.addSuppressed(cleanup);
                 }
             }
-            throw var9;
+            throw failure;
         }
         this.subscriptions.put(subscriber, entries);
         return entries.size();
@@ -147,7 +146,7 @@ public final class EventBus {
             Listener<Event> listener = spec.staticListener();
             if (listener == null) {
                 try {
-                    listener = EventBus.castListener((Listener)spec.listenerFactory().invoke(subscriber));
+                    listener = EventBus.castListener(spec.listenerFactory().invokeExact(subscriber));
                 }
                 catch (Throwable var7) {
                     throw new RuntimeException("Failed to bind listener for " + subscriber.getClass().getName(), var7);
@@ -160,7 +159,7 @@ public final class EventBus {
     }
 
     private static Listener<Event> castListener(Listener<?> listener) {
-        return (Listener<Event>)listener;
+        return listener;
     }
 
     private static List<HandlerSpec> scan(Class<?> clazz) {
@@ -197,12 +196,12 @@ public final class EventBus {
                 throw new IllegalArgumentException("Event handler must return void and accept one Event: " + String.valueOf(methodx));
             }
             Class<?> eventClass = params[0];
-            EventType<? extends Event> type = EventBus.resolveTypeFor((Class<? extends Event>)eventClass);
+            EventType<Event> type = EventBus.resolveTypeFor(eventClass);
             if (Modifier.isStatic(methodx.getModifiers())) {
-                specs.add(new HandlerSpec((EventType<Event>)type, stage, priority, null, LambdaListenerFactory.createStatic(methodx)));
+                specs.add(new HandlerSpec(type, stage, priority, null, LambdaListenerFactory.createStatic(methodx)));
                 continue;
             }
-            specs.add(new HandlerSpec((EventType<Event>)type, stage, priority, LambdaListenerFactory.createFactory(methodx).asType(FACTORY_TYPE), null));
+            specs.add(new HandlerSpec(type, stage, priority, LambdaListenerFactory.createFactory(methodx).asType(FACTORY_TYPE), null));
         }
         return specs.isEmpty() ? List.of() : List.copyOf(specs);
     }
@@ -212,7 +211,7 @@ public final class EventBus {
     }
 
     static <E extends Event> EventType<E> resolveTypeFor(Class<E> eventClass) {
-        return (EventType<E>)TYPE_CACHE.get(eventClass);
+        return TYPE_CACHE.get(eventClass);
     }
 
     private record RegistrationEntry<E extends Event>(EventType<E> type, ListenerHandle<E> handle) {

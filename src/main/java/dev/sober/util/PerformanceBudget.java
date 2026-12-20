@@ -3,7 +3,6 @@
  */
 package dev.sober.util;
 
-import dev.sober.modules.FpsBooster;
 import dev.sober.util.TickWorkBudget;
 
 public final class PerformanceBudget {
@@ -15,11 +14,11 @@ public final class PerformanceBudget {
 
     public static void beginTick() {
         lastTick = WORK.usedNanos();
-        WORK.reset(FpsBooster.scanBudgetNanos());
+        WORK.reset(2000000L);
     }
 
     public static long acquire(long requestedNanos) {
-        return FpsBooster.optimizationsEnabled() ? WORK.acquire(requestedNanos) : System.nanoTime() + Math.max(0L, requestedNanos);
+        return false ? WORK.acquire(requestedNanos) : System.nanoTime() + Math.max(0L, requestedNanos);
     }
 
     public static void record(long startedAt) {

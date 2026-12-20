@@ -10,12 +10,15 @@ public enum Category {
     VISUALS("Visuals"),
     MOVEMENT("AC OFF"),
     CLIENT("Client"),
-    CONFIG("Config");
+    CONFIG("Config"),
+    EMODES("Emotes"),
+    PLAYER("Player"),
+    PACKS("Packs");
 
     public final String title;
 
-    private Category(String title) {
-        this.title = title;
+    private Category(String string2) {
+        this.title = string2;
     }
 }
 

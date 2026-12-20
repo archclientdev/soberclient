@@ -1,0 +1,1 @@
+{"required": true, "minVersion": "0.8", "package": "dusk.cord.input", "compatibilityLevel": "JAVA_21", "client": ["KeyboardHook", "MouseHook", "ChatEditor", "GlassAccess", "PearlHook", "ToyHook", "ClearOverlay", "ClearFog", "ClearRain", "HudClock", "FieldSignals", "FieldUpdates"], "injectors": {"defaultRequire": 1}}

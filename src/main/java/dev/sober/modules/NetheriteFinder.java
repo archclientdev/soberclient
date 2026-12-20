@@ -141,7 +141,7 @@ implements HudOverlayProvider {
         if (mc.field_1687 != null && mc.field_1724 != null && NetheriteChunkTracker.isNether(mc.field_1687)) {
             class_243 eye = mc.field_1724.method_5836(event.partialTick);
             double maxDistance = this.range.get();
-            List<NetheriteVisuals.Section> sections = new ArrayList<NetheriteVisuals.Section>();
+            ArrayList<NetheriteVisuals.Section> sections = new ArrayList<NetheriteVisuals.Section>();
             for (NetheriteChunkTracker.Candidate candidate : NetheriteChunkTracker.snapshot()) {
                 double z;
                 double y;

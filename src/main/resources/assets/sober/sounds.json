@@ -121,5 +121,70 @@
     "sounds": [
       "sober:ui/pulse_check"
     ]
+  },
+  "ui.glass_click": {
+    "sounds": [
+      "sober:ui/glass_click"
+    ]
+  },
+  "ui.glass_select": {
+    "sounds": [
+      "sober:ui/glass_select"
+    ]
+  },
+  "ui.glass_hover": {
+    "sounds": [
+      "sober:ui/glass_hover"
+    ]
+  },
+  "ui.glass_type": {
+    "sounds": [
+      "sober:ui/glass_type"
+    ]
+  },
+  "ui.glass_check_on": {
+    "sounds": [
+      "sober:ui/glass_check_on"
+    ]
+  },
+  "ui.glass_check_off": {
+    "sounds": [
+      "sober:ui/glass_check_off"
+    ]
+  },
+  "ui.glass_on": {
+    "sounds": [
+      "sober:ui/glass_on"
+    ]
+  },
+  "ui.glass_off": {
+    "sounds": [
+      "sober:ui/glass_off"
+    ]
+  },
+  "ui.glass_open": {
+    "sounds": [
+      "sober:ui/glass_open"
+    ]
+  },
+  "ui.glass_close": {
+    "sounds": [
+      "sober:ui/glass_close"
+    ]
+  },
+  "ui.glass_notify": {
+    "sounds": [
+      "sober:ui/glass_notify"
+    ]
+  },
+  "ui.glass_island_on": {
+    "sounds": [
+      "sober:ui/glass_island_on"
+    ]
+  },
+  "ui.glass_island_off": {
+    "sounds": [
+      "sober:ui/glass_island_off"
+    ]
   }
 }

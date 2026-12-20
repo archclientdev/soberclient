@@ -38,7 +38,7 @@ extends Module {
     private int previousSlot = -1;
 
     public AutoTool() {
-        super("Auto Tool", "Switches to the best tool in your hotbar while mining.", Category.DONUT);
+        super("Auto Tool", "Switches to the best tool in your hotbar while mining.", Category.BASE_FINDING);
     }
 
     @Override
@@ -54,25 +54,25 @@ extends Module {
     @Override
     public void onTick() {
         if (AutoTool.mc.field_1724 != null && AutoTool.mc.field_1687 != null && AutoTool.mc.field_1761 != null) {
-            boolean mining;
-            boolean bl = mining = AutoTool.mc.field_1690.field_1886.method_1434() && AutoTool.mc.field_1755 == null && AutoTool.mc.field_1765 != null && AutoTool.mc.field_1765.method_17783() == class_239.class_240.field_1332;
-            if (mining && !AutoTool.mc.field_1724.method_68878()) {
-                class_2680 state = AutoTool.mc.field_1687.method_8320(((class_3965)AutoTool.mc.field_1765).method_17777());
-                if (!state.method_26215()) {
-                    int current;
-                    int best = current = AutoTool.mc.field_1724.method_31548().method_67532();
-                    double bestScore = this.score(AutoTool.mc.field_1724.method_31548().method_5438(current), state);
+            boolean bl;
+            boolean bl2 = bl = AutoTool.mc.field_1690.field_1886.method_1434() && AutoTool.mc.field_1755 == null && AutoTool.mc.field_1765 != null && AutoTool.mc.field_1765.method_17783() == class_239.class_240.field_1332;
+            if (bl && !AutoTool.mc.field_1724.method_68878()) {
+                class_2680 class_26802 = AutoTool.mc.field_1687.method_8320(((class_3965)AutoTool.mc.field_1765).method_17777());
+                if (!class_26802.method_26215()) {
+                    int n;
+                    int n2 = n = AutoTool.mc.field_1724.method_31548().method_67532();
+                    double d = this.score(AutoTool.mc.field_1724.method_31548().method_5438(n), class_26802);
                     for (int i = 0; i < 9; ++i) {
-                        double score = this.score(AutoTool.mc.field_1724.method_31548().method_5438(i), state);
-                        if (!(score > bestScore + 0.001)) continue;
-                        bestScore = score;
-                        best = i;
+                        double d2 = this.score(AutoTool.mc.field_1724.method_31548().method_5438(i), class_26802);
+                        if (!(d2 > d + 0.001)) continue;
+                        d = d2;
+                        n2 = i;
                     }
-                    if (best != current) {
+                    if (n2 != n) {
                         if (this.previousSlot == -1) {
-                            this.previousSlot = current;
+                            this.previousSlot = n;
                         }
-                        AutoTool.mc.field_1724.method_31548().method_61496(best);
+                        AutoTool.mc.field_1724.method_31548().method_61496(n2);
                     }
                 }
             } else {
@@ -81,26 +81,26 @@ extends Module {
         }
     }
 
-    private double score(class_1799 stack, class_2680 state) {
-        class_2378 registry;
-        int efficiency;
-        if (this.antiBreak.get().booleanValue() && stack.method_7963() && stack.method_7936() - stack.method_7919() <= this.minDurability.get()) {
+    private double score(class_1799 class_17992, class_2680 class_26802) {
+        class_2378 class_23782;
+        int n;
+        if (this.antiBreak.get().booleanValue() && class_17992.method_7963() && class_17992.method_7936() - class_17992.method_7919() <= this.minDurability.get()) {
             return -1.0;
         }
-        double score = stack.method_7924(state);
-        if (score <= 1.0) {
-            return stack.method_7963() ? 0.5 : 1.0;
+        double d = class_17992.method_7924(class_26802);
+        if (d <= 1.0) {
+            return class_17992.method_7963() ? 0.5 : 1.0;
         }
-        if (stack.method_7951(state)) {
-            score += 1000.0;
+        if (class_17992.method_7951(class_26802)) {
+            d += 1000.0;
         }
-        if ((efficiency = class_1890.method_8225((class_6880)(registry = AutoTool.mc.field_1687.method_30349().method_30530(class_7924.field_41265)).method_46747(class_1893.field_9131), (class_1799)stack)) > 0) {
-            score += (double)(efficiency * efficiency + 1);
+        if ((n = class_1890.method_8225((class_6880)(class_23782 = AutoTool.mc.field_1687.method_30349().method_30530(class_7924.field_41265)).method_46747(class_1893.field_9131), (class_1799)class_17992)) > 0) {
+            d += (double)(n * n + 1);
         }
-        if (this.preferSilk.get().booleanValue() && class_1890.method_8225((class_6880)registry.method_46747(class_1893.field_9099), (class_1799)stack) > 0) {
-            score += 0.5;
+        if (this.preferSilk.get().booleanValue() && class_1890.method_8225((class_6880)class_23782.method_46747(class_1893.field_9099), (class_1799)class_17992) > 0) {
+            d += 0.5;
         }
-        return score;
+        return d;
     }
 
     private void restore() {

@@ -91,8 +91,8 @@ public final class ElytraFlyInventory {
     public static void moveToChest(int fromIndex) {
         class_746 player = class_310.method_1551().field_1724;
         if (player != null) {
-            int fromId = ElytraFlyInventory.indexToId(player, fromIndex);
-            ElytraFlyInventory.move(player, fromId, fromId == -1 ? -1 : 6);
+            int fromId;
+            ElytraFlyInventory.move(player, fromId, (fromId = ElytraFlyInventory.indexToId(player, fromIndex)) == -1 ? -1 : 6);
         }
     }
 

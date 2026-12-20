@@ -24,10 +24,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={class_329.class})
 public abstract class HudEventsMixin {
+    /*
+     * WARNING - void declaration
+     */
     @Inject(method={"method_1753"}, at={@At(value="TAIL")}, require=0)
-    private void sober$renderHudEvent(class_332 context, class_9779 counter, CallbackInfo ci) {
-        Render2DEvent.dispatch(context, counter.method_60637(false));
-        OverlayCanvas.renderProviders(context);
+    private void sober$renderHudEvent(class_332 class_3322, class_9779 class_97792, CallbackInfo callbackInfo) {
+        void counter;
+        void context;
+        Render2DEvent.dispatch((class_332)context, counter.method_60637(false));
+        OverlayCanvas.renderProviders((class_332)context);
     }
 }
 

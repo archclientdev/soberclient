@@ -4,6 +4,7 @@
 #moj_import <minecraft:dynamictransforms.glsl>
 
 uniform sampler2D Sampler0;
+uniform sampler2D Sampler3;
 
 in float sphericalVertexDistance;
 in float cylindricalVertexDistance;
@@ -18,6 +19,8 @@ out vec4 fragColor;
 
 void main() {
     vec4 tex = texture(Sampler0, texCoord0);
+    vec4 glassTint = texelFetch(Sampler3, ivec2(0), 0);
+    float k = glassTint.a;
     vec3 n = normalize(viewNormal);
 #ifdef GUI
     vec3 v = vec3(0.0, 0.0, 1.0);
@@ -41,18 +44,21 @@ void main() {
 #else
     float body = 0.2 + 0.28 * lum;
 #endif
-    vec3 tint = mix(vec3(0.9, 0.95, 1.0), vertexColor.rgb, 0.3);
+    body += 0.22 * k;
+    vec3 tint = mix(vec3(0.9, 0.95, 1.0), glassTint.rgb, 0.35 + 0.65 * k);
 #else
     if (tex.a < 0.5) {
         discard;
     }
     float edge = tex.r;
-    float body = 0.09;
-    vec3 tint = vertexColor.rgb;
+    float body = 0.09 + 0.26 * k;
+    vec3 tint = mix(vec3(0.9, 0.95, 1.0), glassTint.rgb, 0.35 + 0.65 * k);
 #endif
     float sheen = pow(max(0.0, dot(reflect(-v, n), normalize(vec3(-0.35, 0.8, 0.45)))), 18.0) * (1.0 - back);
     float alpha = body * (1.0 - 0.55 * back) + 0.28 * fres + 0.9 * edge * (1.0 - 0.75 * back) + 0.3 * sheen;
-    vec3 color = mix(tint, vec3(1.0), clamp(0.2 + 0.5 * fres + edge + sheen, 0.0, 1.0));
+    vec3 edgeColor = mix(tint, vec3(1.0), 0.45 - 0.25 * k);
+    vec3 color = mix(tint, edgeColor, clamp(0.5 * fres + edge, 0.0, 1.0));
+    color = mix(color, vec3(1.0), clamp(sheen + 0.2 * (1.0 - k), 0.0, 1.0));
     color *= mix(vec3(1.0), lightMapColor.rgb, 0.5);
     color += 0.05 * diffuse;
     fragColor = apply_fog(vec4(color, clamp(alpha, 0.0, 1.0) * vertexColor.a * ColorModulator.a), sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);

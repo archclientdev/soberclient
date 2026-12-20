@@ -1,0 +1,31 @@
+Summary for sober-renamed.jar
+Decompiled with CFR 0.152
+
+
+dev.sober.gui.DropdownScreen
+----------------------------
+
+drawConfigPopup(net.minecraft.class_332 int int )
+  Unable to fully structure code
+
+
+dusk.cord.ClientWidgets
+----------------------------
+
+update(net.minecraft.class_310 )
+  Could not resolve type clashes
+  Unable to fully structure code
+
+
+dusk.feather.Wings
+----------------------------
+
+read(net.minecraft.class_10055 dusk.feather.WingDesign dusk.Wardrobe$Wings )
+  Unable to fully structure code
+
+
+dusk.air.TerrainMap
+----------------------------
+
+read(net.minecraft.class_638 int int )
+  Unable to fully structure code

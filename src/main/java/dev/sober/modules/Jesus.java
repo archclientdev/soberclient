@@ -105,7 +105,7 @@ extends BusModule {
         class_310 mc = class_310.method_1551();
         class_746 player = mc.field_1724;
         if (!(player == null || mc.field_1687 == null || player.method_20232() || player.method_5799() && !this.waterShouldBeSolid(player) || player.method_5771() && !this.lavaShouldBeSolid(player))) {
-            class_1297 moving;
+            class_746 moving;
             Object object = moving = player.method_5765() ? player.method_5854() : player;
             if (moving != null) {
                 if (bubbleColumn) {

@@ -3,53 +3,65 @@
  * 
  * Could not load the following classes:
  *  net.minecraft.class_1041
+ *  net.minecraft.class_10799
  *  net.minecraft.class_11905
  *  net.minecraft.class_11908
  *  net.minecraft.class_11909
  *  net.minecraft.class_2561
+ *  net.minecraft.class_2960
  *  net.minecraft.class_332
  *  net.minecraft.class_3675
  *  net.minecraft.class_437
+ *  org.joml.Matrix3x2fStack
  */
 package dev.sober.gui;
 
 import dev.sober.SoberClient;
+import dev.sober.gui.Avatars;
+import dev.sober.gui.ConfigPanel;
 import dev.sober.gui.CrispText;
+import dev.sober.gui.Drift;
 import dev.sober.gui.DropdownScreen;
 import dev.sober.gui.ExactImage;
 import dev.sober.gui.Icons;
+import dev.sober.gui.LivePalette;
 import dev.sober.gui.MenuKit;
-import dev.sober.gui.Mono;
+import dev.sober.gui.MenuOptions;
+import dev.sober.gui.ModuleIcons;
 import dev.sober.gui.SettingsPane;
+import dev.sober.gui.Silver;
+import dev.sober.gui.SkinTab;
 import dev.sober.gui.Smooth;
-import dev.sober.gui.SoberScreen;
 import dev.sober.gui.Theme;
 import dev.sober.gui.UiSounds;
 import dev.sober.module.Category;
 import dev.sober.module.Module;
-import dev.sober.modules.ClickGui;
-import dev.sober.modules.Configs;
-import dev.sober.modules.Hud;
+import dev.sober.setting.Setting;
+import dusk.bridge.Addons;
+import dusk.gifts.PackLoot;
+import dusk.gifts.Packs;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.class_1041;
+import net.minecraft.class_10799;
 import net.minecraft.class_11905;
 import net.minecraft.class_11908;
 import net.minecraft.class_11909;
 import net.minecraft.class_2561;
+import net.minecraft.class_2960;
 import net.minecraft.class_332;
 import net.minecraft.class_3675;
 import net.minecraft.class_437;
+import org.joml.Matrix3x2fStack;
 
 public final class PanelScreen
 extends class_437 {
     private static final ExactImage WORDMARK = new ExactImage("textures/brand/lockup.png");
-    private static final Category[] SIDEBAR = new Category[]{Category.BASE_FINDING, Category.VISUALS, Category.MOVEMENT, Category.CLIENT, Category.DONUT, Category.COMBAT};
+    private static final Category[] SIDEBAR = new Category[]{Category.COMBAT, Category.MOVEMENT, Category.BASE_FINDING, Category.DONUT, Category.VISUALS, Category.EMODES, Category.CLIENT, Category.PACKS};
     private static final int TOP_H = 30;
-    private static final int SIDE_W = 122;
     private static final int CARD_H = 26;
     private static final int GAP = 5;
     private static final int SEARCH_W = 170;
@@ -61,13 +73,14 @@ extends class_437 {
     private static final float NAME_EM = 7.6f;
     private static final float SMALL_EM = 6.4f;
     private static final float TAB_EM = 7.2f;
-    private static final SettingsPane.Palette PALETTE = new SettingsPane.Palette(true, -723723, -7434602, -10724252, 284488949, 485815541, -14013906, -12237491, 653587701, 217380085, -723723, 821359861, -723723, false, -723723);
+    private static final SettingsPane.Palette PALETTE = new SettingsPane.Palette(true, -1, -1712591883, 1307306997, 0x1FFFFFFF, 0x33FFFFFF, 0x26FFFFFF, 0x47FFFFFF, 1551399040, 0x14FFFFFF, -1, 1551399040, -13318311, false, -16087809);
     private static Tab tab = Tab.MODULES;
-    private static Category category = Category.BASE_FINDING;
+    private static Category category = Category.VISUALS;
     private static boolean acUnlocked;
     private final List<Hit> hits = new ArrayList<Hit>();
     private final Map<Key, Float> animations = new HashMap<Key, Float>();
     private final SettingsPane pane = new SettingsPane(this);
+    private final SkinTab skins = new SkinTab();
     private Module selected;
     private Module binding;
     private String search = "";
@@ -98,20 +111,54 @@ extends class_437 {
     private int resizeW;
     private int resizeH;
     private String tooltip;
+    private float tabPillX = -1.0f;
+    private float tabPillW;
+    private float catPill = -1.0f;
+    private String listKey = "";
+    private long listTime = System.nanoTime();
+    private static final int BLUE = -16087809;
+    private static final int GREEN = -13318311;
+    private static final int LABEL2 = -1712591883;
+    private static final int LABEL3 = 1307306997;
+    private static final int SWITCH_OFF = 1551399040;
+    private static final String SEMI = "inter-bold.ttf";
+    private static final String MED = "inter-regular.ttf";
+    private static final String BOLD = "inter-bold.ttf";
+    private static final String REG = "inter-regular.ttf";
+    private static final int SIDE_X = 8;
+    private static final int SIDE_PANEL_W = 138;
+    private static final int SIDE_PILL_W = 122;
+    private static final int CONTENT_X = 160;
+    private static final int RIGHT = 14;
+    private static final int BAR_Y = 13;
+    private static final int BAR_H = 24;
+    private static final int LIST_TOP = 70;
+    private static final int ROW = 24;
+    private static final ExactImage MARK;
 
     public PanelScreen() {
         super((class_2561)class_2561.method_43470((String)"SoberClient"));
         this.pane.palette(PALETTE);
     }
 
-    private static ClickGui options() {
-        return SoberClient.MODULES.get(ClickGui.class);
+    private static MenuOptions options() {
+        return SoberClient.MODULES.get(MenuOptions.class);
     }
 
     public void openSettings(Module module) {
         tab = Tab.MODULES;
         this.selected = module;
         this.pane.show(module);
+    }
+
+    public static PanelScreen openSkins() {
+        PanelScreen panelScreen = new PanelScreen();
+        panelScreen.switchTab(Tab.SKINS);
+        return panelScreen;
+    }
+
+    public void openConfigsTab() {
+        this.switchTab(Tab.CONFIGS);
     }
 
     public void openSettingsTab() {
@@ -132,13 +179,14 @@ extends class_437 {
     }
 
     private void layout() {
-        ClickGui options = PanelScreen.options();
-        float most = Math.max(0.5f, Math.min((float)this.field_22789 / 388.0f, (float)this.field_22790 / 258.0f));
-        this.z = Math.max(0.5f, Math.min((float)options.panelScale.get().intValue() / 100.0f, most));
+        MenuOptions menuOptions = PanelScreen.options();
+        float f = Math.max(0.5f, Math.min((float)this.field_22789 / 538.0f, (float)this.field_22790 / 258.0f));
+        Math.max(0.5f, Math.min((float)menuOptions.panelScale.get().intValue() / 100.0f, f));
+        this.z = Silver.scale(this.field_22789, this.field_22790);
         this.vw = Math.round((float)this.field_22789 / this.z);
         this.vh = Math.round((float)this.field_22790 / this.z);
-        this.ww = Math.clamp((long)Math.round((float)(this.vw * options.panelWidth.get()) / 100.0f), Math.min(380, this.vw - 8), this.vw - 8);
-        this.wh = Math.clamp((long)Math.round((float)(this.vh * options.panelHeight.get()) / 100.0f), Math.min(250, this.vh - 8), this.vh - 8);
+        this.ww = Math.min(Math.clamp((long)Math.round((float)(this.vw * menuOptions.panelWidth.get()) / 100.0f), Math.min(530, this.vw - 8), this.vw - 8), 560);
+        this.wh = Math.min(Math.clamp((long)Math.round((float)(this.vh * menuOptions.panelHeight.get()) / 100.0f), Math.min(250, this.vh - 8), this.vh - 8), 252);
         this.wx = (this.vw - this.ww) / 2;
         this.wy = (this.vh - this.wh) / 2;
     }
@@ -157,445 +205,675 @@ extends class_437 {
     }
 
     private static Module tabModule(Tab tab) {
+        if (tab == Tab.CONFIGS) {
+            return ConfigPanel.INSTANCE;
+        }
         return switch (tab.ordinal()) {
-            default -> throw new MatchException(null, null);
-            case 0 -> null;
-            case 1 -> SoberClient.MODULES.get(Hud.class);
-            case 2 -> SoberClient.MODULES.get(Configs.class);
-            case 3 -> SoberClient.MODULES.get(ClickGui.class);
+            case 2 -> SoberClient.MODULES.get(Module.class);
+            case 3 -> SoberClient.MODULES.get(Module.class);
+            case 4 -> SoberClient.MODULES.get(MenuOptions.class);
+            default -> null;
         };
     }
 
-    private void switchTab(Tab next) {
-        tab = next;
+    private void switchTab(Tab tab) {
+        ConfigPanel.reset();
+        Packs.reset();
+        PanelScreen.tab = tab;
         this.selected = null;
         this.binding = null;
         this.scrollTarget = 0.0f;
         this.scroll = 0.0f;
-        this.pane.show(PanelScreen.tabModule(next));
+        this.pane.show(PanelScreen.tabModule(tab));
+        if (tab == Tab.SKINS) {
+            this.skins.reset();
+        }
     }
 
-    private float anim(String tag, Object target, boolean on, float speed) {
-        Key key = new Key(tag, target);
-        float value = MenuKit.approach(this.animations.getOrDefault(key, Float.valueOf(on ? 1.0f : 0.0f)).floatValue(), on ? 1.0f : 0.0f, speed, this.delta);
-        this.animations.put(key, Float.valueOf(value));
-        return value;
+    private float anim(String string, Object object, boolean bl, float f) {
+        Key key = new Key(string, object);
+        float f2 = MenuKit.approach(this.animations.getOrDefault(key, Float.valueOf(bl ? 1.0f : 0.0f)).floatValue(), bl ? 1.0f : 0.0f, f, this.delta);
+        this.animations.put(key, Float.valueOf(f2));
+        return f2;
     }
 
-    private int c(int color) {
-        return MenuKit.alpha(color, this.alpha);
+    private int c(int n) {
+        return MenuKit.alpha(n, this.alpha);
     }
 
-    private void text(class_332 context, String value, String font, float x, float baseline, float em, int color) {
-        CrispText.draw(context, value, font, x, baseline, em, 0.0f, this.c(color));
+    private void text(class_332 class_3322, String string, String string2, float f, float f2, float f3, int n) {
+        CrispText.draw(class_3322, string, string2, f, f2, f3, 0.0f, this.c(n));
     }
 
-    private static float width(String value, String font, float em) {
-        return CrispText.width(value, font, em, 0.0f);
+    private static float width(String string, String string2, float f) {
+        return CrispText.width(string, string2, f, 0.0f);
     }
 
-    private static String fit(String value, String font, float max, float em) {
-        if (value != null && !(max < 8.0f)) {
-            if (PanelScreen.width(value, font, em) <= max) {
-                return value;
+    private static String fit(String string, String string2, float f, float f2) {
+        if (string != null && !(f < 8.0f)) {
+            if (PanelScreen.width(string, string2, f2) <= f) {
+                return string;
             }
-            String cut = value;
-            while (cut.length() > 1 && PanelScreen.width(cut + "...", font, em) > max) {
-                cut = cut.substring(0, cut.length() - 1);
+            String string3 = string;
+            while (string3.length() > 1 && PanelScreen.width(string3 + "...", string2, f2) > f) {
+                string3 = string3.substring(0, string3.length() - 1);
             }
-            return cut.stripTrailing() + "...";
+            return string3.stripTrailing() + "...";
         }
         return "";
     }
 
-    private void hit(String kind, float x, float y, float w, float h, Object target) {
-        this.hits.add(new Hit(kind, x, y, w, h, target));
+    private void hit(String string, float f, float f2, float f3, float f4, Object object) {
+        this.hits.add(new Hit(string, f, f2, f3, f4, object));
     }
 
-    private void toggle(class_332 context, float x, float y, float on) {
-        int ix = Math.round(x);
-        int iy = Math.round(y);
-        int kx = ix + 2 + Math.round(12.0f * on);
-        Smooth.rect(context, ix, iy, 26, 14, 7, this.c(MenuKit.lerp(787805429, -723723, on)));
-        Smooth.rect(context, kx, iy + 3, 10, 10, 5, this.c(0x38000000));
-        Smooth.rect(context, kx, iy + 2, 10, 10, 5, this.c(MenuKit.lerp(-4934468, -15856112, on)));
+    private void toggle(class_332 class_3322, float f, float f2, float f3) {
+        int n = Math.round(f);
+        int n2 = Math.round(f2);
+        Smooth.rect(class_3322, n, n2, 24, 14, 7, this.c(MenuKit.lerp(1551399040, -16152577, f3)));
+        int n3 = n + 1 + Math.round(10.0f * f3);
+        Smooth.shadow(class_3322, n3, n2 + 1, 12, 12, 6, 2, 1, this.c(0x66000000));
+        Smooth.rect(class_3322, n3, n2 + 1, 12, 12, 6, this.c(-1));
     }
 
-    private void lock(class_332 context, float cx, float cy, float size, int color) {
-        int i;
-        int bw = Math.round(size);
-        int bh = Math.round(size * 0.68f);
-        int bx = Math.round(cx - (float)bw / 2.0f);
-        int by = Math.round(cy - (float)bh / 2.0f + size * 0.2f);
-        Smooth.rect(context, bx, by, bw, bh, 1, this.c(color));
-        int n = 11;
-        float r = size * 0.3f;
-        float top = (float)by - 0.5f;
-        float[] xs = new float[n + 2];
-        float[] ys = new float[n + 2];
-        float[] ws = new float[n + 2];
-        int[] cs = new int[n + 2];
-        xs[0] = cx - r;
-        ys[0] = (float)by + 1.0f;
-        for (i = 0; i < n; ++i) {
-            double a = Math.PI + Math.PI * (double)i / (double)(n - 1);
-            xs[i + 1] = cx + (float)Math.cos(a) * r;
-            ys[i + 1] = top + (float)Math.sin(a) * r;
+    private void chevron(class_332 class_3322, float f, float f2, int n) {
+        int n2 = this.c(n);
+        Smooth.polyline(class_3322, new float[]{f - 2.0f, f + 2.0f, f - 2.0f}, new float[]{f2 - 4.0f, f2, f2 + 4.0f}, new float[]{1.4f, 1.4f, 1.4f}, new int[]{n2, n2, n2}, 3);
+    }
+
+    private static boolean hasSettings(Module module) {
+        if (MenuKit.opensMenu(module)) {
+            return true;
         }
-        xs[n + 1] = cx + r;
-        ys[n + 1] = (float)by + 1.0f;
-        for (i = 0; i < n + 2; ++i) {
-            ws[i] = Math.max(1.0f, size * 0.14f);
-            cs[i] = this.c(color);
+        for (Setting<?> setting : module.getSettings()) {
+            if (!setting.isVisible()) continue;
+            return true;
         }
-        Smooth.polyline(context, xs, ys, ws, cs, n + 2);
+        return false;
     }
 
-    public void method_25420(class_332 context, int mouseX, int mouseY, float deltaTicks) {
-        if (this.field_22787.field_1687 == null) {
-            SoberScreen.paintSpace(context, this.field_22789, this.field_22790, 1.0f);
-        } else {
-            MenuKit.background(context, this.field_22787, this.field_22789, this.field_22790, this.alpha, true);
+    private void soft(class_332 class_3322, int n, int n2, int n3, int n4, int n5, float f) {
+        Smooth.rect(class_3322, n, n2, n3, n4, n5, this.c(MenuKit.lerp(1031305344, 1551399040, f)));
+    }
+
+    private void glassButton(class_332 class_3322, int n, int n2, int n3, int n4, float f) {
+        Smooth.frost(class_3322, n, n2, n3, n4, n4 / 2, this.alpha, 0x33FFFFFF);
+        this.rim(class_3322, n, n2, n3, n4, n4 / 2);
+        if (f > 0.01f) {
+            Smooth.rect(class_3322, n, n2, n3, n4, n4 / 2, this.c(MenuKit.withAlpha(0xFFFFFF, Math.round(22.0f * f))));
         }
     }
 
-    public void method_25394(class_332 context, int mouseX, int mouseY, float deltaTicks) {
-        long now = System.nanoTime();
-        this.delta = Math.min(0.06f, (float)(now - this.lastFrame) / 1.0E9f);
-        this.lastFrame = now;
-        this.open = MenuKit.approach(this.open, this.closing ? 0.0f : 1.0f, this.closing ? 16.0f : 12.0f, this.delta);
-        if (this.closing && this.open < 0.03f) {
-            this.field_22787.method_1507(null);
-        } else {
-            this.alpha = 1.0f - (float)Math.pow(1.0f - this.open, 3.0);
-            super.method_25394(context, mouseX, mouseY, deltaTicks);
-            this.hits.clear();
-            this.tooltip = null;
-            this.layout();
-            context.method_51448().pushMatrix();
-            context.method_51448().scale(this.z, this.z);
-            int mx = Math.round((float)mouseX / this.z);
-            int my = Math.round((float)mouseY / this.z);
-            Smooth.rect(context, this.wx, this.wy, this.ww, this.wh, 4, this.c(Theme.opacity(-183628272)));
-            Smooth.outline(context, this.wx, this.wy, this.ww, this.wh, 4, this.c(-14013906));
-            float markH = (float)this.wh * 0.24f;
-            Mono.watermark(context, (float)(this.wx + this.ww) - 40.0f - Mono.watermarkWidth(markH), (float)(this.wy + this.wh) - markH - 16.0f, markH, Math.round(13.0f * this.alpha));
-            this.drawTop(context, mx, my);
-            context.method_25294(this.wx + 1, this.wy + 30, this.wx + this.ww - 1, this.wy + 30 + 1, this.c(-14013906));
-            if (tab == Tab.MODULES) {
-                this.drawModules(context, mx, my);
-            } else {
-                this.drawTabSettings(context, mx, my);
-            }
-            this.drawGrip(context, mx, my);
-            String tip = this.pane.tooltip();
-            if (tip == null || tip.isEmpty()) {
-                tip = this.tooltip;
-            }
-            if (tip != null && !tip.isEmpty()) {
-                MenuKit.tooltip(context, tip, mx, my, this.vw, this.vh, this.alpha);
-            }
-            context.method_51448().popMatrix();
-        }
-    }
-
-    private boolean overGrip(double mx, double my) {
-        return mx >= (double)(this.wx + this.ww - 12) && mx < (double)(this.wx + this.ww + 2) && my >= (double)(this.wy + this.wh - 12) && my < (double)(this.wy + this.wh + 2);
-    }
-
-    private void drawGrip(class_332 context, int mx, int my) {
-        float hv = this.anim("grip", this, this.resizing || this.overGrip(mx, my), 14.0f);
-        int color = this.c(MenuKit.lerp(-10724252, -723723, hv));
-        float right = (float)(this.wx + this.ww) - 3.0f;
-        float bottom = (float)(this.wy + this.wh) - 3.0f;
-        for (int i = 0; i < 3; ++i) {
-            float d = 3.0f + (float)i * 3.0f;
-            Smooth.polyline(context, new float[]{right - d, right}, new float[]{bottom, bottom - d}, new float[]{1.0f, 1.0f}, new int[]{color, color}, 2);
-        }
-        if (this.overGrip(mx, my) && !this.resizing) {
-            this.tooltip = "Drag to resize";
-        }
-    }
-
-    private void drawTop(class_332 context, int mouseX, int mouseY) {
-        float lw = 22.0f / WORDMARK.aspect();
-        WORDMARK.draw(context, this.wx + 10, this.wy + 4, lw, this.c(-1));
-        float x = (float)(this.wx + 12) + lw + 14.0f;
-        for (Tab t : Tab.values()) {
-            float w = PanelScreen.width(t.label, "geist-semibold.ttf", 7.2f) + 18.0f;
-            float h = 18.0f;
-            float y = this.wy + 6;
-            boolean over = (float)mouseX >= x && (float)mouseX < x + w && (float)mouseY >= y && (float)mouseY < y + h;
-            float hv = this.anim("tab", t, over, 14.0f);
-            float on = this.anim("tabOn", t, t == tab, 14.0f);
-            Mono.box(context, Math.round(x), Math.round(y), Math.round(w), Math.round(h), Math.max(hv, on), this.alpha);
-            if (on > 0.01f) {
-                context.method_25294(Math.round(x + 6.0f), this.wy + 30 - 2, Math.round(x + w - 6.0f), this.wy + 30, this.c(MenuKit.alpha(-723723, on)));
-            }
-            this.text(context, t.label, "geist-semibold.ttf", x + 9.0f, y + 12.2f, 7.2f, MenuKit.lerp(-7434602, -723723, Math.max(on, hv * 0.6f)));
-            this.hit("tab", x, y, w, h, t);
-            x += w + 5.0f;
-        }
-        float cx = this.wx + this.ww - 22;
-        boolean overClose = (float)mouseX >= cx - 4.0f && (float)mouseX < cx + 14.0f && mouseY >= this.wy + 6 && mouseY < this.wy + 24;
-        Icons.draw(context, Icons.Icon.CLOSE, Math.round(cx), this.wy + 10, 9, this.c(overClose ? -723723 : -10724252));
-        this.hit("close", cx - 4.0f, this.wy + 6, 18.0f, 18.0f, null);
-        String style = "Dropdown";
-        float sw = PanelScreen.width(style, "geist-semibold.ttf", 7.2f) + 30.0f;
-        float sx = cx - 10.0f - sw;
-        float sy = this.wy + 6;
-        boolean overStyle = (float)mouseX >= sx && (float)mouseX < sx + sw && (float)mouseY >= sy && (float)mouseY < sy + 18.0f;
-        float hv = this.anim("style", style, overStyle, 14.0f);
-        Mono.box(context, Math.round(sx), Math.round(sy), Math.round(sw), 18, hv, this.alpha);
-        Icons.draw(context, Icons.Icon.COLUMNS, Math.round(sx + 8.0f), Math.round(sy + 5.0f), 8, this.c(MenuKit.lerp(-7434602, -723723, hv)));
-        this.text(context, style, "geist-semibold.ttf", sx + 21.0f, sy + 12.2f, 7.2f, MenuKit.lerp(-4934468, -723723, hv));
-        this.hit("style", sx, sy, sw, 18.0f, null);
-        if (overStyle) {
-            this.tooltip = "Switch to the Dropdown menu. Menu Style in Settings switches back.";
-        }
-    }
-
-    private void drawModules(class_332 context, int mouseX, int mouseY) {
-        boolean typing;
-        int bodyY = this.wy + 30 + 1;
-        float sy = bodyY + 10;
-        for (Category cat : SIDEBAR) {
-            float x = this.wx + 10;
-            float w = 102.0f;
-            float h = 22.0f;
-            boolean over = (float)mouseX >= x && (float)mouseX < x + w && (float)mouseY >= sy && (float)mouseY < sy + h;
-            boolean active = cat == category && this.search.isEmpty();
-            float hv = this.anim("cat", cat, over, 14.0f);
-            float on = this.anim("catOn", cat, active, 14.0f);
-            Mono.box(context, Math.round(x), Math.round(sy), Math.round(w), Math.round(h), Math.max(hv, on), this.alpha);
-            if (on > 0.01f) {
-                Smooth.rect(context, Math.round(x + 1.0f), Math.round(sy + 5.0f), 2, Math.round(h - 10.0f), 1, this.c(MenuKit.alpha(-723723, on)));
-            }
-            int color = MenuKit.lerp(-4934468, -723723, Math.max(on, hv * 0.6f));
-            Icons.draw(context, MenuKit.icon(cat), Math.round(x + 9.0f), Math.round(sy + 6.0f), 10, this.c(color));
-            String title = cat == Category.MOVEMENT ? "AC Off" : cat.title;
-            this.text(context, title, "geist-semibold.ttf", x + 25.0f, sy + 14.4f, 7.2f, color);
-            if (cat == Category.MOVEMENT && !acUnlocked) {
-                this.lock(context, x + w - 11.0f, sy + h / 2.0f - 1.5f, 6.5f, -7434602);
-            } else {
-                String n = Integer.toString(PanelScreen.count(cat));
-                this.text(context, n, "geist-medium.ttf", x + w - 8.0f - PanelScreen.width(n, "geist-medium.ttf", 6.4f), sy + 14.2f, 6.4f, -10724252);
-            }
-            this.hit("cat", x, sy, w, h, cat);
-            sy += h + 5.0f;
-        }
-        context.method_25294(this.wx + 122, bodyY, this.wx + 122 + 1, this.wy + this.wh - 1, this.c(-14013906));
-        int cx = this.wx + 122 + 11;
-        int cw = this.ww - 122 - 22;
-        int gw = this.selected == null ? cw : Math.round((float)cw * 0.5f - 5.0f);
-        int searchW = Math.min(170, gw);
-        Mono.box(context, cx, bodyY + 10, searchW, 18, 0.0f, this.alpha);
-        Icons.draw(context, Icons.Icon.SEARCH, cx + 7, bodyY + 15, 9, this.c(-10724252));
-        boolean bl = typing = !this.search.isEmpty();
-        String shown = typing ? PanelScreen.fit(this.search, "geist-medium.ttf", searchW - 30, 6.8f) + (System.currentTimeMillis() / 500L % 2L == 0L ? "_" : "") : PanelScreen.fit("Search modules", "geist-medium.ttf", searchW - 26, 6.8f);
-        this.text(context, shown, "geist-medium.ttf", cx + 21, (float)bodyY + 22.2f, 6.8f, typing ? -723723 : -10724252);
-        List<Module> modules = this.modules();
-        String count = modules.size() + (modules.size() == 1 ? " module" : " modules");
-        float countW = PanelScreen.width(count, "geist-medium.ttf", 6.4f);
-        if ((float)(gw - searchW) >= countW + 10.0f) {
-            this.text(context, count, "geist-medium.ttf", (float)(cx + gw) - countW, (float)bodyY + 21.5f, 6.4f, -10724252);
-        }
-        boolean locked = category == Category.MOVEMENT && !acUnlocked && this.search.isEmpty();
-        this.gridX = cx;
-        this.gridY = bodyY + 36;
-        this.gridW = gw;
-        this.gridH = this.wy + this.wh - 10 - 16 - this.gridY;
-        String hint = PanelScreen.fit(HINT, "geist-medium.ttf", gw, 6.4f);
-        this.text(context, hint, "geist-medium.ttf", cx, this.wy + this.wh - 10, 6.4f, -10724252);
-        if (locked) {
-            this.drawLock(context, cx, cw, mouseX, mouseY);
-        } else {
-            this.drawGrid(context, modules, mouseX, mouseY);
-            if (this.selected != null) {
-                this.drawDrawer(context, cx + gw + 10, bodyY + 10, cw - gw - 10, this.wy + this.wh - 10 - (bodyY + 10), mouseX, mouseY);
-            }
-        }
-    }
-
-    private List<Module> modules() {
-        ArrayList<Module> list = new ArrayList<Module>();
-        String query = this.search.toLowerCase(Locale.ROOT).trim();
-        for (Module module : SoberClient.MODULES.all()) {
-            if (!query.isEmpty()) {
-                if (!module.name.toLowerCase(Locale.ROOT).contains(query)) continue;
-                list.add(module);
-                continue;
-            }
-            if (module.category != category) continue;
-            list.add(module);
-        }
-        return list;
-    }
-
-    private static int count(Category cat) {
+    private static int active(Category category) {
         int n = 0;
         for (Module module : SoberClient.MODULES.all()) {
-            if (module.category != cat) continue;
+            if (!Addons.belongs(module, category) || !module.isActive()) continue;
             ++n;
         }
         return n;
     }
 
-    private void drawGrid(class_332 context, List<Module> modules, int mouseX, int mouseY) {
-        int cols = this.selected == null ? 2 : 1;
-        float colW = (float)(this.gridW - 5 * (cols - 1)) / (float)cols;
-        int rows = (modules.size() + cols - 1) / cols;
-        this.content = rows * 31 - 5;
+    private void lock(class_332 class_3322, float f, float f2, float f3, int n) {
+        int n2;
+        int n3 = Math.round(f3);
+        int n4 = Math.round(f3 * 0.68f);
+        int n5 = Math.round(f - (float)n3 / 2.0f);
+        int n6 = Math.round(f2 - (float)n4 / 2.0f + f3 * 0.2f);
+        Smooth.rect(class_3322, n5, n6, n3, n4, 1, this.c(n));
+        int n7 = 11;
+        float f4 = f3 * 0.3f;
+        float f5 = (float)n6 - 0.5f;
+        float[] fArray = new float[n7 + 2];
+        float[] fArray2 = new float[n7 + 2];
+        float[] fArray3 = new float[n7 + 2];
+        int[] nArray = new int[n7 + 2];
+        fArray[0] = f - f4;
+        fArray2[0] = (float)n6 + 1.0f;
+        for (n2 = 0; n2 < n7; ++n2) {
+            double d = Math.PI + Math.PI * (double)n2 / (double)(n7 - 1);
+            fArray[n2 + 1] = f + (float)Math.cos(d) * f4;
+            fArray2[n2 + 1] = f5 + (float)Math.sin(d) * f4;
+        }
+        fArray[n7 + 1] = f + f4;
+        fArray2[n7 + 1] = (float)n6 + 1.0f;
+        for (n2 = 0; n2 < n7 + 2; ++n2) {
+            fArray3[n2] = Math.max(1.0f, f3 * 0.14f);
+            nArray[n2] = this.c(n);
+        }
+        Smooth.polyline(class_3322, fArray, fArray2, fArray3, nArray, n7 + 2);
+    }
+
+    public void method_25420(class_332 class_3322, int n, int n2, float f) {
+        if (this.field_22787.field_1687 == null) {
+            Silver.landscape(class_3322, this.field_22789, this.field_22790, 1.0f);
+        } else {
+            class_3322.method_25294(0, 0, this.field_22789, this.field_22790, MenuKit.withAlpha(0, Math.round(0.0f * this.alpha)));
+        }
+    }
+
+    private void rim(class_332 class_3322, int n, int n2, int n3, int n4, int n5) {
+        Smooth.outline(class_3322, n, n2, n3, n4, n5, this.c(0x21FFFFFF));
+        int n6 = n + n3 / 2;
+        int n7 = Math.max(2, n5);
+        if (n3 > n7 * 2 + 4) {
+            Smooth.horizontalGradient(class_3322, n + n7, n2, n6, n2 + 1, this.c(0xFFFFFF), this.c(0x66FFFFFF));
+            Smooth.horizontalGradient(class_3322, n6, n2, n + n3 - n7, n2 + 1, this.c(0x66FFFFFF), this.c(0xFFFFFF));
+        }
+    }
+
+    private static int tileColor(Category category) {
+        return switch (category) {
+            case Category.COMBAT -> -47814;
+            case Category.MOVEMENT -> -24822;
+            case Category.BASE_FINDING -> Theme.accent();
+            case Category.DONUT -> -51361;
+            case Category.VISUALS -> -4236558;
+            case Category.CLIENT -> -7434605;
+            default -> -13577896;
+        };
+    }
+
+    public void method_25394(class_332 class_3322, int n, int n2, float f) {
+        LivePalette.restore();
+        Packs.reset();
+        long l = System.nanoTime();
+        this.delta = Math.min(0.06f, (float)(l - this.lastFrame) / 1.0E9f);
+        this.lastFrame = l;
+        this.open = MenuKit.approach(this.open, this.closing ? 0.0f : 1.0f, this.closing ? 11.0f : 6.5f, this.delta);
+        if (this.closing && this.open < 0.03f) {
+            this.field_22787.method_1507(null);
+        } else {
+            this.alpha = 1.0f - (float)Math.pow(1.0f - this.open, 3.0);
+            super.method_25394(class_3322, n, n2, f);
+            this.hits.clear();
+            this.tooltip = null;
+            this.layout();
+            class_3322.method_51448().pushMatrix();
+            class_3322.method_51448().scale(this.z, this.z);
+            float f2 = this.open - 1.0f;
+            float f3 = this.closing ? this.open : 1.0f + 2.1f * f2 * f2 * f2 + 1.1f * f2 * f2;
+            float f4 = 0.9f + 0.1f * f3;
+            float f5 = (float)this.wx + (float)this.ww / 2.0f;
+            float f6 = (float)this.wy + (float)this.wh / 2.0f;
+            class_3322.method_51448().translate(f5, f6);
+            class_3322.method_51448().scale(f4, f4);
+            class_3322.method_51448().translate(-f5, -f6);
+            int n3 = Math.round((float)n / this.z);
+            int n4 = Math.round((float)n2 / this.z);
+            int n5 = 28;
+            Smooth.shadow(class_3322, this.wx, this.wy, this.ww, this.wh, n5, 22, 8, this.c(-1728053248));
+            Smooth.frost(class_3322, this.wx, this.wy, this.ww, this.wh, n5, this.alpha, 1880495642);
+            LivePalette.glass(class_3322, this.wx, this.wy, this.ww, this.wh, this.alpha);
+            Smooth.rect(class_3322, this.wx, this.wy, this.ww, this.wh, n5, this.c(0xAFFFFFF));
+            this.rim(class_3322, this.wx, this.wy, this.ww, this.wh, n5);
+            if (tab == Tab.MODULES) {
+                this.drawSidebar(class_3322, n3, n4);
+            }
+            this.drawTop(class_3322, n3, n4);
+            if (tab == Tab.MODULES) {
+                this.drawModules(class_3322, n3, n4);
+            } else if (tab == Tab.SKINS) {
+                this.skins.render(class_3322, this.wx + 1, this.wy + 46, this.ww - 2, this.wh - 47, n3, n4, this.alpha, this.delta, this.z);
+            } else {
+                this.drawTabSettings(class_3322, n3, n4);
+            }
+            this.drawGrip(class_3322, n3, n4);
+            String string = this.pane.tooltip();
+            if (string == null || string.isEmpty()) {
+                string = this.tooltip;
+            }
+            if (string != null && !string.isEmpty()) {
+                MenuKit.tooltip(class_3322, string, n3, n4, this.vw, this.vh, this.alpha);
+            }
+            class_3322.method_51448().popMatrix();
+        }
+    }
+
+    private boolean overGrip(double d, double d2) {
+        return d >= (double)(this.wx + this.ww - 12) && d < (double)(this.wx + this.ww + 2) && d2 >= (double)(this.wy + this.wh - 12) && d2 < (double)(this.wy + this.wh + 2);
+    }
+
+    private void drawGrip(class_332 class_3322, int n, int n2) {
+        float f = this.anim("grip", (Object)this, this.resizing || this.overGrip(n, n2), 8.0f);
+        int n3 = this.c(MenuKit.lerp(-10724252, -723723, f));
+        float f2 = (float)(this.wx + this.ww) - 3.0f;
+        float f3 = (float)(this.wy + this.wh) - 3.0f;
+        for (int i = 0; i < 3; ++i) {
+            float f4 = 3.0f + (float)i * 3.0f;
+            Smooth.polyline(class_3322, new float[]{f2 - f4, f2}, new float[]{f3, f3 - f4}, new float[]{1.0f, 1.0f}, new int[]{n3, n3}, 2);
+        }
+        if (this.overGrip(n, n2) && !this.resizing) {
+            this.tooltip = "Drag to resize";
+        }
+    }
+
+    private List<Tab> topTabs() {
+        ArrayList<Tab> arrayList = new ArrayList<Tab>();
+        for (Tab tab : (Tab[])LivePalette.tabs(Tab.values())) {
+            arrayList.add(tab);
+        }
+        return arrayList;
+    }
+
+    private int contentLeft() {
+        return tab == Tab.MODULES ? this.wx + 160 : this.wx + 18;
+    }
+
+    private void drawTop(class_332 class_3322, int n, int n2) {
+        float f;
+        float f2;
+        List<Tab> list = this.topTabs();
+        float f3 = this.contentLeft();
+        float f4 = this.wy + 13;
+        float f5 = 0.0f;
+        for (Tab tab : list) {
+            f5 += PanelScreen.width(tab.label, "inter-bold.ttf", 7.0f);
+        }
+        float f6 = (float)(this.wx + this.ww - 14 - 24) - 8.0f - f3;
+        float f7 = Math.max(10.0f, Math.min(22.0f, (f6 - 6.0f - f5) / (float)Math.max(1, list.size())));
+        float f8 = 6.0f;
+        float f9 = f3 + 3.0f;
+        float f10 = 0.0f;
+        for (Tab tab : list) {
+            float f11 = PanelScreen.width(tab.label, "inter-bold.ttf", 7.0f) + f7;
+            if (tab == PanelScreen.tab) {
+                f9 = f3 + f8 - 3.0f;
+                f10 = f11;
+            }
+            f8 += f11;
+        }
+        Smooth.rect(class_3322, Math.round(f3), Math.round(f4), Math.round(f8), 24, 12, this.c(0x1FFFFFFF));
+        this.rim(class_3322, Math.round(f3), Math.round(f4), Math.round(f8), 24, 12);
+        if (this.tabPillX < 0.0f) {
+            this.tabPillX = f9;
+            this.tabPillW = f10;
+        }
+        this.tabPillX = MenuKit.approach(this.tabPillX, f9, 13.0f, this.delta);
+        this.tabPillW = MenuKit.approach(this.tabPillW, f10, 13.0f, this.delta);
+        if (this.tabPillW > 1.0f) {
+            int n3 = Math.round(this.tabPillX);
+            int n4 = Math.round(this.tabPillW);
+            Smooth.rect(class_3322, n3, Math.round(f4 + 3.0f), n4, 18, 9, this.c(0x1AFFFFFF));
+        }
+        float f12 = f3 + 3.0f;
+        for (Tab tab : list) {
+            f2 = PanelScreen.width(tab.label, "inter-bold.ttf", 7.0f) + f7;
+            boolean bl = (float)n >= f12 && (float)n < f12 + f2 && (float)n2 >= f4 && (float)n2 < f4 + 24.0f;
+            float f13 = this.anim("tabOn", (Object)tab, tab == PanelScreen.tab, 8.0f);
+            f = this.anim("tab", (Object)tab, bl, 8.0f);
+            String string = tab == PanelScreen.tab ? "inter-bold.ttf" : "inter-regular.ttf";
+            float f14 = PanelScreen.width(tab.label, string, 7.0f);
+            this.text(class_3322, tab.label, string, f12 + (f2 - f14) / 2.0f, f4 + 14.6f, 7.0f, MenuKit.lerp(MenuKit.lerp(-637534209, -1, f), -1, f13));
+            this.hit("tab", f12, f4, f2, 24.0f, (Object)tab);
+            f12 += f2;
+        }
+        int n5 = this.wx + this.ww - 14 - 24;
+        boolean bl = n >= n5 && n < n5 + 24 && (float)n2 >= f4 && (float)n2 < f4 + 24.0f;
+        this.glassButton(class_3322, n5, Math.round(f4), 24, 24, this.anim("closeBtn", (Object)this, bl, 8.0f));
+        Icons.draw(class_3322, Icons.Icon.CLOSE, n5 + 8, Math.round(f4 + 8.0f), 8, this.c(-1));
+        this.hit("close", n5, f4, 24.0f, 24.0f, null);
+        if (tab == Tab.MODULES) {
+            boolean bl2;
+            f2 = (float)n5 - 6.0f;
+            float f15 = f2 - (f3 + f8 + 8.0f);
+            boolean bl3 = bl2 = !this.search.isEmpty();
+            if (f15 >= 90.0f) {
+                f = Math.min(118.0f, f15);
+                float f16 = f2 - f;
+                this.glassButton(class_3322, Math.round(f16), Math.round(f4), Math.round(f), 24, bl2 ? 0.6f : 0.0f);
+                Icons.draw(class_3322, Icons.Icon.SEARCH, Math.round(f16 + 9.0f), Math.round(f4 + 7.0f), 10, this.c(-1712591883));
+                String string = bl2 ? PanelScreen.fit(this.search, "inter-regular.ttf", f - 32.0f, 7.0f) + (System.currentTimeMillis() / 500L % 2L == 0L ? "|" : "") : PanelScreen.fit("Search", "inter-regular.ttf", f - 30.0f, 7.0f);
+                this.text(class_3322, string, "inter-regular.ttf", f16 + 24.0f, f4 + 14.8f, 7.0f, bl2 ? -1 : -1712591883);
+            } else if (f15 >= 24.0f) {
+                int n6 = Math.round(f2 - 24.0f);
+                boolean bl4 = n >= n6 && n < n6 + 24 && (float)n2 >= f4 && (float)n2 < f4 + 24.0f;
+                this.glassButton(class_3322, n6, Math.round(f4), 24, 24, bl2 ? 0.6f : this.anim("searchBtn", (Object)this, bl4, 8.0f));
+                Icons.draw(class_3322, Icons.Icon.SEARCH, n6 + 7, Math.round(f4 + 7.0f), 10, this.c(bl2 ? -1 : -1712591883));
+                if (bl4) {
+                    this.tooltip = "Just start typing to search";
+                }
+            }
+        }
+    }
+
+    private void drawSidebar(class_332 class_3322, int n, int n2) {
+        int n3;
+        int n4 = this.wx + 8;
+        int n5 = this.wy + 8;
+        int n6 = this.wh - 16;
+        Smooth.rect(class_3322, n4, n5, 138, n6, 20, this.c(0x12FFFFFF));
+        this.rim(class_3322, n4, n5, 138, n6, 20);
+        float f = 15.0f;
+        MARK.draw(class_3322, n4 + 13, (float)(this.wy + 13) + 12.0f - f * MARK.aspect() / 2.0f, f, this.c(-1));
+        this.text(class_3322, "Modules", "inter-bold.ttf", n4 + 12, (float)this.wy + 50.0f, 5.8f, -1712591883);
+        int n7 = n4 + 8;
+        float f2 = (float)this.wy + 60.0f;
+        float f3 = 19.0f;
+        int n8 = -1;
+        for (int i = 0; i < SIDEBAR.length; ++i) {
+            if (SIDEBAR[i] != category) continue;
+            n8 = i;
+        }
+        float f4 = f2 + (float)Math.max(0, n8) * f3;
+        if (this.catPill < 0.0f) {
+            this.catPill = f4;
+        }
+        this.catPill = MenuKit.approach(this.catPill, f4, 12.7f, this.delta);
+        float f5 = this.anim("catPill", (Object)this, n8 >= 0 && this.search.isEmpty(), 8.0f);
+        if (f5 > 0.01f) {
+            Smooth.rect(class_3322, n7, Math.round(this.catPill), 122, 18, 11, this.c(MenuKit.withAlpha(Theme.accent(), Math.round(255.0f * f5))));
+        }
+        for (n3 = 0; n3 < SIDEBAR.length; ++n3) {
+            Category category = SIDEBAR[n3];
+            float f6 = f2 + (float)n3 * f3;
+            boolean bl = n >= n7 && n < n7 + 122 && (float)n2 >= f6 && (float)n2 < f6 + 18.0f;
+            boolean bl2 = category == PanelScreen.category && this.search.isEmpty();
+            float f7 = this.anim("cat", (Object)category, bl, 8.0f);
+            float f8 = this.anim("catOn", (Object)category, bl2, 8.0f);
+            if (f7 > 0.01f && f8 < 0.99f) {
+                Smooth.rect(class_3322, n7, Math.round(f6), 122, 18, 11, this.c(MenuKit.withAlpha(0xFFFFFF, Math.round(20.0f * f7 * (1.0f - f8)))));
+            }
+            Icons.draw(class_3322, PanelScreen.sidebarIcon(category), n7 + 9, Math.round(f6 + 6.0f), 10, this.c(MenuKit.lerp(-7434605, -1, f8)));
+            String string = category == Category.MOVEMENT ? "AC Off" : category.title;
+            this.text(class_3322, PanelScreen.fit(string, "inter-regular.ttf", 72.0f, 7.2f), "inter-regular.ttf", (float)n7 + 27.0f, f6 + 12.7f, 7.2f, -1);
+            String string2 = Integer.toString(PackLoot.sidebarCount(PanelScreen.count(category), category));
+            float f9 = PanelScreen.width(string2, "inter-regular.ttf", 6.6f);
+            this.text(class_3322, string2, "inter-regular.ttf", (float)(n7 + 122) - 9.0f - f9, f6 + 12.7f, 6.6f, MenuKit.lerp(-1712591883, -419430401, f8));
+            this.hit("cat", n7, f6, 122.0f, 19.0f, (Object)category);
+        }
+        n3 = n5 + n6 - 34;
+        if ((float)n3 > f2 + (float)SIDEBAR.length * f3 + 6.0f) {
+            class_3322.method_25294(n4 + 12, n3 - 6, n4 + 138 - 12, n3 - 5, this.c(0x26FFFFFF));
+            this.drawProfile(class_3322, n4 + 12, n3 + 3, 118, 18);
+        }
+    }
+
+    private void sober$originalList(class_332 class_3322, int n, int n2) {
+        boolean bl;
+        boolean bl2;
+        int n3 = this.wx + 160;
+        int n4 = this.ww - 160 - 14;
+        Object object = !this.search.isEmpty() ? "\u201c" + this.search + "\u201d" : (category == Category.MOVEMENT ? "AC Off" : PanelScreen.category.title);
+        this.text(class_3322, PanelScreen.fit((String)object, "inter-bold.ttf", n4 - 70, 12.0f), "inter-bold.ttf", n3, (float)this.wy + 63.0f, 12.0f, -1);
+        List<Module> list = this.modules();
+        int n5 = 0;
+        for (Module module : list) {
+            if (!module.isActive()) continue;
+            ++n5;
+        }
+        String string = n5 + " on  \u00b7  " + list.size() + (list.size() == 1 ? " module" : " modules");
+        this.text(class_3322, string, "inter-regular.ttf", (float)(n3 + n4) - PanelScreen.width(string, "inter-regular.ttf", 5.6f), (float)this.wy + 62.0f, 5.6f, -1712591883);
+        int n6 = this.selected == null ? n4 : Math.round((float)n4 * 0.54f - 6.0f);
+        boolean bl3 = bl2 = this.selected != null && n6 < 210;
+        if (bl2) {
+            n6 = 0;
+        }
+        this.gridX = n3;
+        this.gridY = this.wy + 70;
+        this.gridW = n6;
+        this.gridH = this.wy + this.wh - 14 - this.gridY;
+        boolean bl4 = bl = category == Category.MOVEMENT && !acUnlocked && this.search.isEmpty();
+        if (bl) {
+            this.drawLock(class_3322, n3, n4, n, n2);
+        } else {
+            if (bl2) {
+                this.content = 0.0f;
+                this.drawDrawer(class_3322, n3, this.gridY, n4, this.gridH, n, n2);
+            } else {
+                this.drawGrid(class_3322, list, n, n2);
+            }
+            if (this.selected != null && !bl2) {
+                this.drawDrawer(class_3322, n3 + n6 + 10, this.gridY, n4 - n6 - 10, this.gridH, n, n2);
+            }
+        }
+    }
+
+    private void drawProfile(class_332 class_3322, int n, int n2, int n3, int n4) {
+        if (this.field_22787.field_1724 != null) {
+            Avatars.draw(class_3322, this.field_22787.field_1724.method_52814(), n, n2, n4);
+            Smooth.outline(class_3322, n, n2, n4, n4, 5, this.c(0x1AFFFFFF));
+        } else {
+            Smooth.rect(class_3322, n, n2, n4, n4, n4 / 2, this.c(1551399040));
+            Icons.draw(class_3322, Icons.Icon.PERSON, n + 6, n2 + 6, n4 - 12, this.c(-1));
+        }
+        String string = this.field_22787.method_1548() == null ? "Player" : this.field_22787.method_1548().method_1676();
+        this.text(class_3322, PanelScreen.fit(string, "inter-bold.ttf", n3 - n4 - 10, 7.0f), "inter-bold.ttf", n + n4 + 7, (float)n2 + 9.5f, 7.0f, -1);
+        String string2 = "Default";
+        try {
+            String string3;
+            int n5 = ConfigPanel.active();
+            if (n5 >= 0 && (string3 = ConfigPanel.title(n5)) != null && !string3.isBlank()) {
+                string2 = string3;
+            }
+        }
+        catch (Exception exception) {
+            // empty catch block
+        }
+        this.text(class_3322, PanelScreen.fit("Config \u00b7 " + string2, "inter-regular.ttf", n3 - n4 - 10, 5.8f), "inter-regular.ttf", n + n4 + 7, (float)n2 + 18.5f, 5.8f, -1712591883);
+    }
+
+    private List<Module> modules() {
+        ArrayList<Module> arrayList = new ArrayList<Module>();
+        String string = this.search.toLowerCase(Locale.ROOT).trim();
+        for (Module module : SoberClient.MODULES.all()) {
+            if (!string.isEmpty()) {
+                if (!module.name.toLowerCase(Locale.ROOT).contains(string)) continue;
+                arrayList.add(module);
+                continue;
+            }
+            if (!Addons.belongs(module, category)) continue;
+            arrayList.add(module);
+        }
+        return arrayList;
+    }
+
+    private static int count(Category category) {
+        int n = 0;
+        for (Module module : SoberClient.MODULES.all()) {
+            if (!Addons.belongs(module, category)) continue;
+            ++n;
+        }
+        return n;
+    }
+
+    private void drawGrid(class_332 class_3322, List<Module> list, int n, int n2) {
+        float f;
+        String string = String.valueOf((Object)category) + "|" + this.search;
+        if (!string.equals(this.listKey)) {
+            this.listKey = string;
+            this.listTime = System.nanoTime();
+        }
+        float f2 = (float)(System.nanoTime() - this.listTime) / 1.0E9f;
+        this.content = Drift.rows(list.size(), this.gridW) * 32;
         this.view = this.gridH;
         this.scrollTarget = Math.max(0.0f, Math.min(this.scrollTarget, Math.max(0.0f, this.content - this.view)));
-        this.scroll = MenuKit.approach(this.scroll, this.scrollTarget, 16.0f, this.delta);
-        if (modules.isEmpty()) {
-            this.text(context, "No modules found", "geist-medium.ttf", this.gridX + 2, this.gridY + 12, 7.0f, -7434602);
+        this.scroll = MenuKit.approach(this.scroll, this.scrollTarget, 10.0f, this.delta);
+        if (list.isEmpty()) {
+            String string2 = "No Results";
+            this.text(class_3322, string2, "inter-bold.ttf", (float)this.gridX + ((float)this.gridW - PanelScreen.width(string2, "inter-bold.ttf", 9.0f)) / 2.0f, this.gridY + 40, 9.0f, -1);
+            String string3 = "Check the spelling or try a new search.";
+            this.text(class_3322, string3, "inter-regular.ttf", (float)this.gridX + ((float)this.gridW - PanelScreen.width(string3, "inter-regular.ttf", 6.6f)) / 2.0f, this.gridY + 52, 6.6f, -1712591883);
+            return;
+        }
+        int n3 = Math.round(Math.min((float)this.gridH, this.content));
+        Smooth.rect(class_3322, this.gridX, this.gridY, this.gridW, n3, 12, this.c(0));
+        Smooth.rect(class_3322, this.gridX, this.gridY, this.gridW, n3, 12, this.c(0));
+        this.rim(class_3322, this.gridX, this.gridY, this.gridW, n3, 12);
+        boolean bl = n >= this.gridX && n < this.gridX + this.gridW && n2 >= this.gridY && n2 < this.gridY + n3;
+        class_3322.method_44379(this.gridX, this.gridY, this.gridX + this.gridW, this.gridY + n3);
+        for (int i = 0; i < list.size(); ++i) {
+            Module module = list.get(i);
+            f = Math.max(0.0f, Math.min(1.0f, (f2 - (float)i * 0.02f) / 0.3f));
+            f = 1.0f - (1.0f - f) * (1.0f - f) * (1.0f - f);
+            float f3 = (float)(this.gridY + Drift.row(i, this.gridW) * 32) - this.scroll + (1.0f - f) * 6.0f;
+            if (f3 + 32.0f < (float)this.gridY || f3 > (float)(this.gridY + n3)) continue;
+            boolean bl2 = Drift.hover(bl && (float)n2 >= f3 && (float)n2 < f3 + 32.0f, n, i, this.gridX, this.gridW);
+            float f4 = this.alpha;
+            this.alpha = f4 * f;
+            this.drawCard(class_3322, module, Drift.left(this.gridX, i, this.gridW), f3, Drift.width(this.gridW), bl2, i == list.size() - 1);
+            this.alpha = f4;
+            float f5 = Math.max(f3, (float)this.gridY);
+            float f6 = Math.min(f3 + 32.0f, (float)(this.gridY + n3));
+            if (!(f6 > f5)) continue;
+            this.hit("card", Drift.left(this.gridX, i, this.gridW), f5, Drift.width(this.gridW), f6 - f5, module);
+        }
+        class_3322.method_44380();
+        if (this.content > this.view + 1.0f) {
+            float f7 = (float)n3 - 12.0f;
+            float f8 = Math.max(18.0f, f7 * this.view / this.content);
+            f = (float)this.gridY + 6.0f + (f7 - f8) * (this.scroll / Math.max(1.0f, this.content - this.view));
+            Smooth.rect(class_3322, this.gridX + this.gridW - 4, Math.round(f), 2, Math.round(f8), 1, this.c(0x59FFFFFF));
+        }
+    }
+
+    private void drawCard(class_332 class_3322, Module module, float f, float f2, float f3, boolean bl, boolean bl2) {
+        String string;
+        boolean bl3;
+        bl2 = true;
+        float f4 = this.anim("card", module, bl, 12.0f);
+        float f5 = this.anim("on", module, module.isActive(), 10.0f);
+        float f6 = Math.max(f4, module == this.selected ? 1.0f : 0.0f);
+        Silver.card(class_3322, f, f2 += 4.0f, f3, f6, f5, this.alpha);
+        if (f6 > 0.01f) {
+            class_3322.method_25294(Math.round(f), Math.round(f2), Math.round(f + f3), Math.round(f2 + 24.0f), this.c(MenuKit.withAlpha(0xFFFFFF, Math.round(0.0f * f6))));
+        }
+        if (!bl2) {
+            class_3322.method_25294(Math.round(f + 33.0f), Math.round(f2 + 24.0f) - 1, Math.round(f + f3), Math.round(f2 + 24.0f), this.c(0x29FFFFFF));
+        }
+        float f7 = f + f3 - 12.0f - 24.0f;
+        this.toggle(class_3322, f7, f2 + 5.0f, f5);
+        boolean bl4 = PanelScreen.hasSettings(module);
+        float f8 = f7 - 8.0f;
+        if (bl4) {
+            this.chevron(class_3322, f7 - 10.0f, f2 + 12.0f, MenuKit.lerp(1307306997, -1712591883, f6));
+            f8 = f7 - 18.0f;
+        }
+        int n = 15;
+        int n2 = Math.round(f + 10.0f);
+        int n3 = Math.round(f2 + (float)(24 - n) / 2.0f);
+        class_2960 class_29602 = ModuleIcons.of(module);
+        if (class_29602 != null) {
+            Matrix3x2fStack matrix3x2fStack = class_3322.method_51448();
+            matrix3x2fStack.pushMatrix();
+            matrix3x2fStack.translate((float)n2, (float)n3);
+            matrix3x2fStack.scale((float)n / 64.0f, (float)n / 64.0f);
+            class_3322.method_25293(class_10799.field_56883, class_29602, 0, 0, 0.0f, 0.0f, 64, 64, 64, 64, 64, 64, this.c(-1));
+            matrix3x2fStack.popMatrix();
         } else {
-            boolean insideGrid = mouseX >= this.gridX && mouseX < this.gridX + this.gridW && mouseY >= this.gridY && mouseY < this.gridY + this.gridH;
-            context.method_44379(this.gridX - 2, this.gridY - 2, this.gridX + this.gridW + 2, this.gridY + this.gridH);
-            for (int i = 0; i < modules.size(); ++i) {
-                Module module = modules.get(i);
-                float x = (float)this.gridX + (float)(i % cols) * (colW + 5.0f);
-                float y = (float)(this.gridY + i / cols * 31) - this.scroll;
-                if (y + 26.0f < (float)this.gridY || y > (float)(this.gridY + this.gridH)) continue;
-                boolean over = insideGrid && (float)mouseX >= x && (float)mouseX < x + colW && (float)mouseY >= y && (float)mouseY < y + 26.0f;
-                this.drawCard(context, module, x, y, colW, over);
-                float top = Math.max(y, (float)this.gridY);
-                float bottom = Math.min(y + 26.0f, (float)(this.gridY + this.gridH));
-                if (!(bottom > top)) continue;
-                this.hit("card", x, top, colW, bottom - top, module);
-            }
-            context.method_44380();
-            if (this.content > this.view + 1.0f) {
-                float track = (float)this.gridH - 4.0f;
-                float thumb = Math.max(18.0f, track * this.view / this.content);
-                float ty = (float)this.gridY + 2.0f + (track - thumb) * (this.scroll / Math.max(1.0f, this.content - this.view));
-                Smooth.rect(context, this.gridX + this.gridW + 3, Math.round(ty), 2, Math.round(thumb), 1, this.c(-12237491));
+            Smooth.rect(class_3322, n2, n3, n, n, 4, this.c(-14803424));
+            Icons.draw(class_3322, MenuKit.icon(module), n2 + 3, n3 + 3, n - 6, this.c(-1));
+        }
+        float f9 = f + 10.0f + (float)n + 8.0f;
+        String string2 = PanelScreen.fit(Theme.label(module.name), "inter-regular.ttf", Math.max(20.0f, f8 - f9 - 22.0f), 6.8f);
+        this.text(class_3322, string2, "inter-regular.ttf", f9, f2 + 10.6f, 6.8f, -1);
+        boolean bl5 = bl3 = module == this.binding;
+        if (bl3 || module.getKey() >= 0) {
+            string = bl3 ? "..." : MenuKit.keyName(module.getKey()).toUpperCase(Locale.ROOT);
+            float f10 = Math.max(10.0f, PanelScreen.width(string, "inter-bold.ttf", 4.8f) + 7.0f);
+            float f11 = f9 + PanelScreen.width(string2, "inter-regular.ttf", 6.8f) + 5.0f;
+            if (f11 + f10 < f8) {
+                Smooth.rect(class_3322, Math.round(f11), Math.round(f2 + 3.5f), Math.round(f10), 9, 4, this.c(bl3 ? Theme.accent() : 1551399040));
+                this.text(class_3322, string, "inter-bold.ttf", f11 + (f10 - PanelScreen.width(string, "inter-bold.ttf", 4.8f)) / 2.0f, f2 + 10.0f, 4.8f, -1);
             }
         }
-    }
-
-    private void drawCard(class_332 context, Module module, float x, float y, float w, boolean over) {
-        boolean bindingThis;
-        float hv = this.anim("card", module, over, 14.0f);
-        float on = this.anim("on", module, module.isActive(), 14.0f);
-        int ix = Math.round(x);
-        int iy = Math.round(y);
-        int iw = Math.round(w);
-        Mono.box(context, ix, iy, iw, 26, hv, this.alpha);
-        if (module == this.selected) {
-            Smooth.outline(context, ix, iy, iw, 26, 3, this.c(-789252875));
-        }
-        if (on > 0.01f) {
-            Smooth.rect(context, ix + 1, iy + 6, 2, 14, 1, this.c(MenuKit.alpha(-723723, on)));
-        }
-        float toggleX = x + w - 36.0f;
-        this.toggle(context, toggleX, y + 6.0f, on);
-        float right = toggleX - 8.0f;
-        boolean bl = bindingThis = module == this.binding;
-        if (bindingThis || module.getKey() >= 0) {
-            String key = bindingThis ? "..." : MenuKit.keyName(module.getKey()).toUpperCase(Locale.ROOT);
-            float kw = PanelScreen.width(key, "geist-semibold.ttf", 6.4f) + 10.0f;
-            Smooth.rect(context, Math.round(right - kw), iy + 7, Math.round(kw), 12, 2, this.c(bindingThis ? 821359861 : 318043381));
-            Smooth.outline(context, Math.round(right - kw), iy + 7, Math.round(kw), 12, 2, this.c(-14013906));
-            this.text(context, key, "geist-semibold.ttf", right - kw + 5.0f, (float)iy + 15.6f, 6.4f, bindingThis ? -723723 : -7434602);
-            right -= kw + 8.0f;
-        }
-        String name = Theme.label(module.name);
-        float nameMax = Math.max(30.0f, right - x - 12.0f);
-        String shownName = PanelScreen.fit(name, "geist-semibold.ttf", nameMax, 7.6f);
-        this.text(context, shownName, "geist-semibold.ttf", x + 10.0f, y + 16.6f, 7.6f, MenuKit.lerp(-2829096, -723723, Math.max(on, hv)));
-        float descX = x + 10.0f + PanelScreen.width(shownName, "geist-semibold.ttf", 7.6f) + 9.0f;
-        String description = PanelScreen.fit(module.description, "geist-medium.ttf", right - descX, 6.4f);
-        if (!description.isEmpty()) {
-            this.text(context, description, "geist-medium.ttf", descX, y + 16.2f, 6.4f, -10724252);
+        if (!(string = PanelScreen.fit(module.description, "inter-regular.ttf", f8 - f9, 5.2f)).isEmpty()) {
+            this.text(class_3322, string, "inter-regular.ttf", f9, f2 + 18.8f, 5.2f, -1712591883);
         }
     }
 
-    private void drawDrawer(class_332 context, int x, int y, int w, int h, int mouseX, int mouseY) {
-        Mono.box(context, x, y, w, h, 0.0f, this.alpha);
-        this.text(context, PanelScreen.fit(Theme.label(this.selected.name), "geist-semibold.ttf", w - 40, 8.6f), "geist-semibold.ttf", x + 10, (float)y + 17.0f, 8.6f, -723723);
-        this.text(context, PanelScreen.fit(this.selected.description, "geist-medium.ttf", w - 20, 6.4f), "geist-medium.ttf", x + 10, (float)y + 29.0f, 6.4f, -10724252);
-        float cx = x + w - 18;
-        boolean over = (float)mouseX >= cx - 4.0f && (float)mouseX < cx + 14.0f && mouseY >= y + 6 && mouseY < y + 22;
-        Icons.draw(context, Icons.Icon.CLOSE, Math.round(cx), y + 9, 8, this.c(over ? -723723 : -10724252));
-        this.hit("drawerClose", cx - 4.0f, y + 6, 18.0f, 16.0f, null);
-        context.method_25294(x + 1, y + 37, x + w - 1, y + 38, this.c(-14013906));
-        this.pane.render(context, x + 10, y + 44, w - 22, h - 50, mouseX, mouseY, this.alpha, this.delta);
+    private void drawDrawer(class_332 class_3322, int n, int n2, int n3, int n4, int n5, int n6) {
+        Smooth.rect(class_3322, n, n2, n3, n4, 14, this.c(0x1AFFFFFF));
+        this.rim(class_3322, n, n2, n3, n4, 14);
+        String string = "Done";
+        float f = PanelScreen.width(string, "inter-bold.ttf", 7.4f);
+        float f2 = (float)(n + n3 - 12) - f;
+        boolean bl = (float)n5 >= f2 - 6.0f && (float)n5 < f2 + f + 6.0f && n6 >= n2 + 6 && n6 < n2 + 24;
+        this.text(class_3322, string, "inter-bold.ttf", f2, (float)n2 + 18.0f, 7.4f, bl ? -10833665 : Theme.accent());
+        this.hit("drawerClose", f2 - 6.0f, n2 + 6, f + 12.0f, 18.0f, null);
+        this.text(class_3322, PanelScreen.fit(Theme.label(this.selected.name), "inter-bold.ttf", f2 - (float)n - 24.0f, 9.0f), "inter-bold.ttf", n + 12, (float)n2 + 18.0f, 9.0f, -1);
+        this.text(class_3322, PanelScreen.fit(this.selected.description, "inter-regular.ttf", n3 - 24, 6.0f), "inter-regular.ttf", n + 12, (float)n2 + 30.0f, 6.0f, -1712591883);
+        class_3322.method_25294(n + 12, n2 + 37, n + n3 - 12, n2 + 38, this.c(0x29FFFFFF));
+        this.pane.render(class_3322, n + 8, n2 + 44, n3 - 16, n4 - 50, n5, n6, this.alpha, this.delta);
     }
 
-    private void drawLock(class_332 context, int cx, int cw, int mouseX, int mouseY) {
-        float mid = (float)cx + (float)cw / 2.0f;
-        float top = (float)this.gridY + Math.max(16.0f, (float)this.gridH * 0.22f);
-        this.lock(context, mid, top, 13.0f, -723723);
-        String title = "AC Off";
-        this.text(context, title, "geist-semibold.ttf", mid - PanelScreen.width(title, "geist-semibold.ttf", 10.0f) / 2.0f, top + 26.0f, 10.0f, -723723);
-        String[] lines = new String[]{"Anticheats can easily spot these modules.", "Only use them on servers where the anticheat is off."};
-        for (int i = 0; i < lines.length; ++i) {
-            this.text(context, lines[i], "geist-medium.ttf", mid - PanelScreen.width(lines[i], "geist-medium.ttf", 6.8f) / 2.0f, top + 42.0f + (float)(i * 11), 6.8f, -7434602);
+    private void drawLock(class_332 class_3322, int n, int n2, int n3, int n4) {
+        float f = (float)n + (float)n2 / 2.0f;
+        float f2 = (float)this.gridY + Math.max(16.0f, (float)this.gridH * 0.22f);
+        this.lock(class_3322, f, f2, 13.0f, -723723);
+        String string = "AC Off";
+        this.text(class_3322, string, "geist-semibold.ttf", f - PanelScreen.width(string, "geist-semibold.ttf", 10.0f) / 2.0f, f2 + 26.0f, 10.0f, -723723);
+        String[] stringArray = new String[]{"Anticheats can easily spot these modules.", "Only use them on servers where the anticheat is off."};
+        for (int i = 0; i < stringArray.length; ++i) {
+            this.text(class_3322, stringArray[i], "geist-medium.ttf", f - PanelScreen.width(stringArray[i], "geist-medium.ttf", 6.8f) / 2.0f, f2 + 42.0f + (float)(i * 11), 6.8f, -7434602);
         }
-        float bw = 96.0f;
-        float bh = 20.0f;
-        float by = top + 70.0f;
-        float gap = 8.0f;
-        float ax = mid - bw - gap / 2.0f;
-        float bx = mid + gap / 2.0f;
-        boolean overCancel = (float)mouseX >= ax && (float)mouseX < ax + bw && (float)mouseY >= by && (float)mouseY < by + bh;
-        boolean overOpen = (float)mouseX >= bx && (float)mouseX < bx + bw && (float)mouseY >= by && (float)mouseY < by + bh;
-        Mono.box(context, Math.round(ax), Math.round(by), Math.round(bw), Math.round(bh), this.anim("lockCancel", this, overCancel, 14.0f), this.alpha);
-        Mono.primary(context, Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh), this.anim("lockOpen", this, overOpen, 14.0f), this.alpha);
-        String cancel = "Cancel";
-        String openLabel = "Show modules";
-        this.text(context, cancel, "geist-semibold.ttf", ax + (bw - PanelScreen.width(cancel, "geist-semibold.ttf", 7.2f)) / 2.0f, by + 13.2f, 7.2f, -723723);
-        this.text(context, openLabel, "geist-semibold.ttf", bx + (bw - PanelScreen.width(openLabel, "geist-semibold.ttf", 7.2f)) / 2.0f, by + 13.2f, 7.2f, -15856112);
-        this.hit("lockCancel", ax, by, bw, bh, null);
-        this.hit("lockOpen", bx, by, bw, bh, null);
+        float f3 = 96.0f;
+        float f4 = 20.0f;
+        float f5 = f2 + 70.0f;
+        float f6 = 8.0f;
+        float f7 = f - f3 - f6 / 2.0f;
+        float f8 = f + f6 / 2.0f;
+        boolean bl = (float)n3 >= f7 && (float)n3 < f7 + f3 && (float)n4 >= f5 && (float)n4 < f5 + f4;
+        boolean bl2 = (float)n3 >= f8 && (float)n3 < f8 + f3 && (float)n4 >= f5 && (float)n4 < f5 + f4;
+        this.soft(class_3322, Math.round(f7), Math.round(f5), Math.round(f3), Math.round(f4), 7, this.anim("lockCancel", (Object)this, bl, 8.0f));
+        Smooth.rect(class_3322, Math.round(f8), Math.round(f5), Math.round(f3), Math.round(f4), 7, this.c(MenuKit.lerp(Theme.accent(), -1, 0.25f * this.anim("lockOpen", (Object)this, bl2, 8.0f))));
+        String string2 = "Cancel";
+        String string3 = "Show modules";
+        this.text(class_3322, string2, "geist-semibold.ttf", f7 + (f3 - PanelScreen.width(string2, "geist-semibold.ttf", 7.2f)) / 2.0f, f5 + 13.2f, 7.2f, -723723);
+        this.text(class_3322, string3, "geist-semibold.ttf", f8 + (f3 - PanelScreen.width(string3, "geist-semibold.ttf", 7.2f)) / 2.0f, f5 + 13.2f, 7.2f, -1);
+        this.hit("lockCancel", f7, f5, f3, f4, null);
+        this.hit("lockOpen", f8, f5, f3, f4, null);
     }
 
-    private void drawTabSettings(class_332 context, int mouseX, int mouseY) {
+    private void drawTabSettings(class_332 class_3322, int n, int n2) {
         Module module = PanelScreen.tabModule(tab);
         if (module != null) {
-            int bodyY = this.wy + 30 + 1;
-            int pw = Math.min(this.ww - 60, 440);
-            int px = this.wx + (this.ww - pw) / 2;
-            String title = switch (tab.ordinal()) {
-                case 1 -> "HUD";
-                case 2 -> "Configs";
-                default -> "Settings";
+            int n3 = Math.min(this.ww - 60, 460);
+            int n4 = this.wx + (this.ww - n3) / 2;
+            int n5 = this.wy + 48;
+            String string = switch (tab.ordinal()) {
+                case 2 -> "HUD";
+                case 3 -> "Configs";
+                default -> "Themes";
             };
-            String sub = switch (tab.ordinal()) {
-                case 1 -> "What your HUD shows. Open the chat to move and resize the cards.";
-                case 2 -> "Save, load and share your settings.";
-                default -> "Look, fonts, sounds and keys of the menu. Panel Width, Height and Scale change the size of this window.";
+            String string2 = switch (tab.ordinal()) {
+                case 2 -> "What your HUD shows. Open the chat to move and resize the cards.";
+                case 3 -> "Save module switches in five slots. Turn off to restore your previous setup.";
+                default -> "Choose a theme.";
             };
-            this.text(context, title, "geist-semibold.ttf", px, (float)bodyY + 22.0f, 10.0f, -723723);
-            this.text(context, PanelScreen.fit(sub, "geist-medium.ttf", pw, 6.8f), "geist-medium.ttf", px, (float)bodyY + 35.0f, 6.8f, -7434602);
-            context.method_25294(px, bodyY + 43, px + pw, bodyY + 44, this.c(-14013906));
-            this.pane.render(context, px, bodyY + 52, pw, this.wy + this.wh - 10 - (bodyY + 52), mouseX, mouseY, this.alpha, this.delta);
+            this.text(class_3322, string, "inter-bold.ttf", n4, (float)n5 + 18.0f, 15.0f, -1);
+            this.text(class_3322, PanelScreen.fit(string2, "inter-regular.ttf", n3, 6.4f), "inter-regular.ttf", n4, (float)n5 + 30.0f, 6.4f, -1712591883);
+            int n6 = n5 + 37;
+            int n7 = this.wy + this.wh - 14 - n6;
+            Smooth.rect(class_3322, n4, n6, n3, n7, 14, this.c(1025252382));
+            Smooth.rect(class_3322, n4, n6, n3, n7, 14, this.c(0xFFFFFFF));
+            this.rim(class_3322, n4, n6, n3, n7, 14);
+            this.pane.render(class_3322, n4 + 8, n6 + 8, n3 - 16, n7 - 16, n, n2, this.alpha, this.delta);
         }
     }
 
-    private Hit hitAt(double mx, double my) {
+    private Hit hitAt(double d, double d2) {
         for (int i = this.hits.size() - 1; i >= 0; --i) {
-            if (!this.hits.get(i).contains(mx, my)) continue;
+            if (!this.hits.get(i).contains(d, d2)) continue;
             return this.hits.get(i);
         }
         return null;
     }
 
-    public boolean method_25402(class_11909 click, boolean doubled) {
-        boolean paneShown;
+    public boolean method_25402(class_11909 class_119092, boolean bl) {
+        boolean bl2;
+        if (Packs.press(this, class_119092)) {
+            return true;
+        }
         if (this.closing) {
             return true;
         }
-        double mx = click.comp_4798() / (double)this.z;
-        double my = click.comp_4799() / (double)this.z;
-        int button = click.method_74245();
-        if (button == 0 && this.overGrip(mx, my)) {
+        double d = class_119092.comp_4798() / (double)this.z;
+        double d2 = class_119092.comp_4799() / (double)this.z;
+        int n = class_119092.method_74245();
+        if (n == 0 && this.overGrip(d, d2)) {
             this.resizing = true;
-            this.resizeX = mx;
-            this.resizeY = my;
+            this.resizeX = d;
+            this.resizeY = d2;
             this.resizeW = this.ww;
             this.resizeH = this.wh;
             return true;
@@ -604,18 +882,21 @@ extends class_437 {
             this.binding = null;
             return true;
         }
-        boolean bl = paneShown = tab != Tab.MODULES || this.selected != null;
-        if (paneShown && this.pane.click(mx, my, button, doubled)) {
+        boolean bl3 = bl2 = tab != Tab.MODULES && tab != Tab.SKINS || this.selected != null;
+        if (bl2 && this.pane.click(d, d2, n, bl)) {
             return true;
         }
-        Hit hit = this.hitAt(mx, my);
+        Hit hit = this.hitAt(d, d2);
         if (hit == null) {
+            if (tab == Tab.SKINS) {
+                this.skins.click(d, d2, n);
+            }
             return true;
         }
         switch (hit.kind()) {
             case "tab": {
                 if (hit.target() != tab) {
-                    this.switchTab((Tab)(hit.target()));
+                    this.switchTab((Tab)((Object)hit.target()));
                 }
                 UiSounds.click();
                 break;
@@ -625,7 +906,7 @@ extends class_437 {
                 break;
             }
             case "style": {
-                PanelScreen.options().style.set(ClickGui.Style.Dropdown);
+                PanelScreen.options().style.set(MenuOptions.Style.Dropdown);
                 SoberClient.CONFIG.save();
                 UiSounds.click();
                 this.pane.commit();
@@ -633,7 +914,7 @@ extends class_437 {
                 break;
             }
             case "cat": {
-                category = (Category)(hit.target());
+                category = PackLoot.choose((Category)((Object)hit.target()), this, category);
                 this.search = "";
                 this.selected = null;
                 this.pane.show(null);
@@ -643,7 +924,7 @@ extends class_437 {
                 break;
             }
             case "card": {
-                this.clickCard((Module)hit.target(), button);
+                this.clickCard((Module)hit.target(), n);
                 break;
             }
             case "drawerClose": {
@@ -653,7 +934,7 @@ extends class_437 {
                 break;
             }
             case "lockCancel": {
-                category = Category.BASE_FINDING;
+                category = PackLoot.choose(Category.BASE_FINDING, this, category);
                 UiSounds.click();
                 break;
             }
@@ -665,11 +946,11 @@ extends class_437 {
         return true;
     }
 
-    private void clickCard(Module module, int button) {
-        if (button == 2) {
+    private void clickCard(Module module, int n) {
+        if (n == 2) {
             this.binding = module.bindable() ? module : null;
             UiSounds.click();
-        } else if (button != 1 && !MenuKit.opensMenu(module)) {
+        } else if (n != 1 && !MenuKit.opensMenu(module)) {
             module.toggle();
             MenuKit.touch(module);
             UiSounds.moduleToggle(module.isActive());
@@ -681,60 +962,75 @@ extends class_437 {
         }
     }
 
-    public boolean method_25403(class_11909 click, double offsetX, double offsetY) {
+    public boolean method_25403(class_11909 class_119092, double d, double d2) {
         if (this.resizing) {
-            double mx = click.comp_4798() / (double)this.z;
-            double my = click.comp_4799() / (double)this.z;
-            int w = (int)Math.round((double)this.resizeW + (mx - this.resizeX) * 2.0);
-            int h = (int)Math.round((double)this.resizeH + (my - this.resizeY) * 2.0);
-            PanelScreen.options().panelWidth.set(Math.round((float)Math.clamp((long)w, 380, this.vw - 8) * 100.0f / (float)this.vw));
-            PanelScreen.options().panelHeight.set(Math.round((float)Math.clamp((long)h, 250, this.vh - 8) * 100.0f / (float)this.vh));
+            double d3 = class_119092.comp_4798() / (double)this.z;
+            double d4 = class_119092.comp_4799() / (double)this.z;
+            int n = (int)Math.round((double)this.resizeW + (d3 - this.resizeX) * 2.0);
+            int n2 = (int)Math.round((double)this.resizeH + (d4 - this.resizeY) * 2.0);
+            PanelScreen.options().panelWidth.set(Math.round((float)Math.clamp((long)n, 380, this.vw - 8) * 100.0f / (float)this.vw));
+            PanelScreen.options().panelHeight.set(Math.round((float)Math.clamp((long)n2, 250, this.vh - 8) * 100.0f / (float)this.vh));
             return true;
         }
-        return this.pane.drag(click.comp_4798() / (double)this.z, click.comp_4799() / (double)this.z) || super.method_25403(click, offsetX, offsetY);
+        return tab == Tab.SKINS && this.skins.drag(class_119092.comp_4798() / (double)this.z) ? true : this.pane.drag(class_119092.comp_4798() / (double)this.z, class_119092.comp_4799() / (double)this.z) || super.method_25403(class_119092, d, d2);
     }
 
-    public boolean method_25406(class_11909 click) {
+    public boolean method_25406(class_11909 class_119092) {
         if (this.resizing) {
             this.resizing = false;
             SoberClient.CONFIG.save();
             return true;
         }
-        return this.pane.release() || super.method_25406(click);
+        this.skins.release();
+        return this.pane.release() || super.method_25406(class_119092);
     }
 
-    public boolean method_25401(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        boolean ctrl = class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)341) || class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)345);
-        boolean shift = class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)340);
-        if ((tab != Tab.MODULES || this.selected != null) && this.pane.scroll(mouseX /= (double)this.z, mouseY /= (double)this.z, verticalAmount, ctrl, shift)) {
+    public boolean method_25401(double d, double d2, double d3, double d4) {
+        boolean bl = class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)341) || class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)345);
+        boolean bl2 = class_3675.method_15987((class_1041)this.field_22787.method_22683(), (int)340);
+        if (tab == Tab.SKINS) {
+            this.skins.scroll(d4);
             return true;
         }
-        if (ctrl && verticalAmount != 0.0) {
-            PanelScreen.options().panelScale.set(PanelScreen.options().panelScale.get() + (verticalAmount > 0.0 ? 10 : -10));
+        if ((tab != Tab.MODULES || this.selected != null) && this.pane.scroll(d /= (double)this.z, d2 /= (double)this.z, d4, bl, bl2)) {
+            return true;
+        }
+        if (bl && d4 != 0.0) {
+            PanelScreen.options().panelScale.set(PanelScreen.options().panelScale.get() + (d4 > 0.0 ? 10 : -10));
             SoberClient.CONFIG.save();
             return true;
         }
-        if (tab == Tab.MODULES && mouseX >= (double)this.gridX && mouseX < (double)(this.gridX + this.gridW + 6) && mouseY >= (double)this.gridY && mouseY < (double)(this.gridY + this.gridH)) {
-            this.scrollTarget = Math.max(0.0f, Math.min(Math.max(0.0f, this.content - this.view), this.scrollTarget - (float)verticalAmount * 31.0f));
+        if (tab == Tab.MODULES && Silver.coord(d, this.selected, this.z) >= (double)this.gridX && Silver.coord(d, this.selected, this.z) < (double)(this.gridX + this.gridW + 6) && Silver.coord(d2, this.selected, this.z) >= (double)this.gridY && Silver.coord(d2, this.selected, this.z) < (double)(this.gridY + this.gridH)) {
+            this.scrollTarget = Math.max(0.0f, Math.min(Math.max(0.0f, this.content - this.view), this.scrollTarget - (float)d4 * 32.0f));
         }
         return true;
     }
 
-    public boolean method_25404(class_11908 input) {
+    public boolean method_25404(class_11908 class_119082) {
         if (this.closing) {
             return true;
         }
-        int key = input.comp_4795();
+        int n = class_119082.comp_4795();
         if (this.binding == null) {
-            if (this.pane.key(input)) {
+            if (tab == Tab.SKINS) {
+                if (this.skins.key(n)) {
+                    return true;
+                }
+                if (n != 256 && n != PanelScreen.options().getKey()) {
+                    return super.method_25404(class_119082);
+                }
+                this.method_25419();
                 return true;
             }
-            if (key == 259 && !this.search.isEmpty()) {
+            if (this.pane.key(class_119082)) {
+                return true;
+            }
+            if (n == 259 && !this.search.isEmpty()) {
                 this.search = this.search.substring(0, this.search.length() - 1);
                 UiSounds.key(0.7f);
                 return true;
             }
-            if (key == 256) {
+            if (n == 256) {
                 if (!this.search.isEmpty()) {
                     this.search = "";
                 } else if (this.selected != null) {
@@ -745,13 +1041,13 @@ extends class_437 {
                 }
                 return true;
             }
-            if (key == PanelScreen.options().getKey() && this.search.isEmpty() && !this.pane.typing()) {
+            if (n == PanelScreen.options().getKey() && this.search.isEmpty() && !this.pane.typing()) {
                 this.method_25419();
                 return true;
             }
-            return super.method_25404(input);
+            return super.method_25404(class_119082);
         }
-        this.binding.setKey(key != 256 && key != 259 && key != 261 ? key : -1);
+        this.binding.setKey(n != 256 && n != 259 && n != 261 ? n : -1);
         UiSounds.keybind(this.binding.getKey() >= 0);
         this.binding = null;
         this.swallowUntil = System.currentTimeMillis() + 150L;
@@ -759,24 +1055,28 @@ extends class_437 {
         return true;
     }
 
-    public boolean method_25400(class_11905 input) {
-        if (!this.closing && input.method_74227()) {
+    public boolean method_25400(class_11905 class_119052) {
+        if (!this.closing && class_119052.method_74227()) {
             if (System.currentTimeMillis() < this.swallowUntil) {
                 this.swallowUntil = 0L;
                 return true;
             }
-            if (this.pane.typed(input)) {
+            if (tab == Tab.SKINS) {
+                this.skins.typed(class_119052.method_74226());
+                return true;
+            }
+            if (this.pane.typed(class_119052)) {
                 return true;
             }
             if (tab != Tab.MODULES) {
                 return true;
             }
-            String typed = input.method_74226();
-            if (this.search.isEmpty() && typed.isBlank()) {
+            String string = class_119052.method_74226();
+            if (this.search.isEmpty() && string.isBlank()) {
                 return true;
             }
             if (this.search.length() < 40) {
-                this.search = this.search + typed;
+                this.search = this.search + string;
                 this.selected = null;
                 this.pane.show(null);
                 this.scrollTarget = 0.0f;
@@ -788,16 +1088,36 @@ extends class_437 {
         return true;
     }
 
+    static {
+        MARK = new ExactImage("textures/brand/sc_mark.png");
+    }
+
+    private static Icons.Icon sidebarIcon(Category category) {
+        if (category == Category.PACKS) {
+            return Icons.Icon.CUBE;
+        }
+        return MenuKit.icon(category);
+    }
+
+    private void drawModules(class_332 class_3322, int n, int n2) {
+        if (category == Category.PACKS && this.search.isEmpty()) {
+            Packs.draw(this, class_3322, this.wx + 160, this.wy + 47, this.ww - 174, this.wh - 59, n, n2);
+            return;
+        }
+        this.sober$originalList(class_3322, n, n2);
+    }
+
     private static enum Tab {
         MODULES("Modules"),
+        SKINS("3D Skins"),
         HUD("HUD"),
         CONFIGS("Configs"),
-        SETTINGS("Settings");
+        SETTINGS("Themes");
 
         final String label;
 
-        private Tab(String label) {
-            this.label = label;
+        private Tab(String string2) {
+            this.label = string2;
         }
     }
 
@@ -805,8 +1125,8 @@ extends class_437 {
     }
 
     private record Hit(String kind, float x, float y, float w, float h, Object target) {
-        boolean contains(double mx, double my) {
-            return mx >= (double)this.x && my >= (double)this.y && mx < (double)(this.x + this.w) && my < (double)(this.y + this.h);
+        boolean contains(double d, double d2) {
+            return d >= (double)this.x && d2 >= (double)this.y && d < (double)(this.x + this.w) && d2 < (double)(this.y + this.h);
         }
     }
 }

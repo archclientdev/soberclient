@@ -58,15 +58,15 @@ public final class Fonts {
         private final class_11719.class_11721[] weights = new class_11719.class_11721[Weight.values().length];
         private final class_11719.class_11721[] large = new class_11719.class_11721[Weight.values().length];
 
-        private Family(String title, float scale, String key, String ... files) {
-            this.title = title;
-            this.scale = scale;
-            this.key = key;
-            this.files = files;
-            if (key != null) {
+        private Family(String string2, float f, String string3, String ... stringArray) {
+            this.title = string2;
+            this.scale = f;
+            this.key = string3;
+            this.files = stringArray;
+            if (string3 != null) {
                 for (int i = 0; i < this.weights.length; ++i) {
-                    this.weights[i] = new class_11719.class_11721(class_2960.method_60655((String)"sober", (String)(key + "_" + files[i])));
-                    this.large[i] = new class_11719.class_11721(class_2960.method_60655((String)"sober", (String)(key + "_" + files[i] + "_hd")));
+                    this.weights[i] = new class_11719.class_11721(class_2960.method_60655((String)"sober", (String)(string3 + "_" + stringArray[i])));
+                    this.large[i] = new class_11719.class_11721(class_2960.method_60655((String)"sober", (String)(string3 + "_" + stringArray[i] + "_hd")));
                 }
             }
         }
@@ -84,7 +84,7 @@ public final class Fonts {
         }
 
         public boolean hasWeights() {
-            return this.custom() && !this.weights[0].equals(this.weights[this.weights.length - 1]);
+            return this.custom() && !this.weights[0].equals((Object)this.weights[this.weights.length - 1]);
         }
 
         public class_11719.class_11721 font(Weight weight) {

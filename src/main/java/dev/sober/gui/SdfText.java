@@ -33,38 +33,38 @@ public final class SdfText {
     private SdfText() {
     }
 
-    public static boolean supports(String value) {
-        return value.codePoints().allMatch(c -> c >= 32 && c < 127);
+    public static boolean supports(String string) {
+        return string.codePoints().allMatch(n -> n >= 32 && n < 127);
     }
 
-    public static int width(String value) {
-        int width = 0;
-        for (int i = 0; i < value.length(); ++i) {
-            char c = value.charAt(i);
-            width += c >= ' ' && c < '\u007f' ? ADVANCES[c - 32] : 6;
+    public static int width(String string) {
+        int n = 0;
+        for (int i = 0; i < string.length(); ++i) {
+            char c = string.charAt(i);
+            n += c >= ' ' && c < '\u007f' ? ADVANCES[c - 32] : 6;
         }
-        return width;
+        return n;
     }
 
-    public static void draw(class_332 context, String value, int x, int y, int color) {
-        if (color >>> 24 != 0) {
-            GuiBatch batch = BATCH.reset();
-            int cursor = x;
-            for (int i = 0; i < value.length(); ++i) {
-                char c = value.charAt(i);
+    public static void draw(class_332 class_3322, String string, int n, int n2, int n3) {
+        if (n3 >>> 24 != 0) {
+            GuiBatch guiBatch = BATCH.reset();
+            int n4 = n;
+            for (int i = 0; i < string.length(); ++i) {
+                char c = string.charAt(i);
                 if (c >= ' ' && c < '\u007f') {
-                    int index = c - 32;
+                    int n5 = c - 32;
                     if (c != ' ') {
-                        float u = (float)(index % 16) * 96.0f;
-                        float v = (float)(index / 16) * 96.0f;
-                        batch.quad(cursor - 1, y - 5, cursor + 15, y + 11, (u + 0.0f) / 1536.0f, (v + 0.0f) / 576.0f, (u + 96.0f) / 1536.0f, (v + 96.0f) / 576.0f);
+                        float f = (float)(n5 % 16) * 96.0f;
+                        float f2 = (float)(n5 / 16) * 96.0f;
+                        guiBatch.quad(n4 - 1, n2 - 5, n4 + 15, n2 + 11, (f + 0.0f) / 1536.0f, (f2 + 0.0f) / 576.0f, (f + 96.0f) / 1536.0f, (f2 + 96.0f) / 576.0f);
                     }
-                    cursor += ADVANCES[index];
+                    n4 += ADVANCES[n5];
                     continue;
                 }
-                cursor += 6;
+                n4 += 6;
             }
-            batch.submitTextured(context, PIPELINE, ATLAS, color);
+            guiBatch.submitTextured(class_3322, PIPELINE, ATLAS, n3);
         }
     }
 }

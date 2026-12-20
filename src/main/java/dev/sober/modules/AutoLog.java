@@ -21,14 +21,14 @@ import net.minecraft.class_2561;
 
 public class AutoLog
 extends Module {
-    private final Setting<Integer> range = this.add(new IntSetting("Range", "Logs out when another player comes within this many blocks. 0 turns it off.", 32, 0, 128){
+    private final Setting<Integer> range = this.add(new IntSetting(this, "Range", "Logs out when another player comes within this many blocks. 0 turns it off.", 32, 0, 128){
 
         @Override
         public String display() {
             return (Integer)this.value == 0 ? "Off" : String.valueOf(this.value) + " blocks";
         }
     });
-    private final Setting<Integer> health = this.add(new IntSetting("Health", "Also logs out at or below this many hearts. 0 turns it off.", 0, 0, 20){
+    private final Setting<Integer> health = this.add(new IntSetting(this, "Health", "Also logs out at or below this many hearts. 0 turns it off.", 0, 0, 20){
 
         @Override
         public String display() {

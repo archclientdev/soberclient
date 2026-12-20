@@ -22,7 +22,7 @@ public class ClientPlayerEntityMixin {
     @Inject(method={"method_6007"}, at={@At(value="HEAD")})
     private void sober$phase(CallbackInfo ci) {
         if (Boatfly.phasing()) {
-            ((class_746)(Object)this).field_5960 = true;
+            ((class_746)this).field_5960 = true;
         }
     }
 }

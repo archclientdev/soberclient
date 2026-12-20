@@ -13,8 +13,8 @@ import dev.sober.setting.Setting;
 
 public class BoolSetting
 extends Setting<Boolean> {
-    public BoolSetting(String name, String description, boolean defaultValue) {
-        super(name, description, defaultValue);
+    public BoolSetting(String string, String string2, boolean bl) {
+        super(string, string2, bl);
     }
 
     public void toggle() {
@@ -32,9 +32,9 @@ extends Setting<Boolean> {
     }
 
     @Override
-    public void load(JsonElement element) {
-        if (element.isJsonPrimitive()) {
-            this.value = element.getAsBoolean();
+    public void load(JsonElement jsonElement) {
+        if (jsonElement.isJsonPrimitive()) {
+            this.value = jsonElement.getAsBoolean();
         }
     }
 }

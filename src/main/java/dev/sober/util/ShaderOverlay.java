@@ -81,7 +81,7 @@ public final class ShaderOverlay {
             return false;
         }
         try {
-            return (Boolean)SHADER_PACK_IN_USE.invoke();
+            return SHADER_PACK_IN_USE.invokeExact();
         }
         catch (Throwable var1) {
             return false;

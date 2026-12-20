@@ -24,46 +24,46 @@ public class ItemSetting
 extends Setting<class_1792> {
     private final Predicate<class_1792> filter;
 
-    public ItemSetting(String name, String description, class_1792 defaultValue) {
-        this(name, description, defaultValue, item -> true);
+    public ItemSetting(String string, String string2, class_1792 class_17923) {
+        this(string, string2, class_17923, class_17922 -> true);
     }
 
-    public ItemSetting(String name, String description, class_1792 defaultValue, Predicate<class_1792> filter) {
-        super(name, description, defaultValue);
-        this.filter = filter;
+    public ItemSetting(String string, String string2, class_1792 class_17922, Predicate<class_1792> predicate) {
+        super(string, string2, class_17922);
+        this.filter = predicate;
     }
 
-    public boolean accepts(class_1792 item) {
-        return this.filter.test(item);
+    public boolean accepts(class_1792 class_17922) {
+        return this.filter.test(class_17922);
     }
 
-    public boolean setFromId(String text) {
-        String id = text.trim().toLowerCase().replace(' ', '_');
-        if (id.isEmpty()) {
+    public boolean setFromId(String string) {
+        String string2 = string.trim().toLowerCase().replace(' ', '_');
+        if (string2.isEmpty()) {
             return false;
         }
-        class_2960 identifier = class_2960.method_12829((String)(id.contains(":") ? id : "minecraft:" + id));
-        if (identifier != null && class_7923.field_41178.method_10250(identifier)) {
-            class_1792 item = (class_1792)class_7923.field_41178.method_63535(identifier);
-            if (item == class_1802.field_8162 && !id.endsWith("air")) {
+        class_2960 class_29602 = class_2960.method_12829((String)(string2.contains(":") ? string2 : "minecraft:" + string2));
+        if (class_29602 != null && class_7923.field_41178.method_10250(class_29602)) {
+            class_1792 class_17922 = (class_1792)class_7923.field_41178.method_63535(class_29602);
+            if (class_17922 == class_1802.field_8162 && !string2.endsWith("air")) {
                 return false;
             }
-            if (!this.filter.test(item)) {
+            if (!this.filter.test(class_17922)) {
                 return false;
             }
-            this.set(item);
+            this.set(class_17922);
             return true;
         }
         return false;
     }
 
     @Override
-    protected class_1792 validate(class_1792 newValue) {
-        return this.filter.test(newValue) ? newValue : null;
+    protected class_1792 validate(class_1792 class_17922) {
+        return this.filter.test(class_17922) ? class_17922 : null;
     }
 
     public String id() {
-        return class_7923.field_41178.method_10221(((class_1792)this.value)).method_12832();
+        return class_7923.field_41178.method_10221((Object)((class_1792)this.value)).method_12832();
     }
 
     @Override
@@ -73,15 +73,15 @@ extends Setting<class_1792> {
 
     @Override
     public JsonElement save() {
-        return new JsonPrimitive(class_7923.field_41178.method_10221(((class_1792)this.value)).toString());
+        return new JsonPrimitive(class_7923.field_41178.method_10221((Object)((class_1792)this.value)).toString());
     }
 
     @Override
-    public void load(JsonElement element) {
-        class_1792 item;
-        class_2960 id;
-        if (element.isJsonPrimitive() && (id = class_2960.method_12829((String)element.getAsString())) != null && class_7923.field_41178.method_10250(id) && this.filter.test(item = (class_1792)class_7923.field_41178.method_63535(id))) {
-            this.value = item;
+    public void load(JsonElement jsonElement) {
+        class_1792 class_17922;
+        class_2960 class_29602;
+        if (jsonElement.isJsonPrimitive() && (class_29602 = class_2960.method_12829((String)jsonElement.getAsString())) != null && class_7923.field_41178.method_10250(class_29602) && this.filter.test(class_17922 = (class_1792)class_7923.field_41178.method_63535(class_29602))) {
+            this.value = class_17922;
         }
     }
 }

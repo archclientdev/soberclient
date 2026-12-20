@@ -2,46 +2,26 @@
 
 Copyright (C) 2026 Violet
 
+Modified and distributed as Sober Client by yepestein, 2026.
+
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
 version. See the `LICENSE` file for the full license text.
 
 ## Included third party work
 
-### SkyFX 1.0.0
-
-The animated skies, the block aura, the item aura, the sky and aura shaders and the custom enchantment glints are based
-on **SkyFX** by **2660master**, licensed under GPL-3.0-or-later. The SkyFX code and assets are integrated into the
-SoberClient (package `dev.sober.sky`, the sky mixins in `dev.sober.mixin`, `assets/sober/shaders`,
-`assets/sober/textures/aura` and `assets/sober/textures/glint`) and were adapted to Violet's namespace and `Sky` module.
-The original SkyFX source is included in `third_party/skyfx` of the source archive.
-
-A later SkyFX release by **2660master** (GPL-3.0-or-later) added the procedural skies Synthwave, Black Hole, Sakura,
-Underwater and Cyberpunk and the animated shader glints Fire, Lightning, Sakura, Gold, Void, Matrix, Synthwave, Chrome,
-Toxic and Hearts. Their shaders were taken over into `assets/sober/shaders` (`include/skyfx_common.glsl`,
-`include/glint_common.glsl`, `include/sky_*.glsl`, `include/glint_*.glsl`, `core/sky_*.fsh`, `core/glintfx*.vsh/.fsh`),
-moved to the `sober` namespace, and drawn through Violet's own sky renderer and glint layers.
 
 ### Anubis 0.9.9
 
-The staff rank matcher (`dev.sober.util.StaffMatcher`), the extra DonutSMP staff names and the join and
-leave tracking in `dev.sober.util.StaffList` come from the Anubis Staff List, without its vanish and spectator
-detection. The region map (`dev.sober.gui.RegionMap`) follows the Anubis region map layout, region data, player
+The region map (`dev.sober.gui.RegionMap`) follows the Anubis region map layout, region data, player
 indicator, info panel and legend. The Anubis license text is included as `LICENSE_anubis`.
 
 ### Anubis 0.9.9.3
 
-The **Amethyst Bypass** module (`dev.sober.modules.AmethystBypass`) and the **Anti Vanish** module
-(`dev.sober.modules.AntiVanish`) are ported unchanged from **Anubis 0.9.9.3** by **4ldenz** (GPL-3.0-only,
-https://github.com/4ldenz/Anubis-client), together with their helpers `dev.sober.util.CompletionChannel`,
-`dev.sober.util.ShardTracker`, `dev.sober.util.antivanish.*` and the DonutSMP staff names in `dev.sober.util.DonutStaff`.
-Only the alarm of Anti Vanish was changed: it shows the SoberClient logo and "Good Luck!" (`dev.sober.gui.VanishAlert`)
-instead of the Anubis head and note.
-
 The **SusChunk** module (`dev.sober.modules.SusChunk`, formerly FixedSusChunk) is ported from the Better Sus Chunk module of
 **Anubis 0.9.9.3** by **4ldenz**, licensed under GPL-3.0-only. The growth, soil, snow, ice and shaft checks, the
-coverage and support scoring and the display selection were taken over and adapted to Violet's module, setting and
-render classes. The look follows Violet's Sus Chunk: flat chunk overlay, optional tracers, render distance and radar.
+coverage and support scoring and the display selection were taken over and adapted to Sober Client's module, setting and
+render classes. The look follows Sober Client's Sus Chunk: flat chunk overlay, optional tracers, render distance and radar.
 
 The **SusChunks** module (`dev.sober.modules.SusChunk`) is the **Better Sus Chunk** module of **Anubis 0.9.9.3** by
 **4ldenz** (GPL-3.0-only) with all its detection and settings; only the look was changed to plain filled chunks.
@@ -49,32 +29,32 @@ The **SusChunks** module (`dev.sober.modules.SusChunk`) is the **Better Sus Chun
 The **CsPickaxe** module (`dev.sober.modules.CsPickaxe`) and `dev.sober.render.knife.*` port the karambit model, its
 materials, the inspect and deploy animations, the slash trail and the blade sparkle of the **CS Knife**
 (`WeaponInspectModule`, `KnifeSkin`, `KnifeModels`, `KnifeMesh`, `KnifeMaterial`, `InspectAnimation`, `SlashTrail`) from
-**Anubis 0.9.9.3** by **4ldenz** (GPL-3.0-only). Violet shows it on pickaxes instead of swords and leaves out the first
+**Anubis 0.9.9.3** by **4ldenz** (GPL-3.0-only). Sober Client shows it on pickaxes instead of swords and leaves out the first
 person arm.
 
 The **Chunk Scanner** (`dev.sober.modules.ChunkScannerModule`) module is ported unchanged from **Anubis 0.9.9.3** by
 **4ldenz** (GPL-3.0-only), with all their settings. The supporting classes `dev.sober.util.seedscan.*`,
 `dev.sober.util.AmethystLight`, `dev.sober.util.ChunkTileOverlay` (Anubis `ChunkOverlay`) and
 `dev.sober.util.WorldQuads` come from the same release. Only package names, Minecraft mapping names and the links to
-Violet's module base class, performance settings and accent color were adapted.
+Sober Client's module base class, performance settings and accent color were adapted.
 
 ### Anubis 0.9.9.1
 
-The following modules are ported from **Anubis 0.9.9.1** by **4ldenz** (GPL-3.0-only) and adapted to Violet's
+The following modules are ported from **Anubis 0.9.9.1** by **4ldenz** (GPL-3.0-only) and adapted to Sober Client's
 module, setting, HUD and render classes:
 
 - Movement: Fly, Speed, Sprint, Jesus, Spider, Elytra Fly, Elytra Swap, Boat Noclip, Entity Control, Entity Speed,
   Auto Walk, Auto Jump, Click TP, Sneak, No Jump Delay, Trident Boost (anti kick, NCP bypass and packet spoof options
   left out).
 - Base finding: SusChunkV2, Light Debug, Home Meta, Render Distance Toggle and Prime Chunk
-  Finder (replacing Violet's own).
-- Render: Tracers and Block ESP (replacing Violet's own).
+  Finder (replacing Sober Client's own).
+- Render: Tracers and Block ESP (replacing Sober Client's own).
 - Donut: Netherite Finder and Panic Pay (as "Panic Order/Pay", replacing Panic Order).
 - Client and misc: FPS Booster (the Anubis Performance module), Region Map (as its own module, drawn like the Anubis
-  region map card), Hotkeys (shown in the Violet HUD), Discord Presence and Skin Change.
+  region map card), Hotkeys (shown in the Sober Client HUD), Discord Presence and Skin Change.
 - Spotify Player: the Anubis Spotify HUD (media session, synced lyrics from lrclib.net, album art, media keys) with the
   Anubis card drawing in `dev.sober.gui.SpotifyPanel`, plus a Spotify logo in the top right corner. It replaces
-  Violet's own Spotify Player.
+  Sober Client's own Spotify Player.
 
 Together with them came the Anubis event bus (`dev.sober.event`), its lightweight settings
 (`dev.sober.setting.lite`), the ESP chunk scanner (`dev.sober.esp`), helpers in `dev.sober.util`, the
@@ -119,3 +99,14 @@ The typefaces in `assets/sober/font` are bundled unmodified: Inter, Montserrat, 
 
 `assets/sober/textures/sky/nebula_bloom.png` and `assets/sober/textures/sky/ashen_squall.png` are the unmodified skybox textures from the
 resource packs "Cosmic Dunes Sky" and "Stormy Sunset Sky Overlay" made by Ouranos, included for personal use as the Sky modes "Nebula Bloom" and "Ashen Squall".
+
+### Snowy Forest menu scene
+
+The Christmas house in the Snowy Forest title screen is based on "Building in Christmas"
+(https://sketchfab.com/3d-models/building-in-christmas-c3b3e36981c04ae0b35b4a3c86862eee) by Kayozz
+(https://sketchfab.com/sachinkr858895), licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+### Unshaded Blocks
+
+The Unshaded Blocks module ships the "Unshaded Blocks" resource pack, originally by LavatearsRune
+(https://www.planetminecraft.com/texture-pack/new-lighting-1-16/) and updated to versions after 1.18 by BlockerLocker.

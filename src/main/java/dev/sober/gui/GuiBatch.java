@@ -20,6 +20,8 @@ package dev.sober.gui;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.textures.GpuTextureView;
+import java.lang.invoke.MethodHandle;
+import java.lang.runtime.ObjectMethods;
 import java.util.Arrays;
 import net.minecraft.class_1044;
 import net.minecraft.class_11231;
@@ -57,16 +59,16 @@ final class GuiBatch {
         return this;
     }
 
-    void fill(int x1, int y1, int x2, int y2) {
-        this.quad(Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2), 0.0f, 0.0f, 0.0f, 0.0f);
+    void fill(int n, int n2, int n3, int n4) {
+        this.quad(Math.min(n, n3), Math.min(n2, n4), Math.max(n, n3), Math.max(n2, n4), 0.0f, 0.0f, 0.0f, 0.0f);
     }
 
-    void quad(int x1, int y1, int x2, int y2, float u1, float v1, float u2, float v2) {
-        this.quad(x1, y1, x2, y2, u1, v1, u2, v2, 0);
+    void quad(int n, int n2, int n3, int n4, float f, float f2, float f3, float f4) {
+        this.quad(n, n2, n3, n4, f, f2, f3, f4, 0);
     }
 
-    void quad(int x1, int y1, int x2, int y2, float u1, float v1, float u2, float v2, int color) {
-        if (x2 > x1 && y2 > y1) {
+    void quad(int n, int n2, int n3, int n4, float f, float f2, float f3, float f4, int n5) {
+        if (n3 > n && n4 > n2) {
             if (this.count * 4 + 4 > this.xy.length) {
                 this.xy = Arrays.copyOf(this.xy, this.xy.length * 2);
                 this.uv = Arrays.copyOf(this.uv, this.uv.length * 2);
@@ -74,87 +76,125 @@ final class GuiBatch {
             if (this.count + 1 > this.colors.length) {
                 this.colors = Arrays.copyOf(this.colors, this.colors.length * 2);
             }
-            int o = this.count * 4;
-            this.xy[o] = x1;
-            this.xy[o + 1] = y1;
-            this.xy[o + 2] = x2;
-            this.xy[o + 3] = y2;
-            this.uv[o] = u1;
-            this.uv[o + 1] = v1;
-            this.uv[o + 2] = u2;
-            this.uv[o + 3] = v2;
-            this.colors[this.count] = color;
-            if (color != 0) {
+            int n6 = this.count * 4;
+            this.xy[n6] = n;
+            this.xy[n6 + 1] = n2;
+            this.xy[n6 + 2] = n3;
+            this.xy[n6 + 3] = n4;
+            this.uv[n6] = f;
+            this.uv[n6 + 1] = f2;
+            this.uv[n6 + 2] = f3;
+            this.uv[n6 + 3] = f4;
+            this.colors[this.count] = n5;
+            if (n5 != 0) {
                 this.tinted = true;
             }
             ++this.count;
-            this.minX = Math.min(this.minX, x1);
-            this.minY = Math.min(this.minY, y1);
-            this.maxX = Math.max(this.maxX, x2);
-            this.maxY = Math.max(this.maxY, y2);
+            this.minX = Math.min(this.minX, n);
+            this.minY = Math.min(this.minY, n2);
+            this.maxX = Math.max(this.maxX, n3);
+            this.maxY = Math.max(this.maxY, n4);
         }
     }
 
-    void submitColored(class_332 context, RenderPipeline pipeline, int color) {
-        this.submit(context, pipeline, class_11231.method_70899(), false, color);
+    void submitColored(class_332 class_3322, RenderPipeline renderPipeline, int n) {
+        this.submit(class_3322, renderPipeline, class_11231.method_70899(), false, n);
     }
 
-    void submitTextured(class_332 context, RenderPipeline pipeline, class_2960 texture, int color) {
+    void submitTextured(class_332 class_3322, RenderPipeline renderPipeline, class_2960 class_29602, int n) {
         if (this.count != 0) {
-            class_1044 abstractTexture = class_310.method_1551().method_1531().method_4619(texture);
-            this.submit(context, pipeline, class_11231.method_70900((GpuTextureView)abstractTexture.method_71659(), (class_12137)abstractTexture.method_75484()), true, color);
+            class_1044 class_10442 = class_310.method_1551().method_1531().method_4619(class_29602);
+            this.submit(class_3322, renderPipeline, class_11231.method_70900((GpuTextureView)class_10442.method_71659(), (class_12137)class_10442.method_75484()), true, n);
         }
     }
 
-    private void submit(class_332 context, RenderPipeline pipeline, class_11231 textureSetup, boolean textured, int color) {
+    private void submit(class_332 class_3322, RenderPipeline renderPipeline, class_11231 class_112312, boolean bl, int n) {
         if (this.count != 0) {
-            Matrix3x2f pose = new Matrix3x2f((Matrix3x2fc)context.method_51448());
-            class_8030 scissor = context.field_44659.method_70863();
-            class_8030 area = new class_8030(this.minX, this.minY, this.maxX - this.minX, this.maxY - this.minY).method_71523((Matrix3x2fc)pose);
-            class_8030 bounds = scissor != null ? scissor.method_49701(area) : area;
-            int[] tints = null;
+            Matrix3x2f matrix3x2f = new Matrix3x2f((Matrix3x2fc)class_3322.method_51448());
+            class_8030 class_80302 = class_3322.field_44659.method_70863();
+            class_8030 class_80303 = new class_8030(this.minX, this.minY, this.maxX - this.minX, this.maxY - this.minY).method_71523((Matrix3x2fc)matrix3x2f);
+            class_8030 class_80304 = class_80302 != null ? class_80302.method_49701(class_80303) : class_80303;
+            int[] nArray = null;
             if (this.tinted) {
-                tints = Arrays.copyOf(this.colors, this.count);
+                nArray = Arrays.copyOf(this.colors, this.count);
                 for (int i = 0; i < this.count; ++i) {
-                    if (tints[i] != 0) continue;
-                    tints[i] = color;
+                    if (nArray[i] != 0) continue;
+                    nArray[i] = n;
                 }
             }
-            context.field_59826.method_70919((class_11244)new Element(pipeline, textureSetup, pose, Arrays.copyOf(this.xy, this.count * 4), textured ? Arrays.copyOf(this.uv, this.count * 4) : null, tints, this.count, color, scissor, bounds));
+            class_3322.field_59826.method_70919((class_11244)new Element(renderPipeline, class_112312, matrix3x2f, Arrays.copyOf(this.xy, this.count * 4), bl ? Arrays.copyOf(this.uv, this.count * 4) : null, nArray, this.count, n, class_80302, class_80304));
             this.count = 0;
         }
     }
 
-    private record Element(RenderPipeline pipeline, class_11231 textureSetup, Matrix3x2f pose, int[] xy, float[] uv, int[] colors, int quads, int color, class_8030 scissorArea, class_8030 bounds)
+    private static final class Element
+    extends Record
     implements class_11244 {
+        private final RenderPipeline pipeline;
+        private final class_11231 textureSetup;
+        private final Matrix3x2f pose;
+        private final int[] xy;
+        private final float[] uv;
+        private final int[] colors;
+        private final int quads;
+        private final int color;
+        private final class_8030 scissorArea;
+        private final class_8030 bounds;
 
-        public void method_70917(class_4588 vertices) {
+        private Element(RenderPipeline renderPipeline, class_11231 class_112312, Matrix3x2f matrix3x2f, int[] nArray, float[] fArray, int[] nArray2, int n, int n2, class_8030 class_80302, class_8030 class_80303) {
+            this.pipeline = renderPipeline;
+            this.textureSetup = class_112312;
+            this.pose = matrix3x2f;
+            this.xy = nArray;
+            this.uv = fArray;
+            this.colors = nArray2;
+            this.quads = n;
+            this.color = n2;
+            this.scissorArea = class_80302;
+            this.bounds = class_80303;
+        }
+
+        public void method_70917(class_4588 class_45882) {
             for (int i = 0; i < this.quads; ++i) {
-                int tint;
-                int o = i * 4;
-                float x1 = this.xy[o];
-                float y1 = this.xy[o + 1];
-                float x2 = this.xy[o + 2];
-                float y2 = this.xy[o + 3];
-                int n = tint = this.colors == null ? this.color : this.colors[i];
+                int n;
+                int n2 = i * 4;
+                float f = this.xy[n2];
+                float f2 = this.xy[n2 + 1];
+                float f3 = this.xy[n2 + 2];
+                float f4 = this.xy[n2 + 3];
+                int n3 = n = this.colors == null ? this.color : this.colors[i];
                 if (this.uv == null) {
-                    vertices.method_70815((Matrix3x2fc)this.pose, x1, y1).method_39415(tint);
-                    vertices.method_70815((Matrix3x2fc)this.pose, x1, y2).method_39415(tint);
-                    vertices.method_70815((Matrix3x2fc)this.pose, x2, y2).method_39415(tint);
-                    vertices.method_70815((Matrix3x2fc)this.pose, x2, y1).method_39415(tint);
+                    class_45882.method_70815((Matrix3x2fc)this.pose, f, f2).method_39415(n);
+                    class_45882.method_70815((Matrix3x2fc)this.pose, f, f4).method_39415(n);
+                    class_45882.method_70815((Matrix3x2fc)this.pose, f3, f4).method_39415(n);
+                    class_45882.method_70815((Matrix3x2fc)this.pose, f3, f2).method_39415(n);
                     continue;
                 }
-                float u1 = this.uv[o];
-                float v1 = this.uv[o + 1];
-                float u2 = this.uv[o + 2];
-                float v2 = this.uv[o + 3];
-                vertices.method_70815((Matrix3x2fc)this.pose, x1, y1).method_22913(u1, v1).method_39415(tint);
-                vertices.method_70815((Matrix3x2fc)this.pose, x1, y2).method_22913(u1, v2).method_39415(tint);
-                vertices.method_70815((Matrix3x2fc)this.pose, x2, y2).method_22913(u2, v2).method_39415(tint);
-                vertices.method_70815((Matrix3x2fc)this.pose, x2, y1).method_22913(u2, v1).method_39415(tint);
+                float f5 = this.uv[n2];
+                float f6 = this.uv[n2 + 1];
+                float f7 = this.uv[n2 + 2];
+                float f8 = this.uv[n2 + 3];
+                class_45882.method_70815((Matrix3x2fc)this.pose, f, f2).method_22913(f5, f6).method_39415(n);
+                class_45882.method_70815((Matrix3x2fc)this.pose, f, f4).method_22913(f5, f8).method_39415(n);
+                class_45882.method_70815((Matrix3x2fc)this.pose, f3, f4).method_22913(f7, f8).method_39415(n);
+                class_45882.method_70815((Matrix3x2fc)this.pose, f3, f2).method_22913(f7, f6).method_39415(n);
             }
         }
 
+        @Override
+        public final String toString() {
+            return ObjectMethods.bootstrap("toString", new MethodHandle[]{Element.class, "pipeline;textureSetup;pose;xy;uv;colors;quads;color;scissorArea;bounds", "pipeline", "textureSetup", "pose", "xy", "uv", "colors", "quads", "color", "scissorArea", "bounds"}, this);
+        }
+
+        @Override
+        public final int hashCode() {
+            return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{Element.class, "pipeline;textureSetup;pose;xy;uv;colors;quads;color;scissorArea;bounds", "pipeline", "textureSetup", "pose", "xy", "uv", "colors", "quads", "color", "scissorArea", "bounds"}, this);
+        }
+
+        @Override
+        public final boolean equals(Object object) {
+            return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{Element.class, "pipeline;textureSetup;pose;xy;uv;colors;quads;color;scissorArea;bounds", "pipeline", "textureSetup", "pose", "xy", "uv", "colors", "quads", "color", "scissorArea", "bounds"}, this, object);
+        }
 
         public RenderPipeline comp_4055() {
             return this.pipeline;

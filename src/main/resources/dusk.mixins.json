@@ -1,0 +1,1 @@
+{"required": true, "package": "dusk.mix", "compatibilityLevel": "JAVA_21", "client": ["Items", "Shine", "FinishTexture", "Speed", "Strength", "PlateHud", "PlateEntity", "Outfit", "LocalProfile", "SkyHook", "CloudHook", "GlintQueue", "GlintDraw"], "injectors": {"defaultRequire": 1}}

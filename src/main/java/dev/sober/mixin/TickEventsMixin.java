@@ -13,6 +13,7 @@ package dev.sober.mixin;
 import dev.sober.event.EventBus;
 import dev.sober.event.impl.TickEvent;
 import dev.sober.util.PerformanceBudget;
+import dusk.bridge.Addons;
 import net.minecraft.class_310;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,7 +30,8 @@ public abstract class TickEventsMixin {
     }
 
     @Inject(method={"method_1574"}, at={@At(value="RETURN")}, require=0)
-    private void sober$tickEnd(CallbackInfo ci) {
+    private void sober$tickEnd(CallbackInfo callbackInfo) {
+        Addons.tick((class_310)this);
         TickEvent.dispatchPost();
     }
 }

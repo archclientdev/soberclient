@@ -27,44 +27,44 @@ public final class ColorWheel {
     private static void ensureCreated() {
         if (!created) {
             created = true;
-            class_1011 image = new class_1011(256, 256, false);
-            float center = 128.0f;
-            float radius = 126.0f;
-            for (int x = 0; x < 256; ++x) {
-                for (int y = 0; y < 256; ++y) {
-                    float dx = (float)x + 0.5f - center;
-                    float dy = (float)y + 0.5f - center;
-                    float distance = (float)Math.sqrt(dx * dx + dy * dy);
-                    if (distance > radius + 1.5f) {
-                        image.method_61941(x, y, 0);
+            class_1011 class_10112 = new class_1011(256, 256, false);
+            float f = 128.0f;
+            float f2 = 126.0f;
+            for (int i = 0; i < 256; ++i) {
+                for (int j = 0; j < 256; ++j) {
+                    float f3 = (float)i + 0.5f - f;
+                    float f4 = (float)j + 0.5f - f;
+                    float f5 = (float)Math.sqrt(f3 * f3 + f4 * f4);
+                    if (f5 > f2 + 1.5f) {
+                        class_10112.method_61941(i, j, 0);
                         continue;
                     }
-                    float hue = (float)((Math.atan2(dy, dx) / (Math.PI * 2) + 1.0) % 1.0);
-                    float saturation = Math.min(1.0f, distance / radius);
-                    float edge = Math.max(0.0f, Math.min(1.0f, (radius + 1.5f - distance) / 2.0f));
-                    Color color = Color.fromHsv(hue, saturation, 1.0f, Math.round(255.0f * edge));
-                    image.method_61941(x, y, color.packed());
+                    float f6 = (float)((Math.atan2(f4, f3) / (Math.PI * 2) + 1.0) % 1.0);
+                    float f7 = Math.min(1.0f, f5 / f2);
+                    float f8 = Math.max(0.0f, Math.min(1.0f, (f2 + 1.5f - f5) / 2.0f));
+                    Color color = Color.fromHsv(f6, f7, 1.0f, Math.round(255.0f * f8));
+                    class_10112.method_61941(i, j, color.packed());
                 }
             }
-            Smooth.register(TEXTURE, image);
+            Smooth.register(TEXTURE, class_10112);
         }
     }
 
-    public static void draw(class_332 context, int x, int y, int size, float brightness, float alpha) {
+    public static void draw(class_332 class_3322, int n, int n2, int n3, float f, float f2) {
         ColorWheel.ensureCreated();
-        int v = Math.round(255.0f * Math.max(0.15f, brightness));
-        int tint = Math.round(255.0f * alpha) << 24 | v << 16 | v << 8 | v;
-        context.method_25293(class_10799.field_56883, TEXTURE, x, y, 0.0f, 0.0f, size, size, 256, 256, 256, 256, tint);
+        int n4 = Math.round(255.0f * Math.max(0.15f, f));
+        int n5 = Math.round(255.0f * f2) << 24 | n4 << 16 | n4 << 8 | n4;
+        class_3322.method_25293(class_10799.field_56883, TEXTURE, n, n2, 0.0f, 0.0f, n3, n3, 256, 256, 256, 256, n5);
     }
 
-    public static float[] pick(double mouseX, double mouseY, int x, int y, int size) {
-        double radius = (double)size / 2.0;
-        double dx = mouseX - ((double)x + radius);
-        double dy = mouseY - ((double)y + radius);
-        double distance = Math.min(radius, Math.sqrt(dx * dx + dy * dy));
-        float hue = (float)((Math.atan2(dy, dx) / (Math.PI * 2) + 1.0) % 1.0);
-        float saturation = (float)(distance / radius);
-        return new float[]{hue, saturation};
+    public static float[] pick(double d, double d2, int n, int n2, int n3) {
+        double d3 = (double)n3 / 2.0;
+        double d4 = d - ((double)n + d3);
+        double d5 = d2 - ((double)n2 + d3);
+        double d6 = Math.min(d3, Math.sqrt(d4 * d4 + d5 * d5));
+        float f = (float)((Math.atan2(d5, d4) / (Math.PI * 2) + 1.0) % 1.0);
+        float f2 = (float)(d6 / d3);
+        return new float[]{f, f2};
     }
 }
 

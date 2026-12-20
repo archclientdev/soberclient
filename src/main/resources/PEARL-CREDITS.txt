@@ -1,0 +1,16 @@
+Chill resource pack selections. Textures belong to their respective authors.
+3 ! Tobeh El Negro Packo.zip :: assets/minecraft/textures/item/ender_pearl.png
+4 ! Toby's El Rosa Packo.zip :: assets/minecraft/textures/item/ender_pearl.png
+9 !PINK_SNOWY_WAMPLY.zip :: assets/minecraft/textures/item/ender_pearl.png
+10 !§c§lChristmas Pack.zip :: assets/minecraft/textures/item/ender_pearl.png
+12 07.zip :: assets/minecraft/textures/item/ender_pearl.png
+13 4gzw_batman.zip :: assets/minecraft/textures/item/ender_pearl.png
+18 Amethyst Light Purp.zip :: assets/minecraft/textures/item/ender_pearl.png
+20 beloveds txt pack.zip :: assets/minecraft/textures/item/ender_pearl.png
+23 black yellow v9.zip :: assets/minecraft/textures/item/ender_pearl.png
+27 Crystal PvP LT3 Essentials (1M Edition).zip :: assets/minecraft/textures/item/ender_pearl.png
+33 Fortnite_Pack.zip :: assets/minecraft/textures/item/ender_pearl.png
+40 Lennard Lutscht EI.zip :: assets/minecraft/textures/item/ender_pearl.png
+42 Lxnnymat_black_prvt_pack.zip :: assets/minecraft/textures/item/ender_pearl.png
+63 Toby's Angel Txt Pack (1).zip :: assets/minecraft/textures/item/ender_pearl.png
+75 vael midnight blue v5.zip :: assets/minecraft/textures/item/ender_pearl.png

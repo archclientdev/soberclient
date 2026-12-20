@@ -38,7 +38,7 @@ extends LiteSetting {
         if (this.setting == null) {
             return this.initial;
         }
-        int index = ((Slot)(this.setting.get())).ordinal();
+        int index = ((Slot)((Object)this.setting.get())).ordinal();
         return index < this.modes.size() ? this.modes.get(index) : this.initial;
     }
 
@@ -81,7 +81,7 @@ extends LiteSetting {
 
         @Override
         public void cycle(boolean forward) {
-            int index = ((Slot)(this.value)).ordinal() + (forward ? 1 : -1);
+            int index = ((Slot)((Object)this.value)).ordinal() + (forward ? 1 : -1);
             if (index < 0) {
                 index = ModeSetting.this.modes.size() - 1;
             }
@@ -94,7 +94,7 @@ extends LiteSetting {
 
         @Override
         public String display() {
-            int index = ((Slot)(this.value)).ordinal();
+            int index = ((Slot)((Object)this.value)).ordinal();
             return index < ModeSetting.this.modes.size() ? ModeSetting.this.modes.get(index) : "";
         }
 

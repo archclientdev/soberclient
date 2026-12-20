@@ -1,0 +1,2 @@
+Sober Client by yepestein. GPL-3.0, see LICENSE and NOTICE.md.
+Synchronized lyrics via LRCLIB when enabled.

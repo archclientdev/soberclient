@@ -1,0 +1,1 @@
+{"required": true, "package": "dev.sober.combat.mix", "compatibilityLevel": "JAVA_21", "client": ["Sync", "SlotAccess", "Controls", "Totems", "Targeting", "Standing", "Crystals"], "injectors": {"defaultRequire": 1}}

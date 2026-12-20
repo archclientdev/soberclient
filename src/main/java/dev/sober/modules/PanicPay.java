@@ -202,7 +202,7 @@ extends BusModule {
     }
 
     private int sellRounds(Gui gui, Map<class_1792, Integer> strikes) {
-        Map<class_1792, Integer> before;
+        Map before;
         int total = 0;
         for (int round = 0; round < 6 && !(before = this.worker.call(() -> PanicPay.inventoryCounts(strikes))).isEmpty(); ++round) {
             this.openSell(gui);
@@ -227,7 +227,7 @@ extends BusModule {
             this.worker.sleep(700L);
             gui.closeAll();
             this.worker.sleep(400L);
-            Map<class_1792, Integer> after = this.worker.call(() -> PanicPay.inventoryCounts(strikes));
+            Map after = this.worker.call(() -> PanicPay.inventoryCounts(strikes));
             for (Map.Entry entry : before.entrySet()) {
                 int left = after.getOrDefault(entry.getKey(), 0);
                 if (left < (Integer)entry.getValue()) {

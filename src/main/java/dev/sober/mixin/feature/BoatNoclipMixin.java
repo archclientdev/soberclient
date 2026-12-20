@@ -22,7 +22,7 @@ public abstract class BoatNoclipMixin {
     @ModifyReturnValue(method={"method_30949"}, at={@At(value="RETURN")})
     private boolean sober$boatNoclipCollide(boolean original) {
         if (original && BoatNoclip.active != null) {
-            class_10255 boat = (class_10255)(Object)this;
+            class_10255 boat = (class_10255)this;
             return !boat.method_73183().method_8608() || boat.method_5642() != class_310.method_1551().field_1724;
         }
         return original;

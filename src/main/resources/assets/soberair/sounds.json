@@ -1,0 +1,42 @@
+{
+  "weather.snow": {
+    "sounds": [
+      {
+        "name": "soberair:weather/snow",
+        "preload": true
+      }
+    ]
+  },
+  "weather.thunder": {
+    "sounds": [
+      {
+        "name": "soberair:weather/thunder_1",
+        "preload": true
+      },
+      {
+        "name": "soberair:weather/thunder_2",
+        "preload": true
+      },
+      {
+        "name": "soberair:weather/thunder_3",
+        "preload": true
+      }
+    ]
+  },
+  "weather.rain": {
+    "sounds": [
+      {
+        "name": "soberair:weather/rain",
+        "preload": true
+      }
+    ]
+  },
+  "weather.wind": {
+    "sounds": [
+      {
+        "name": "soberair:weather/wind",
+        "preload": true
+      }
+    ]
+  }
+}
